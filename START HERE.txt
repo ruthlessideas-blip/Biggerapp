@@ -17,9 +17,12 @@ Run python3 Live.py --lan and open the address it prints. "Near me" needs a
 secure (https) address, so choose an area at the top instead. Anyone on that
 Wi-Fi can open the page while it runs.
 
+TRY
+"dinner tomorrow in the pearl", "cheap tacos", "brunch sunday", "open at 9pm"
+
 READING THE RESULTS
 Checked spots    36 branches with hours read from the restaurant's own website.
-More on the map  2,413 other Portland places from OpenStreetMap. We have not
+More on the map  2,218 other Portland places from OpenStreetMap. We have not
                  checked their hours, prices or vibe. Call first.
 Check hours      The restaurant's page changed. It never counts as open.
 Wait unknown     Nobody publishes live waits. Call, then save what they told you.

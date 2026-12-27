@@ -1,5 +1,31 @@
 # Changes
 
+## Version 2.1, December 27, 2026 (Pacific)
+
+**Search**
+- Understands days, times, prices, neighborhoods and sides of town: "dinner tonight", "brunch Sunday", "open at 9pm", "$15", "not too expensive", "Pearl District".
+- Says so when it has no information, such as "kid friendly" or "happy hour". Before, those searches returned nothing.
+- "Pho" no longer matches "phone". A "Thai bowl" no longer counts as Thai food.
+- When only prices or vibes are unknown, offers the matching map places, labeled.
+
+**Phone**
+- The first restaurant starts about halfway down the first screen, not 80% down. When only map places match, they appear on the first screen.
+
+**Default**
+- Nothing is filtered at the start. "Small & local" used to hide 22 of the 36 checked branches. Small places still win ties.
+
+**Data**
+- 86 menu prices from 9 restaurants, up from 72 from 7. Added Lardo (PDF snapshot) and Tusk (live).
+- Vibes for 11 restaurants, up from 7. Every quote was checked against the restaurant's own page.
+- Map list went from 2,413 to 2,218: 8 double entries merged, and 187 dropped that had no phone, website or hours and no edit since 2022. Neighborhoods added.
+
+**Links and tests**
+- Share a search or a place by link. Reloading keeps the search. GPS is never in the link.
+- Tests run on GitHub on every push, in Chromium and in WebKit, the engine behind Safari.
+
+**Fixed**
+- A page over 3.5 MB was cut off and then reported as changed. Cut-off pages are now retried and never treated as a change.
+
 ## Version 2, December 26, 2026 (Pacific)
 
 **Trust**

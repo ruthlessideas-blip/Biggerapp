@@ -1,9 +1,9 @@
-// Shared helpers. Uses installed Chromium; set CHROME=/path to choose another. Run from any folder.
+// Shared helpers. Uses installed Chromium. Set CHROME=/path to choose another copy, or BROWSER=webkit for Safari's engine. Run from any folder.
 const path=require('path'),fs=require('fs'),http=require('http'),assert=require('assert/strict')
 let pw;try{pw=require('playwright')}catch{console.error('Install Playwright for Node to run browser checks: npm i -D playwright');process.exit(2)}
 const root=path.join(__dirname,'..')
 exports.assert=assert;exports.root=root
-exports.launch=()=>pw.chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{})
+exports.launch=()=>pw[process.env.BROWSER||'chromium'].launch(process.env.CHROME?{executablePath:process.env.CHROME}:{})
 exports.serve=(dir,only)=>new Promise(done=>{const s=http.createServer((q,r)=>{
  const f=only||path.join(dir,path.normalize(decodeURIComponent(new URL(q.url,'http://x').pathname)).replace(/\/$/,'/index.html'))
  if(!fs.existsSync(f)){r.writeHead(404);return r.end()}

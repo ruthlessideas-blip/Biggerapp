@@ -7,7 +7,7 @@ A restaurant finder that matches mood, budget and time, and says plainly what it
 | File | Purpose |
 |---|---|
 | `catalog.py` | Source for the 36 checked branches: hours, holiday closures, menus by meal, vibes with evidence, positions. Writes `data/restaurants.json`, `data.js`, `Portland.csv` |
-| `tools/places.py` | Builds `data/places.json` (2,413 places) from OpenStreetMap and the name-suggestion-index chain list. Queries are at the top of the file |
+| `tools/places.py` | Builds `data/places.json` (2,218 places, with neighborhoods) from OpenStreetMap and the name-suggestion-index chain list. Queries are at the top of the file |
 | `core.js` | All decision rules: dates, holidays, hours, freshness, meal-aware prices, reading a request, matching, waits, votes |
 | `app.js`, `index.html`, `styles.css` | The page |
 | `Live.py` | Live server, standard library only. Reads restaurants' pages, remembers the last good facts in `state/` |
@@ -25,11 +25,13 @@ python3 build.py
 node --test tests/core.test.js
 python3 tests/test_data.py
 python3 tests/test_live.py
-node tests/ui.cjs         # these three need Playwright and Chromium
+node tests/ui.cjs         # these three need Playwright and Chromium. BROWSER=webkit uses Safari's engine
 node tests/offline.cjs
 node tests/live.cjs
 python3 Live.py --check   # reads the real sites once and reports what changed
 ```
+
+GitHub runs these same tests on every push, in Chromium and in WebKit (`.github/workflows/test.yml`).
 
 Restart `Live.py` after a build. Node 18+ is needed for tests only. Set `CHROME` to use a specific browser.
 
@@ -40,6 +42,8 @@ Restart `Live.py` after a build. Node 18+ is needed for tests only. Set `CHROME`
 - "Open now" contains only checked branches with a readable schedule. Map hours need an extra tap and stay labeled.
 - On holidays, listed closures are applied. Otherwise the card says the holiday hours are not confirmed.
 - Prices belong to a meal. Lunch prices are not used at dinner. "Semi-cheap" means the middle listed main is $20 or less for that meal.
+- Requests understand days, times, prices and neighborhoods. Words we have no data for, such as "kid friendly", are named as unused.
+- A shared link holds the search only. It never includes location, hearts or notes.
 - Waits come only from your note or a restaurant's post, and expire within 30 minutes.
 
 ## Restaurant-posted waits

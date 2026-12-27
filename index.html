@@ -32,14 +32,14 @@
   </form>
  </section>
  <div class="chips" role="group" aria-label="Quick filters">
-  <button class="chip" id="all">Clear all</button>
+  <button class="chip" id="more" aria-expanded="false" aria-controls="filters"><i>sliders</i><span id="moreLabel">Filters</span></button>
+  <button class="chip" id="all" hidden>Clear all</button>
   <button class="chip" data-flag="open"><i>clock</i><span id="openLabel">Open now</span></button>
-  <button class="chip" data-flag="local"><i>house</i>Small &amp; local</button>
-  <button class="chip" data-flag="cute"><i>spark</i>Cute</button>
   <button class="chip" data-flag="cozy"><i>cup</i>Cozy</button>
+  <button class="chip" data-flag="cute"><i>spark</i>Cute</button>
+  <button class="chip" data-flag="local"><i>house</i>Small &amp; local</button>
   <button class="chip" data-flag="date">Date night</button>
   <button class="chip" data-flag="cheap">Semi-cheap</button>
-  <button class="chip" id="more" aria-expanded="false" aria-controls="filters"><i>sliders</i><span id="moreLabel">Filters</span></button>
  </div>
  <div id="filters" hidden>
   <h2>Price and food</h2>
@@ -47,11 +47,12 @@
    <label class="pick"><span class="sr">Listed main up to</span><select id="budget"><option value="">Any price</option><option value="12">A main up to $12</option><option value="15">A main up to $15</option><option value="20">A main up to $20</option><option value="25">A main up to $25</option></select></label>
    <label class="pick"><span class="sr">Cuisine</span><select id="type"><option value="">Any cuisine</option></select></label>
    <button class="chip" data-flag="menu"><i>food</i>3+ dishes on file</button>
+   <button class="chip" data-flag="veg">Vegetarian options</button>
    <button class="chip" data-flag="vegan">Vegan options</button>
    <button class="chip" data-flag="gf">Gluten-free options</button>
   </div>
   <h2>Setting</h2>
-  <div class="chips"><button class="chip" data-flag="patio">Outdoor seating</button><button class="chip" data-flag="work">Good for working</button><button class="chip" data-flag="historic">Historic</button><button class="chip" data-flag="lively">Lively</button></div>
+  <div class="chips"><button class="chip" data-flag="patio">Outdoor seating</button><button class="chip" data-flag="work">Good for working</button><button class="chip" data-flag="historic">Historic</button><button class="chip" data-flag="lively">Lively</button><button class="chip" data-flag="casual">Casual</button><button class="chip" data-flag="cart">Food carts</button><button class="chip" data-flag="wheel">Wheelchair access</button></div>
   <h2>Timing</h2>
   <div class="chips">
    <button class="chip" data-flag="night"><i>moon</i>Open past 11 PM</button><button class="chip" data-flag="late">24 hours</button>
@@ -61,13 +62,15 @@
   </div>
  </div>
  <div id="read" hidden></div>
- <div id="fresh"><b id="coverage"></b><span id="stamp"></span><button id="refresh" hidden>Check again</button></div>
  <section id="results" tabindex="-1" aria-label="Checked restaurants">
   <div class="bar"><h2><span id="title"></span> <small id="count"></small></h2>
    <button class="chip" id="gps" aria-pressed="false"><i>pin</i><span id="gpsLabel">Near me</span></button>
+   <button class="chip" id="share">Share</button>
    <label class="pick"><span class="sr">Sort</span><select id="sort"><option value="best">Best match</option><option value="closest" disabled>Closest</option><option value="price">Lowest price</option><option value="closing">Closing soonest</option><option value="wait">Fresh waits first</option><option value="name">Name</option></select></label>
   </div>
+  <p class="toast" id="toast" role="status" hidden></p>
   <p class="lead" id="notice" hidden></p>
+  <div id="fresh"><b id="coverage"></b><span id="stamp"></span><button id="refresh" hidden>Check again</button></div>
   <div class="grid" id="grid"></div>
  </section>
  <section id="wider" aria-label="More places from the map">
@@ -81,7 +84,7 @@
   <p><b>Waits.</b> There is no public live feed of restaurant waits. “Wait unknown” means exactly that. A number appears only when you record one or a restaurant posts one, and it disappears after 30 minutes.</p>
   <p><b>Hours, prices and vibes.</b> Checked restaurants use hours and prices read from their own websites. Kitchens can close early and holiday hours change. Vibes quote the restaurant or are marked as our read. Dietary filters mean options are listed, not that food is allergy-safe.</p>
   <p><b>Photos</b> illustrate the cuisine, not the restaurant.</p>
-  <p>More on the map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Chain matches: name-suggestion-index, BSD-3-Clause. Positions of checked restaurants: US Census Geocoder.</p>
+  <p>More on the map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Neighborhoods come from the same map. Chain matches: name-suggestion-index, BSD-3-Clause. Positions of checked restaurants: US Census Geocoder.</p>
  </footer>
 </main>
 <dialog aria-labelledby="dialogTitle"><button id="close" aria-label="Close">×</button><div id="detail"></div></dialog>

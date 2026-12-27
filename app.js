@@ -31,7 +31,7 @@ applyAll()
 const byId=id=>checked.find(r=>r.id===id)||mapped.find(r=>r.id===id)
 
 // ---- State ----
-const S={flags:new Set(['local']),origin:null,geo:'',view:'explore',shown:12,mapOpen:false}
+const S={flags:new Set(),typed:false,origin:null,geo:'',view:'explore',shown:12,mapOpen:false,loose:false}
 let results=[]
 function context(ask){
  const now=Date.now(),here=Core.portland(now),isNow=$('when').value===''
@@ -41,7 +41,17 @@ function context(ask){
   status:r=>r.mapped?(r.hours?Core.status(r,date,hour,now):{state:'unknown',open:false,end:999,label:''}):Core.status(r,date,hour,now),
   wait:id=>Core.waitFor(id,now,prefs.notes,facts.waits,isNow)}
 }
-const ask=()=>Core.understand($('q').value,[...S.flags],+$('budget').value||0)
+const names=new Set([...data,...mapped].map(r=>Core.norm(r.name)))
+const ask=()=>Core.understand($('q').value,[...S.flags],+$('budget').value||0,x=>names.has(x))
+// "Dinner tonight" moves the day and time menus. Deleting the words puts them back to now.
+function syncTime(a){
+ const w=Core.when(a.when,Core.portland(Date.now()))
+ if(!w){if(S.typed){S.typed=false;$('day').selectedIndex=0;$('when').value='';times();$('when').value=''}return}
+ S.typed=true;$('day').value=w.date;$('when').value='';times()
+ if(w.isNow){$('when').value='';return}
+ if(![...$('when').options].some(o=>+o.value===w.hour&&o.value!==''))$('when').add(new Option(Core.clock(w.hour),w.hour))
+ $('when').value=String(w.hour)
+}
 
 // ---- Cards ----
 function badge(x,ctx){
@@ -70,12 +80,13 @@ function card(x,a,ctx){
  const second=(primary.includes('>Reserve<')?'':link(r.reserve,'Reserve'))||(primary.includes('>Order pickup<')?'':link(r.pickup,'Pickup'))
  return `<div class="photo">${badge(x,ctx)}<img loading="lazy" src="${photo(r.image)}" alt="" width="640" height="305"><span class="cap">Cuisine photo</span></div>${heart(r)}<div class="body"><h3><button data-act="show">${esc(r.name)}</button></h3><div class="meta">${esc(r.cuisine)} · ${esc(r.address)}${far(x)}</div><p class="fit">${reason(r,a)}</p><div class="rows">${price?`<div class="price">${esc(price)}</div>`:`<div class="none">${m.items.length?'Prices not posted on the menu':'No prices on file'}</div>`}${waitLine(x,ctx)}</div>${x.st.caution?`<div class="caution">${esc(x.st.caution)}</div>`:''}<div class="src">${esc(Core.evidence(r,ctx.now))}</div><div class="act">${primary}${link(maps(r),'Directions')}${second}</div></div>`
 }
-const ATTRS={o:'Outdoor seating',v:'Vegan options',g:'Gluten-free options',p:'Pickup',w:'Wheelchair access',i:'Wi-Fi',c:'Food cart',r:'Takes reservations'}
+const ATTRS={o:'Outdoor seating',v:'Vegan options',g:'Gluten-free options',p:'Pickup',w:'Wheelchair access',i:'Wi-Fi',c:'Food cart',r:'Takes reservations',e:'Vegetarian options',h:'Halal',k:'Kosher'}
+const tags=r=>[...(r.attrs||'')].filter(c=>ATTRS[c]&&!(c==='e'&&r.attrs.includes('v'))).map(c=>`<span>${ATTRS[c]}</span>`).join('')
 function dayHours(r,date){return Core.periods(r,date).map(([a,b])=>b-a>=24?'24 hours':Core.clock(a)+'–'+Core.clock(b)).join(', ')||'closed'}
 const stale=r=>+r.seen.slice(0,4)<=new Date().getFullYear()-4
 function mapCard(x,a,ctx){
  const r=x.r
- return `<div class="body"><div class="top"><h3><button data-act="show">${esc(r.name)}</button></h3>${heart(r)}</div><div class="meta">${esc([r.cuisine.join(', '),r.address||r.area+' Portland'].filter(Boolean).join(' · '))}${far(x)}</div>${r.attrs||r.chain?`<div class="tags">${r.chain?'<span>Chain or 3+ locations</span>':''}${[...(r.attrs||'')].map(c=>`<span>${ATTRS[c]}</span>`).join('')}</div>`:''}<div class="rows"><div class="when">${r.hours?`Map says ${esc(dayHours(r,ctx.date))} ${ctx.isNow?'today':Core.DAYS[Core.weekday(ctx.date)]}, unconfirmed`:'Hours not listed'}</div></div>${stale(r)?`<div class="caution">Map entry last edited ${esc(r.seen.slice(0,4))}. It may have closed</div>`:''}<div class="act">${call(r,'Call to confirm','btn main')||link(r.site,'Website','btn main')}${link(maps(r),'Directions')}${r.phone?link(r.site,'Website'):''}</div></div>`
+ return `<div class="body"><div class="top"><h3><button data-act="show">${esc(r.name)}</button></h3>${heart(r)}</div><div class="meta">${esc([r.cuisine.join(', '),r.address||(r.hood||r.area+' Portland')].filter(Boolean).join(' · '))}${far(x)}</div>${tags(r)||r.chain?`<div class="tags">${r.chain?'<span>Chain or 3+ locations</span>':''}${tags(r)}</div>`:''}<div class="rows"><div class="when">${r.hours?`Map says ${esc(dayHours(r,ctx.date))} ${ctx.isNow?'today':Core.DAYS[Core.weekday(ctx.date)]}, unconfirmed`:'Hours not listed'}</div></div>${stale(r)?`<div class="caution">Map entry last edited ${esc(r.seen.slice(0,4))}. It may have closed</div>`:''}<div class="act">${call(r,'Call to confirm','btn main')||link(r.site,'Website','btn main')}${link(maps(r),'Directions')}${r.phone?link(r.site,'Website'):''}</div></div>`
 }
 // Replace only what changed, so a timer never moves someone's focus or scroll position.
 function paint(grid,rows,html,cls){
@@ -98,7 +109,8 @@ function empty(html,action){
 // ---- Drawing ----
 let said=''
 function render(quiet){
- const a=ask(),ctx=context(a),savedView=S.view==='saved',liked=new Set(prefs.likes)
+ const a=ask();syncTime(a)
+ const ctx=context(a),savedView=S.view==='saved',liked=new Set(prefs.likes)
  for(const [id,n] of Object.entries(prefs.notes))if(ctx.now-n.t>=Core.NOTE_LIFE){delete prefs.notes[id];save()}
  all('[data-flag]').forEach(b=>b.setAttribute('aria-pressed',a.need.has(b.dataset.flag)))
  for(const v of ['explore','saved'])$(v).setAttribute('aria-pressed',S.view===v)
@@ -108,36 +120,49 @@ function render(quiet){
  $('moreLabel').textContent='Filters'+(extra?' ('+extra+')':'')
  $('gpsLabel').textContent=S.origin?'Clear location':'Near me';$('gps').setAttribute('aria-pressed',!!S.origin)
  $('range').hidden=!S.origin;$('sort').querySelector('[value=closest]').disabled=!S.origin
- $('read').hidden=!a.read.length
- $('read').innerHTML=a.read.length?'How we read that<ul>'+a.read.map(([w,m])=>`<li><b>“${esc(w)}”</b> ${esc(m)}</li>`).join('')+'</ul>':''
+ // One plain food word needs no explanation.
+ const explain=a.read.length>1||a.read.length===1&&!a.terms.length
+ $('read').hidden=!explain
+ $('read').innerHTML=explain?'How we read that<ul>'+a.read.map(([w,m,warn])=>`<li${warn?' class="warn"':''}><b>“${esc(w)}”</b> ${esc(m)}</li>`).join('')+'</ul>':''
 
  const pool=savedView?checked.filter(r=>liked.has(r.id)):checked
  let rows=Core.search(pool,a,ctx)
  // The wider directory. With "open" on, its unconfirmed hours stay out unless someone asks for them.
  const wantsOpen=a.need.has('open'),wide=savedView?mapped.filter(r=>liked.has(r.id)):mapped
- const wideRows=Core.search(wide,a,{...ctx,sort:'none',status:wantsOpen?ctx.status:()=>({state:'unknown',open:false,end:999})})
- wideRows.sort((x,y)=>S.origin?x.distance-y.distance:$('sort').value==='name'?x.r.name.localeCompare(y.r.name):y.score-x.score||y.r.seen.slice(0,4).localeCompare(x.r.seen.slice(0,4))||!!y.r.hours-!!x.r.hours||x.repeat-y.repeat||y.r.seen.localeCompare(x.r.seen))
- results=savedView?[...rows,...wideRows]:rows
+ const findWide=q=>Core.search(wide,q,{...ctx,sort:'none',status:wantsOpen?ctx.status:()=>({state:'unknown',open:false,end:999})})
+ // Prices and vibes are unknown for map places. Someone can ask to see them anyway.
+ const guess=k=>k==='cheap'||k==='menu'||Core.VIBES[k]&&!['patio','work'].includes(k)
+ const blind={...a,limit:Infinity,need:new Set([...a.need].filter(k=>!guess(k)))}
+ const wideRows=findWide(S.loose?blind:a)
+ const unread=[[...a.need].some(k=>Core.VIBES[k]&&guess(k))?'vibes':'',a.need.has('cheap')||a.limit<Infinity||a.need.has('menu')?'prices':''].filter(Boolean).join(' or ')
+ wideRows.sort((x,y)=>S.origin?x.distance-y.distance:$('sort').value==='name'?x.r.name.localeCompare(y.r.name):y.score-x.score||y.fit-x.fit||!!(y.r.phone||y.r.site)-!!(x.r.phone||x.r.site)||y.r.seen.slice(0,4).localeCompare(x.r.seen.slice(0,4))||!!y.r.hours-!!x.r.hours||x.repeat-y.repeat||y.r.seen.localeCompare(x.r.seen))
+ results=savedView?[...rows,...wideRows]:rows.length?rows:wideRows
  $('group').disabled=!results.length
  $('title').textContent=savedView?'Saved places':'Checked spots'
  $('count').textContent=rows.length+(rows.length===1?' match':' matches')
+ // With no checked match, the map places move up instead of hiding below an empty box.
+ const mapFirst=!rows.length&&wideRows.length>0&&!savedView
+ document.body.classList.toggle('mapfirst',mapFirst)
+ $('all').hidden=!(a.need.size||a.read.length||extra||$('area').value||ctx.date!==Core.portland(ctx.now).date||!ctx.isNow)
+ $('share').hidden=savedView
  const notes=[memoryOnly?'This browser isn’t letting the app save, so hearts and notes last until you close the tab.':'',S.geo,ctx.isNow?'':'Showing '+Core.pretty(ctx.date)+' at '+Core.clock(ctx.hour)+'. Wait reports only apply to now.']
  const h=Core.holiday(ctx.date);if(h)notes.push(h.name+' hours often differ. Call before you go.')
  $('notice').textContent=notes.filter(Boolean).join(' ');$('notice').hidden=!notes.some(Boolean)
  if(rows.length)paint($('grid'),rows,x=>card(x,a,ctx),'card')
  else if(savedView&&!prefs.likes.length)empty('<p>Nothing saved yet. Tap a heart to keep a place here.</p><button class="btn main">Browse places</button>',()=>{S.view='explore';render()})
  else{
-  const r=savedView?null:Core.relax(checked,a,ctx),wide=wideRows.length?' There '+(wideRows.length===1?'is 1 possible match':'are '+wideRows.length+' possible matches')+' on the map below.':''
-  if(r)empty(`<p>No checked spot fits everything you asked for.</p><button class="btn main">Include ${esc(r.label)} (${r.count})</button>`,()=>loosen(r.change))
-  else empty(`<p>${savedView?'No checked place among your saved ones.':'No checked spot fits, even with one filter removed.'+wide}</p>${savedView?'':'<button class="btn main">Clear all filters</button>'}`,clearAll)
+  const r=savedView?null:Core.relax(checked,a,ctx),more=!savedView&&!wideRows.length&&unread&&(a.terms.length||a.hood)&&(!r||r.change.word)?findWide(blind).length:0,wide=mapFirst?' There '+(wideRows.length===1?'is 1 possible match':'are '+wideRows.length+' possible matches')+' on the map, below.':''
+  if(more)empty(`<p>No checked spot fits everything you asked for.</p><button class="btn main">Show ${more.toLocaleString()} on the map, ${esc(unread)} unknown</button>`,()=>{S.loose=true;render()})
+  else if(r&&!S.loose)empty(`<p>No checked spot fits everything you asked for.${wide}</p><button class="btn main">Include ${esc(r.label)} (${r.count})</button>`,()=>loosen(r.change))
+  else empty(`<p>${savedView?'No checked place among your saved ones.':wide?'None of our checked spots fit.'+wide:'Nothing fits, even with one filter removed.'}</p>${savedView||wide?'':'<button class="btn main">Clear all filters</button>'}`,clearAll)
  }
  // Wider directory
- const vibe=[...a.need].filter(k=>Core.VIBES[k]&&!['patio','work'].includes(k)),hideOpen=wantsOpen&&!S.mapOpen&&!savedView
+ const hideOpen=wantsOpen&&!S.mapOpen&&!savedView&&!S.loose
  $('wider').hidden=savedView&&!wideRows.length
  const shown=hideOpen?[]:wideRows.slice(0,S.shown)
  $('widerCount').textContent=wideRows.length.toLocaleString()+(wideRows.length===1?' place':' places')
- const unknown=[vibe.length?'vibes':'',a.need.has('cheap')||a.limit<Infinity||a.need.has('menu')?'prices':''].filter(Boolean)
- $('widerNote').textContent=!wideRows.length&&unknown.length?'We haven’t checked '+unknown.join(' or ')+' for the '+mapped.length.toLocaleString()+' other places on the map, so none are shown as a match.'
+ $('widerNote').textContent=S.loose&&unread?'We haven’t checked '+unread+' for these, so they may not fit. Call first.'
+  :!wideRows.length&&unread?'We haven’t checked '+unread+' for the '+mapped.length.toLocaleString()+' other places on the map, so none are shown as a match.'
   :hideOpen&&wideRows.length?'These say they’re open, but the hours were typed in by map volunteers and are often wrong.'
   :'Found through OpenStreetMap. We haven’t checked their hours, prices or vibe, so call first.'
  paint($('widerGrid'),shown,x=>mapCard(x,a,ctx),'card mapped')
@@ -146,15 +171,47 @@ function render(quiet){
  const text=rows.length+' checked and '+wideRows.length+' map places'
  if(!quiet&&text!==said)$('say').textContent=text
  said=text
+ remember()
  freshness()
 }
-function loosen({flag,field}){
+function loosen({flag,field,word}){
+ if(word)$('q').value=$('q').value.replace(new RegExp('(?:\\b(?:in|around|near) )?(?:the )?'+word.replace(/[^a-z0-9 ]/gi,'.?'),'i'),' ').replace(/\s+/g,' ').trim()
  if(flag){S.flags.delete(flag);strip(flag)}
- if(field){$(field).value='';if(field==='budget')$('q').value=$('q').value.replace(/(?:under|below|less than|up to|max(?:imum)?|at most)\s*\$?\s*\d+(?:\.\d+)?|\$\d+(?:\.\d+)?\s*(?:or less|or under|max)/gi,'').trim()}
+ if(field){$(field).value='';if(field==='budget')$('q').value=Core.withoutPrice($('q').value)}
  render();$('results').focus({preventScroll:true})
 }
+// ---- Links. The address keeps the search, never your location, hearts or notes ----
+const FIELDS={area:'area',type:'food',budget:'max',sort:'sort'}
+function address(){
+ const p=new URLSearchParams(),q=$('q').value.trim();if(q)p.set('q',q)
+ if(S.flags.size)p.set('f',[...S.flags].join(','))
+ for(const [k,n] of Object.entries(FIELDS))if($(k).value&&!(k==='sort'&&['best','closest'].includes($(k).value)))p.set(n,$(k).value)
+ if(!S.typed&&$('when').value!==''){p.set('day',$('day').value);p.set('at',$('when').value)}
+ return p.toString()
+}
+function remember(){
+ if(S.view==='saved')return
+ const next=address();if(next!==location.hash.slice(1))try{history.replaceState(null,'',next?'#'+next:location.pathname+location.search)}catch{}
+}
+function open_link(){
+ const p=new URLSearchParams(location.hash.slice(1))
+ $('q').value=(p.get('q')||'').slice(0,200)
+ S.flags=new Set((p.get('f')||'').split(',').filter(k=>Core.FLAGS.includes(k)))
+ for(const [k,n] of Object.entries(FIELDS)){const v=p.get(n)||(k==='sort'?'best':'');$(k).value=[...$(k).options].some(o=>o.value===v)?v:k==='sort'?'best':''}
+ const day=p.get('day'),at=p.get('at')
+ if(day&&[...$('day').options].some(o=>o.value===day)){$('day').value=day;$('when').value='';times();if([...$('when').options].some(o=>o.value===at))$('when').value=at}
+ S.view='explore';return p.get('place')
+}
+async function share(title,hash){
+ const url=location.href.split('#')[0]+(hash?'#'+hash:'')
+ if(location.protocol==='file:'){$('say').textContent='';return toast('This file is only on your device, so its links won’t open for others. Host the site folder to share.')}
+ try{if(navigator.share)return await navigator.share({title,url})}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);toast('Link copied')}catch{toast(url)}
+}
+let fading
+function toast(text){const box=modal.open?$('toastIn'):$('toast');clearTimeout(fading);if(!box)return;box.textContent=text;box.hidden=false;fading=setTimeout(()=>{box.hidden=true},6000)}
 function strip(flag){const w=Core.WORDS.find(w=>w[0]===flag);$('q').value=$('q').value.replace(new RegExp(w[1].source,'gi'),' ').replace(/\s*,(\s*,)+/g,',').replace(/^[\s,]+|[\s,]+$/g,'').replace(/\s+/g,' ')}
-function clearAll(){S.flags.clear();$('q').value='';for(const k of ['budget','type','wait','radius','area'])$(k).value='';S.shown=12;S.mapOpen=false;render()}
+function clearAll(){S.flags.clear();$('q').value='';for(const k of ['budget','type','wait','radius','area'])$(k).value='';S.shown=12;S.mapOpen=S.loose=S.typed=false;$('day').selectedIndex=0;$('when').value='';times();$('when').value='';render()}
 
 // ---- Day and time ----
 function days(){
@@ -180,13 +237,14 @@ function show(id){
  const week=Array.from({length:7},(_,i)=>Core.addDays(today,i)).map((d,i)=>`<li class="${i?'':'now'}"><span>${esc(Core.pretty(d))}${Core.holiday(d)?' · '+esc(Core.holiday(d).name):''}</span><span>${r.hours?esc(dayHours(r,d)):'Not listed'}${Core.holiday(d)&&!(r.closed||[]).includes(Core.holiday(d).key)?' ?':''}</span></li>`).join('')
  const noteBox=ctx.isNow?`<div class="note"><b>${wait?esc(wait.text):'Wait unknown'}</b><span>Called or walked by? Note what they told you. It stays on this device for 30 minutes.</span><div class="chips"><label class="pick"><span class="sr">Wait</span><select id="noteWait"><option value="">No note</option>${[0,5,10,15,20,30,45,60,90].map(n=>`<option value="${n}">${n?n+' min':'No wait'}</option>`).join('')}</select></label><label class="pick"><span class="sr">Party size</span><select id="noteParty">${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}">Party of ${n}</option>`).join('')}</select></label><button class="btn" id="noteSave">Save note</button></div></div>`:''
  let body
- if(r.mapped)body=`<div class="detail plain"><h2 id="dialogTitle">${esc(r.name)}</h2><p>${esc([r.cuisine.join(', '),r.address?r.address+', Portland':r.area+' Portland'].filter(Boolean).join(' · '))}</p>${r.attrs?`<div class="tags">${[...r.attrs].map(c=>`<span>${ATTRS[c]}</span>`).join('')}</div>`:''}<p class="caution">From OpenStreetMap, last edited ${esc(r.seen)}. We haven’t checked it. Hours can be out of date.</p><div class="act">${call(r,'Call '+telephone(r.phone||''),'btn main')}${link(r.site,'Website')}${link(r.menu,'Menu')}${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}</div>${noteBox}<h3>Hours on the map (unconfirmed)</h3><ul class="list">${week}</ul>${link('https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[r.id[0]]+'/'+r.id.slice(1),'See or fix this map entry','')}</div>`
+ if(r.mapped)body=`<div class="detail plain"><h2 id="dialogTitle">${esc(r.name)}</h2><p>${esc([r.cuisine.join(', '),r.address?r.address+', Portland':'',r.hood||r.area+' Portland'].filter(Boolean).join(' · '))}</p>${r.attrs?`<div class="tags">${tags(r)}</div>`:''}<p class="caution">From OpenStreetMap, last edited ${esc(r.seen)}. We haven’t checked it. Hours can be out of date.</p><div class="act">${call(r,'Call '+telephone(r.phone||''),'btn main')}${link(r.site,'Website')}${link(r.menu,'Menu')}${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}<button class="btn" id="shareOne">Share</button></div><p class="toast" id="toastIn" role="status" hidden></p>${noteBox}<h3>Hours on the map (unconfirmed)</h3><ul class="list">${week}</ul>${link('https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[r.id[0]]+'/'+r.id.slice(1),'See or fix this map entry','')}</div>`
  else{
   const vibes=Object.entries(r.vibes).map(([k,[text,kind]])=>`<p class="quote"><b>${esc(Core.VIBES[k])}</b> ${esc(text)}<br><span class="src">${kind==='site'?'From the restaurant’s site':'Our read, not the restaurant’s words'}</span></p>`).join('')
   const menus=r.menus.map(m=>`<h3>${esc(m.meal||'Menu')} <span class="src">${m.items.some(i=>i.price)?'read '+esc(Core.ago(ctx.now-m.okAt)):'prices not posted'}</span></h3>${m.doubt?`<p class="caution">${esc(m.doubt)}</p>`:''}<ul class="list">${m.items.map(i=>`<li><span>${esc(i.name)}</span>${i.price?'<b>'+Core.money(i.price)+'</b>':''}</li>`).join('')}</ul>`).join('')
-  body=`<div class="detail"><div class="photo">${badge({st},ctx)}<img src="${photo(r.image)}" alt=""><span class="cap">Cuisine photo</span></div><h2 id="dialogTitle">${esc(r.name)}</h2><p>${esc(r.address)}, Portland, OR</p><p>${esc(r.why)}</p>${st.caution?`<p class="caution">${esc(st.caution)}</p>`:''}${r.was?`<p class="caution">Hours changed on the restaurant’s site ${esc(Core.ago(ctx.now-r.changed))}.</p>`:''}<div class="act">${call(r,'Call '+telephone(r.phone),'btn main')}${link(r.reserve,'Reserve')}${link(r.pickup,'Pickup')}${link(r.menus[0]?.url||r.menuURL,'Menu')}${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}</div>${noteBox}${r.lighter?`<p>${esc(r.lighter)}</p>`:''}${r.tip?`<p>${esc(r.tip)}</p>`:''}${vibes?'<h3>Vibe</h3>'+vibes:''}${menus}${r.menus.length?'<p class="src">A selection of mains, before tax and tip. Menus change by day and season.</p>':''}<h3>Hours</h3><ul class="list">${week}</ul>${r.notice?`<p class="quote"><b>On their site now</b> “${esc(r.notice)}”</p>`:''}<p class="src">${esc(Core.evidence(r,ctx.now))}. “?” marks a holiday the restaurant hasn’t confirmed. Kitchens may close earlier.</p><p>${link(r.source,'Check the restaurant’s site','')}</p><p class="src">${r.count===1?'One location listed on its site.':r.count?r.count+' locations listed on its site.':'Part of a larger group or franchise.'} Ownership isn’t verified.</p></div>`
+  body=`<div class="detail"><div class="photo">${badge({st},ctx)}<img src="${photo(r.image)}" alt=""><span class="cap">Cuisine photo</span></div><h2 id="dialogTitle">${esc(r.name)}</h2><p>${esc(r.address)}, Portland, OR${r.hood?' · '+esc(r.hood):''}</p><p>${esc(r.why)}</p>${st.caution?`<p class="caution">${esc(st.caution)}</p>`:''}${r.was?`<p class="caution">Hours changed on the restaurant’s site ${esc(Core.ago(ctx.now-r.changed))}.</p>`:''}<div class="act">${call(r,'Call '+telephone(r.phone),'btn main')}${link(r.reserve,'Reserve')}${link(r.pickup,'Pickup')}${link(r.menus[0]?.url||r.menuURL,'Menu')}${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}<button class="btn" id="shareOne">Share</button></div><p class="toast" id="toastIn" role="status" hidden></p>${noteBox}${r.lighter?`<p>${esc(r.lighter)}</p>`:''}${r.tip?`<p>${esc(r.tip)}</p>`:''}${vibes?'<h3>Vibe</h3>'+vibes:''}${menus}${r.menus.length?'<p class="src">A selection of mains, before tax and tip. Menus change by day and season.</p>':''}<h3>Hours</h3><ul class="list">${week}</ul>${r.notice?`<p class="quote"><b>On their site now</b> “${esc(r.notice)}”</p>`:''}<p class="src">${esc(Core.evidence(r,ctx.now))}. “?” marks a holiday the restaurant hasn’t confirmed. Kitchens may close earlier.</p><p>${link(r.source,'Check the restaurant’s site','')}</p><p class="src">${r.count===1?'One location listed on its site.':r.count?r.count+' locations listed on its site.':'Part of a larger group or franchise.'} Ownership isn’t verified.</p></div>`
  }
  $('detail').innerHTML=body
+ $('shareOne').onclick=()=>share(r.name,'place='+encodeURIComponent(r.id))
  if($('noteSave')){
   const n=prefs.notes[id];$('noteWait').value=n&&wait?.by==='you'?n.n:'';$('noteParty').value=n?.p||2
   $('noteSave').onclick=()=>{const v=$('noteWait').value;if(v==='')delete prefs.notes[id];else prefs.notes[id]={n:+v,p:+$('noteParty').value,t:Date.now()};save();modal.close();render();$('say').textContent=v===''?'Wait note cleared':'Wait note saved for 30 minutes'}
@@ -271,11 +329,12 @@ async function update(manual){
 // ---- Wiring ----
 for(const t of [...new Set([...data.map(r=>r.cuisine),...mapped.flatMap(r=>r.cuisine)])].filter(t=>t&&(data.some(r=>r.cuisine===t)||mapped.filter(r=>r.cuisine.includes(t)).length>4)).sort())$('type').add(new Option(t,t))
 days();times()
-let typing;const reset=()=>{S.shown=12;S.mapOpen=false;render()}
+let typing;const reset=()=>{S.shown=12;S.mapOpen=S.loose=false;render()}
 $('q').oninput=()=>{clearTimeout(typing);typing=setTimeout(reset,140)}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();clearTimeout(typing);reset();$('results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-$('day').onchange=()=>{times();if($('when').value!=='')S.flags.add('open');reset()}
-$('when').onchange=()=>{if($('when').value!=='')S.flags.add('open');reset()}
+const own=()=>{$('q').value=Core.withoutTime($('q').value);S.typed=false}
+$('day').onchange=()=>{own();times();if($('when').value!=='')S.flags.add('open');reset()}
+$('when').onchange=()=>{own();if($('when').value!=='')S.flags.add('open');reset()}
 for(const k of ['area','type','budget','wait','radius','sort'])$(k).onchange=reset
 all('[data-flag]').forEach(b=>b.onclick=()=>{const k=b.dataset.flag;if(ask().need.has(k)){S.flags.delete(k);strip(k)}else S.flags.add(k);reset()})
 $('all').onclick=clearAll;$('gps').onclick=locate;$('group').onclick=group;$('refresh').onclick=()=>update(true)
@@ -291,6 +350,9 @@ for(const g of ['grid','widerGrid'])$(g).onclick=e=>{
 }
 $('close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
-render(true)
+const linked=open_link();render(true)
+if(linked)show(linked)
+window.onhashchange=()=>{const id=open_link();render();if(id)show(id)}
+$('share').onclick=()=>share('NoWait Eats Portland',address())
 setInterval(()=>{days();if($('day').selectedIndex===0&&document.activeElement!==$('when'))times();render(true);if(liveMode&&!document.hidden&&(Date.now()>=(facts.next||0)||++polling%2===0))update()},30000)
 if(liveMode){update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})}

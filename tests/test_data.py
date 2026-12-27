@@ -20,7 +20,9 @@ class Data(unittest.TestCase):
         old=json.loads((root/'tests/fixtures/baseline-2026-12-26.json').read_text())['rows']
         self.assertEqual({r['address']:r['hours'] for r in rows},{k:v['hours'] for k,v in old.items()})
     def test_directory(self):
-        p=wide['places'];self.assertGreater(len(p),2000);self.assertEqual(len({r['id'] for r in p}),len(p));self.assertIn('OpenStreetMap',wide['license'])
+        p=wide['places'];self.assertGreater(len(p),2000);self.assertGreater(sum('hood' in r for r in p),.95*len(p));self.assertFalse([r['name'] for r in p if r['seen']<'2023' and not(r.get('phone') or r.get('site') or r.get('hours'))])
+        near={};[near.setdefault((places.norm(r['name']),r['address']),[]).append(r['id']) for r in p if r.get('address')];self.assertFalse([v for v in near.values() if len(v)>1])
+        self.assertEqual(len({r['id'] for r in p}),len(p));self.assertIn('OpenStreetMap',wide['license'])
         for r in p:
             self.assertTrue(r['name']);self.assertTrue(45.42<r['lat']<45.66 and -122.84<r['lon']<-122.46,r)
             if 'hours' in r:self.assertTrue(len(r['hours'].split()) in(1,7) and all(SPAN.match(x) for x in r['hours'].split()),r)

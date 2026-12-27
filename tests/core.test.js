@@ -97,3 +97,37 @@ test('old saved addresses move to branch IDs',()=>{
 test('map places never pass a price or vibe filter they have no evidence for',()=>{for(const k of ['cute','cozy','date','cheap','menu'])assert.equal(C.search(wide,C.understand('',[k]),ctx({status:()=>({open:false,end:0,state:'unknown'})})).length,0,k)})
 test('small & local leaves out known chains on the map',()=>{const r=C.search(wide,C.understand('',['local']),ctx({status:()=>({open:false,end:0,state:'unknown'})})).map(x=>x.r.name);for(const n of ['McDonald\'s','Starbucks','Subway'])assert.ok(!r.includes(n),n);assert.ok(r.length>1500)})
 test('distance is close to a known pair',()=>assert.ok(Math.abs(C.miles({latitude:45.52211,longitude:-122.67354},get('Tiny’s Coffee'))-1.16)<.1))
+
+// ---- Everyday requests ----
+const HERE={date:'2026-12-30',hour:18.5} // a Wednesday
+const at=(text,here=HERE)=>{const w=C.when(C.understand(text).when,here);return w&&(w.isNow?'now':w.date+' '+w.hour)}
+test('days and times in a request become a Portland date and hour',()=>{
+ for(const [text,want] of [['dinner tonight','now'],['tonight','now'],['brunch sunday','2027-01-03 10.5'],['open at 9pm','2026-12-30 21'],['open at 5pm','2026-12-31 17'],['tomorrow at noon','2026-12-31 12'],['friday night','2027-01-01 19'],['quick lunch','2026-12-31 12.5'],['until midnight','2026-12-31 0'],['saturday at 7','2027-01-02 19'],['coffee at 7:30am tomorrow','2026-12-31 7.5'],['this weekend','2027-01-02 18.5'],['brunch',null],['date night',null],['after midnight',null]])
+  assert.equal(at(text),want,text)
+ assert.equal(at('brunch sunday',{date:'2027-01-03',hour:10}),'now')
+ assert.equal(at('brunch sunday',{date:'2027-01-03',hour:20}),'2027-01-10 10.5')
+ assert.equal(at('tonight',{date:'2026-12-30',hour:9}),'2026-12-30 19')
+ assert.equal(C.withoutTime('thai tomorrow at 7pm'),'thai');assert.equal(C.withoutTime('Cozy Thai'),'Cozy Thai')
+})
+test('prices in everyday words',()=>{
+ for(const [text,limit] of [['$15',15],['under 15',15],['burgers under $15',15],['$10-20',20],['around $20',20],['20 bucks',20],['lunch at 12',Infinity],['party of 6',Infinity]])assert.equal(C.understand(text).limit,limit,text)
+ for(const text of ['not too expensive','reasonably priced','not pricey'])assert.deepEqual([...C.understand(text).need],['cheap'],text)
+ assert.equal(C.withoutPrice('ramen under $19'),'ramen')
+})
+test('unknown facts are named, never matched or silently dropped',()=>{
+ for(const text of ['kid friendly pizza','dog friendly','quiet','happy hour','big group','party of 6'])assert.ok(C.understand(text).read.some(x=>x[2]==='warn'&&/no information/.test(x[1])),text)
+ assert.deepEqual(C.understand('kid friendly pizza').terms,['pizza'])
+})
+test('neighborhoods, sides of town and restaurant names',()=>{
+ assert.equal(C.understand('sushi in the pearl').hood,'Pearl District');assert.equal(C.understand('st. johns').terms.length,0)
+ assert.equal(C.understand('tacos northeast').side,'NE')
+ const a=C.understand('Cozy Congee',[],0,x=>x==='cozy congee');assert.equal(a.need.size,0);assert.deepEqual(a.terms,['cozy','congee'])
+ assert.equal(C.understand('burger king').hood,'')
+})
+test('words match foods, not fragments or lookalike dishes',()=>{
+ const r=(o)=>({id:'x',name:'Cafe',address:'1 SE Oak St',cuisine:'Bowls',count:1,menus:[],hours:'0-24',okAt:0,...o})
+ const c={now:0,isNow:true,date:'2026-12-30',hour:12,area:'',type:'',origin:null,radius:0,sort:'best',maxWait:null,wait:()=>null,status:x=>C.status(x,'2026-12-30',12,0)}
+ const n=(q,o)=>C.search([r(o)],C.understand(q),c).length
+ assert.equal(n('pho',{tip:'Use the phone line'}),0);assert.equal(n('tacos',{cuisine:'Mexican'}),1)
+ assert.equal(n('thai',{menus:[{start:0,end:30,items:[{name:'Thai bowl',price:9}]}]}),0);assert.equal(n('not fast food',{extra:'fastfood'}),0)
+})

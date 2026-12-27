@@ -22,6 +22,11 @@ class Reader(unittest.TestCase):
     def test_prices(self):
         got=Live.prices(TINY['menus'][0],FOOD);self.assertEqual((got['Lox bagel'],got['Turkey club']),(12,13));self.assertNotIn('Avocado toast',got)
         with self.assertRaises(ValueError):Live.prices(TINY['menus'][0],'our new menu is coming soon')
+    def test_cut_off_pages_are_not_read(self):
+        self.assertTrue(Live.whole(b'abc',None));self.assertTrue(Live.whole(b'abc','3'));self.assertFalse(Live.whole(b'ab','3'));self.assertFalse(Live.whole(b'x'*(Live.LIMIT+1),None))
+    def test_prices_stored_as_data(self):
+        raw=r'x \"price\":\"21\",\"title\":\"Beef Kafta*\"} {"price":"29","title":"steelhead trout"} {"price":"23","title":"Hawaij Spiced Chicken Thigh"}'
+        self.assertEqual(Live.prices(rec('Tusk')['menus'][0],Live.embedded(raw)),{'Beef kafta':21,'Steelhead trout':29,'Hawaij-spiced chicken thigh':23})
     def test_notice(self):
         self.assertIn('closed christmas day',Live.notice('Hello. closed christmas day, new year’s day. find us'));self.assertEqual(Live.notice('our holiday bonus card offer is back'),'')
     def test_change_then_timeout_then_unreadable(self):

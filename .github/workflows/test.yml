@@ -1,0 +1,35 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node --test tests/core.test.js
+      - run: python3 tests/test_data.py
+      - run: python3 tests/test_live.py
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]   # webkit is the engine behind Safari and every iPhone browser
+    env:
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: python3 build.py
+      - run: npm install --no-save --no-package-lock playwright@1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tests/ui.cjs
+      - run: node tests/live.cjs
+      - if: matrix.browser == 'chromium'
+        run: node tests/offline.cjs

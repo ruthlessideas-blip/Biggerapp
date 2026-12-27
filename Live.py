@@ -29,12 +29,22 @@ def clean(s):
     s=re.sub(r'(?is)<(script|style|svg)\b.*?</\1>',' ',s)
     s=html.unescape(re.sub('<[^>]+>',' ',s)).replace('\u2013','-').replace('\u2014','-').replace("'",'\u2019')
     return ' '.join(s.lower().split())
+def embedded(raw):
+    """Some menu pages carry prices only as data for a script. Return them as plain 'dish $12' text."""
+    pairs=re.findall(r'"price":"(\d+(?:\.\d+)?)","title":"([^"<>]{2,80})"',raw.replace('\\"','"'))
+    return ' '.join(clean(title)+' $'+price for price,title in pairs)
+LIMIT=8000000      # the largest page read, in bytes
+def whole(raw,length):
+    """False when a page was cut short. Half a page must never look like a changed page."""
+    return len(raw)<=LIMIT and not(length and length.isdigit() and len(raw)<int(length))
 def fetch_once(url):
     """Return (Page, seconds the site asked us to wait)."""
     try:
         with urlopen(Request(url,headers={'User-Agent':AGENT,'Cache-Control':'no-cache'}),timeout=12) as r:
             if not r.url.startswith('https://'):return Page('offline',''),0
-            text=clean(r.read(3500000).decode('utf8','ignore'))
+            raw=r.read(LIMIT+1)
+            if not whole(raw,r.headers.get('Content-Length')):return Page('offline',''),2
+            raw=raw.decode('utf8','ignore');text=(clean(raw)+' '+embedded(raw)).strip()
         if len(text)<900 and re.search(r'request is being verified|just a moment|verify you are human|enable javascript and cookies',text):return Page('blocked',''),0
         return Page('ok',text),0
     except HTTPError as e:

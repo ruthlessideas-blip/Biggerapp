@@ -18,12 +18,14 @@
   "pickup": "https://order.sizzlepie.com/order/sizzle-pie-west-949-sw-oak-st?diningOption=takeout",
   "menuURL": "",
   "lighter": "",
-  "diet": "v",
+  "diet": "vg",
+  "extra": "vegetarian vegan gluten free crust salads knots",
   "count": 1,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [],
+  "hood": "Downtown"
  },
  {
   "id": "afuri-izakaya-923-se-7th-ave",
@@ -45,6 +47,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "noodles izakaya",
   "count": null,
   "season": [],
   "closed": [],
@@ -104,7 +107,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Buckman"
  },
  {
   "id": "little-big-burger-2038-ne-alberta-st",
@@ -126,6 +130,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "g",
+  "extra": "fastfood quick service",
   "count": 7,
   "season": [],
   "closed": [],
@@ -160,7 +165,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Vernon"
  },
  {
   "id": "little-big-burger-3810-se-division-st",
@@ -182,6 +188,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "g",
+  "extra": "fastfood quick service",
   "count": 7,
   "season": [],
   "closed": [],
@@ -216,7 +223,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Richmond"
  },
  {
   "id": "little-big-burger-3704-sw-bond-ave",
@@ -238,6 +246,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "g",
+  "extra": "fastfood quick service",
   "count": 7,
   "season": [],
   "closed": [],
@@ -272,7 +281,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "South Portland"
  },
  {
   "id": "screen-door-1131-nw-couch-st",
@@ -294,11 +304,13 @@
   "menuURL": "",
   "lighter": "The restaurant suggests Tuesday to Thursday for lighter crowds.",
   "diet": "",
+  "extra": "brunch breakfast dinner comfort food",
   "count": 2,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [],
+  "hood": "Pearl District"
  },
  {
   "id": "screen-door-2337-e-burnside-st",
@@ -320,11 +332,13 @@
   "menuURL": "",
   "lighter": "The restaurant suggests Tuesday to Thursday for lighter crowds.",
   "diet": "",
+  "extra": "brunch breakfast dinner comfort food",
   "count": 2,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [],
+  "hood": "Kerns"
  },
  {
   "id": "grassa-1205-sw-washington-st",
@@ -346,10 +360,20 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "noodles meatballs salads cocktails",
   "count": 7,
   "season": [],
   "closed": [],
-  "vibes": {},
+  "vibes": {
+   "lively": [
+    "“stoner-rock on the turntable” and an “epic eagle motif on the wall”",
+    "site"
+   ],
+   "casual": [
+    "“artisan comfort food slung in a no-frills fashion”",
+    "site"
+   ]
+  },
   "menus": [
    {
     "meal": "",
@@ -405,7 +429,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Downtown"
  },
  {
   "id": "grassa-1506-nw-23rd-ave",
@@ -427,10 +452,20 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "noodles meatballs salads cocktails",
   "count": 7,
   "season": [],
   "closed": [],
-  "vibes": {},
+  "vibes": {
+   "lively": [
+    "“stoner-rock on the turntable” and an “epic eagle motif on the wall”",
+    "site"
+   ],
+   "casual": [
+    "“artisan comfort food slung in a no-frills fashion”",
+    "site"
+   ]
+  },
   "menus": [
    {
     "meal": "",
@@ -486,7 +521,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Northwest District"
  },
  {
   "id": "grassa-1375-se-hawthorne-blvd",
@@ -508,10 +544,20 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "noodles meatballs salads cocktails",
   "count": 7,
   "season": [],
   "closed": [],
-  "vibes": {},
+  "vibes": {
+   "lively": [
+    "“stoner-rock on the turntable” and an “epic eagle motif on the wall”",
+    "site"
+   ],
+   "casual": [
+    "“artisan comfort food slung in a no-frills fashion”",
+    "site"
+   ]
+  },
   "menus": [
    {
     "meal": "",
@@ -567,7 +613,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Buckman"
  },
  {
   "id": "voodoo-doughnut-22-sw-3rd-avenue",
@@ -588,12 +635,54 @@
   "pickup": "https://www.voodoodoughnut.com/locations/",
   "menuURL": "",
   "lighter": "",
-  "diet": "",
+  "diet": "v",
+  "extra": "donut doughnuts dessert sweets",
   "count": null,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.voodoodoughnut.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "Bacon maple bar",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Voodoo doll",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Portland cream",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Churro cheesecake",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Apple fritter",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Glazed old fashioned",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Old Town"
  },
  {
   "id": "voodoo-doughnut-1501-ne-davis-st",
@@ -614,12 +703,54 @@
   "pickup": "https://www.voodoodoughnut.com/locations/",
   "menuURL": "",
   "lighter": "",
-  "diet": "",
+  "diet": "v",
+  "extra": "donut doughnuts dessert sweets",
   "count": null,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.voodoodoughnut.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "Bacon maple bar",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Voodoo doll",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Portland cream",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Churro cheesecake",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Apple fritter",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Glazed old fashioned",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Kerns"
  },
  {
   "id": "bollywood-theater-2039-ne-alberta-st",
@@ -641,11 +772,13 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "",
   "count": 1,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [],
+  "hood": "Vernon"
  },
  {
   "id": "my-fathers-place-523-se-grand-ave",
@@ -660,23 +793,37 @@
   "cuisine": "Diner",
   "image": 10,
   "why": "Spacious booths and old-school diner food well past midnight.",
-  "tip": "Bar and comfort food. Call for late-night kitchen hours and age restrictions.",
+  "tip": "Bar and comfort food. Call for late-night kitchen hours and age restrictions. Its site says family-owned and operated.",
   "source": "https://www.myfathersplacepdx.com/location",
   "reserve": "",
   "pickup": "",
   "menuURL": "https://www.myfathersplacepdx.com/foodanddrink",
   "lighter": "",
   "diet": "",
+  "extra": "bar breakfast comfort food drinks cocktails",
   "count": 1,
   "season": [],
   "closed": [],
   "vibes": {
    "cozy": [
-    "Spacious booths and old-school diner food",
-    "read"
+    "“spacious and comfortable booths”",
+    "site"
+   ],
+   "historic": [
+    "“authentic old-school Portland comfort food and drinks since 1978”",
+    "site"
+   ],
+   "lively": [
+    "“some of the best people-watching in Portland”",
+    "site"
+   ],
+   "patio": [
+    "“patio dining”",
+    "site"
    ]
   },
-  "menus": []
+  "menus": [],
+  "hood": "Buckman"
  },
  {
   "id": "dennys-425-ne-hassalo-st",
@@ -698,11 +845,13 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "",
   "count": null,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [],
+  "hood": "Lloyd District"
  },
  {
   "id": "dennys-11950-n-center-ave",
@@ -724,11 +873,13 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "",
   "count": null,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [],
+  "hood": "Hayden Island"
  },
  {
   "id": "dennys-10428-se-stark-st",
@@ -750,11 +901,13 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "",
   "count": null,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [],
+  "hood": "Mill Park"
  },
  {
   "id": "lardo-1212-se-hawthorne-blvd",
@@ -776,11 +929,78 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "deli fries burger beer cocktails brussels sprouts tomato soup",
   "count": 2,
   "season": [],
   "closed": [],
-  "vibes": {},
-  "menus": []
+  "vibes": {
+   "casual": [
+    "“a uniquely smash-mouth deli experience” that began as a food cart",
+    "read"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.lardosandwiches.com/menu",
+    "style": null,
+    "items": [
+     {
+      "name": "Pork meatball banh mi",
+      "price": 16,
+      "find": ""
+     },
+     {
+      "name": "Korean pork shoulder",
+      "price": 16,
+      "find": ""
+     },
+     {
+      "name": "Italian tuna melt",
+      "price": 16,
+      "find": ""
+     },
+     {
+      "name": "Griddled mortadella",
+      "price": 15,
+      "find": ""
+     },
+     {
+      "name": "Smokey Cubano",
+      "price": 16,
+      "find": ""
+     },
+     {
+      "name": "Bronx Bomber",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Pho’rench dip",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Porchetta",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Nashville hot fried chicken",
+      "price": 16,
+      "find": ""
+     },
+     {
+      "name": "Rhinestone breakfast burrito",
+      "price": 15,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Hosford-Abernethy"
  },
  {
   "id": "pambiche-2811-ne-glisan-st",
@@ -802,11 +1022,30 @@
   "menuURL": "https://www.pambiche.com/menus",
   "lighter": "",
   "diet": "",
+  "extra": "cubano sandwiches empanadas bakery pastry dessert cocktails coffee caribbean comfort food",
   "count": 1,
   "season": [],
   "closed": [],
-  "vibes": {},
-  "menus": []
+  "vibes": {
+   "lively": [
+    "“feel the rumba, son and cha-cha-cha”",
+    "site"
+   ],
+   "historic": [
+    "“a funky turn of the century Victorian landmark”",
+    "site"
+   ],
+   "patio": [
+    "“sip on a mojito in our landmark patio”",
+    "site"
+   ],
+   "cozy": [
+    "“Cuban comfort food straight out of abuela’s kitchen”",
+    "site"
+   ]
+  },
+  "menus": [],
+  "hood": "Kerns"
  },
  {
   "id": "kann-548-se-ash-st",
@@ -828,10 +1067,16 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "caribbean cocktails seafood steak dessert live-fire",
   "count": 1,
   "season": [],
   "closed": [],
-  "vibes": {},
+  "vibes": {
+   "date": [
+    "A reservations-first “live-fire restaurant” from a James Beard Award-winning chef",
+    "read"
+   ]
+  },
   "menus": [
    {
     "meal": "Dinner",
@@ -867,7 +1112,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Buckman"
  },
  {
   "id": "tusk-2448-e-burnside-st",
@@ -888,7 +1134,8 @@
   "pickup": "https://order.toasttab.com/online/tusk",
   "menuURL": "https://www.tuskpdx.com/menus",
   "lighter": "",
-  "diet": "",
+  "diet": "v",
+  "extra": "middle eastern hummus vegetarian cocktails happy hour",
   "count": 1,
   "season": [],
   "closed": [],
@@ -906,7 +1153,38 @@
     "site"
    ]
   },
-  "menus": []
+  "menus": [
+   {
+    "meal": "Dinner",
+    "start": 15,
+    "end": 30,
+    "url": "https://www.tuskpdx.com/menus",
+    "style": "after",
+    "items": [
+     {
+      "name": "Beef kafta",
+      "price": 21,
+      "find": "beef kafta"
+     },
+     {
+      "name": "Steelhead trout",
+      "price": 29,
+      "find": "steelhead trout"
+     },
+     {
+      "name": "Hawaij-spiced chicken thigh",
+      "price": 23,
+      "find": "hawaij spiced chicken thigh"
+     },
+     {
+      "name": "Kabocha squash",
+      "price": 22,
+      "find": "kabocha squash"
+     }
+    ]
+   }
+  ],
+  "hood": "Buckman"
  },
  {
   "id": "tinys-coffee-1412-se-12th-ave",
@@ -928,6 +1206,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "",
   "count": 1,
   "season": [],
   "closed": [],
@@ -998,7 +1277,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Buckman"
  },
  {
   "id": "mothers-bistro-121-sw-3rd-ave",
@@ -1020,13 +1300,18 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "brunch comfort food cocktails bar deli dessert",
   "count": 1,
   "season": [],
   "closed": [],
   "vibes": {
    "cozy": [
-    "“Comfort food that takes you home again”",
+    "“sumptuous fabric-upholstered booths” that “make you feel warm and comfortable”",
     "site"
+   ],
+   "date": [
+    "“sparkling chandeliers and velvet upholstery” in the bar",
+    "read"
    ]
   },
   "menus": [
@@ -1147,7 +1432,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Downtown"
  },
  {
   "id": "hubers-cafe-411-sw-3rd-ave",
@@ -1169,6 +1455,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "g",
+  "extra": "drinks cocktails bar",
   "count": 1,
   "season": [],
   "closed": [
@@ -1251,7 +1538,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Downtown"
  },
  {
   "id": "pine-state-biscuits-1717-nw-23rd-ave",
@@ -1273,6 +1561,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "southern brunch comfort food",
   "count": 6,
   "season": [],
   "closed": [],
@@ -1307,7 +1596,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Northwest District"
  },
  {
   "id": "pine-state-biscuits-2204-ne-alberta-st",
@@ -1329,6 +1619,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "southern brunch comfort food",
   "count": 6,
   "season": [],
   "closed": [],
@@ -1363,7 +1654,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Concordia"
  },
  {
   "id": "pine-state-biscuits-1100-se-division-st-100",
@@ -1385,6 +1677,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "southern brunch comfort food",
   "count": 6,
   "season": [],
   "closed": [],
@@ -1419,7 +1712,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Hosford-Abernethy"
  },
  {
   "id": "pine-state-biscuits-125-ne-schuyler-st",
@@ -1441,6 +1735,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "southern brunch comfort food",
   "count": 6,
   "season": [],
   "closed": [],
@@ -1475,7 +1770,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Eliot"
  },
  {
   "id": "pine-state-food-truck-7151-ne-prescott-st",
@@ -1497,11 +1793,13 @@
   "menuURL": "",
   "lighter": "",
   "diet": "",
+  "extra": "southern brunch food cart",
   "count": 6,
   "season": [],
   "closed": [],
   "vibes": {},
-  "menus": []
+  "menus": [],
+  "hood": "Cully"
  },
  {
   "id": "laughing-planet-4110-se-woodstock-blvd",
@@ -1523,12 +1821,21 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "vegetarian salads soups smoothies fastfood quick service",
   "count": 10,
   "season": [],
   "closed": [],
   "vibes": {
+   "cute": [
+    "“a fun, quirky ambiance”",
+    "site"
+   ],
    "casual": [
     "“a relaxed and casual environment”",
+    "site"
+   ],
+   "lively": [
+    "“a lively, friendly world”",
     "site"
    ]
   },
@@ -1577,7 +1884,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Woodstock"
  },
  {
   "id": "laughing-planet-3320-se-belmont-st",
@@ -1599,12 +1907,21 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "vegetarian salads soups smoothies fastfood quick service",
   "count": 10,
   "season": [],
   "closed": [],
   "vibes": {
+   "cute": [
+    "“a fun, quirky ambiance”",
+    "site"
+   ],
    "casual": [
     "“a relaxed and casual environment”",
+    "site"
+   ],
+   "lively": [
+    "“a lively, friendly world”",
     "site"
    ]
   },
@@ -1653,7 +1970,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Sunnyside"
  },
  {
   "id": "laughing-planet-4405-sw-vermont-st",
@@ -1675,12 +1993,21 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "vegetarian salads soups smoothies fastfood quick service",
   "count": 10,
   "season": [],
   "closed": [],
   "vibes": {
+   "cute": [
+    "“a fun, quirky ambiance”",
+    "site"
+   ],
    "casual": [
     "“a relaxed and casual environment”",
+    "site"
+   ],
+   "lively": [
+    "“a lively, friendly world”",
     "site"
    ]
   },
@@ -1729,7 +2056,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Hayhurst"
  },
  {
   "id": "laughing-planet-1914-ne-42nd-ave",
@@ -1751,12 +2079,21 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "vegetarian salads soups smoothies fastfood quick service",
   "count": 10,
   "season": [],
   "closed": [],
   "vibes": {
+   "cute": [
+    "“a fun, quirky ambiance”",
+    "site"
+   ],
    "casual": [
     "“a relaxed and casual environment”",
+    "site"
+   ],
+   "lively": [
+    "“a lively, friendly world”",
     "site"
    ]
   },
@@ -1805,7 +2142,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Hollywood"
  },
  {
   "id": "laughing-planet-909-nw-21st-ave",
@@ -1827,12 +2165,21 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "vegetarian salads soups smoothies fastfood quick service",
   "count": 10,
   "season": [],
   "closed": [],
   "vibes": {
+   "cute": [
+    "“a fun, quirky ambiance”",
+    "site"
+   ],
    "casual": [
     "“a relaxed and casual environment”",
+    "site"
+   ],
+   "lively": [
+    "“a lively, friendly world”",
     "site"
    ]
   },
@@ -1881,7 +2228,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Northwest District"
  },
  {
   "id": "harlow-3715-se-division-st",
@@ -1903,6 +2251,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "vegetarian juice smoothies healthy salads",
   "count": 2,
   "season": [
    11,
@@ -1916,6 +2265,10 @@
    "patio": [
     "“Outdoor seating available”",
     "site"
+   ],
+   "casual": [
+    "“We invite you to join us, eat, drink, hang out & revitalize”",
+    "read"
    ]
   },
   "menus": [
@@ -1958,7 +2311,8 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Richmond"
  },
  {
   "id": "harlow-505-nw-23rd-ave",
@@ -1980,6 +2334,7 @@
   "menuURL": "",
   "lighter": "",
   "diet": "vg",
+  "extra": "vegetarian juice smoothies healthy salads",
   "count": 2,
   "season": [
    11,
@@ -1993,6 +2348,10 @@
    "patio": [
     "“Outdoor seating available”",
     "site"
+   ],
+   "casual": [
+    "“We invite you to join us, eat, drink, hang out & revitalize”",
+    "read"
    ]
   },
   "menus": [
@@ -2035,6 +2394,7 @@
      }
     ]
    }
-  ]
+  ],
+  "hood": "Northwest District"
  }
 ]
