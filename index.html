@@ -1,293 +1,93 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NoWait Eats</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fffdf8;color:#241f19;font:15px Arial,sans-serif}header{background:white;border-bottom:1px solid #ebe7df}nav,main{width:min(1160px,91%);margin:auto}nav,.row,button,label,form,.meta{display:flex;align-items:center;gap:9px}nav{height:78px;gap:32px}strong{font-size:26px;letter-spacing:-1.5px;font-weight:1000;margin-right:20px}em{color:#f25120;font-style:normal}button,input,select{font:inherit;color:inherit;border:none;background:none;cursor:pointer}button,label{font-weight:600;font-size:14px;white-space:nowrap}button{padding:0}svg{width:19px;height:19px;flex-shrink:0}nav button{height:100%;border-bottom:3px solid transparent;padding-top:3px}nav .active{color:#e94b16;border-color:currentColor}.end{margin-left:auto}select{appearance:none;outline-offset:4px}label{position:relative}label:after{content:'';position:absolute;right:2px;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}select{padding-right:19px}
-section{margin:28px 0 27px;background:#ffe6c9 url(burger.svg) right 3% center/auto 97% no-repeat;padding:42px;border-radius:24px}h1,h2,h3{margin:0;letter-spacing:-.9px}h1{font-size:clamp(38px,4.2vw,60px);letter-spacing:-3px;font-weight:1000}p{font-size:17px;margin:10px 0 26px}form{background:white;border-radius:15px;padding:7px 7px 7px 19px;width:64%;box-shadow:0 4px 12px #80411012}input{width:0;flex:1;cursor:text}form label{border-left:1px solid #ddd;padding:6px 0 6px 18px;margin-right:12px}form button,.orange{background:#f55321;color:white;border-radius:10px;padding:16px 23px}
-#filters{flex-wrap:wrap;gap:10px}#filters button,#filters label{border:1px solid #dedbd4;padding:11px 17px;border-radius:30px;background:white}#filters label:after{right:17px}#filters .active{background:#26231f;color:white;border-color:#26231f}button:hover,article:hover{filter:brightness(.96)}.heading{margin:33px 0 19px}h2{font-size:28px}small{color:#766f66;font-size:14px}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}article{background:white;border:1px solid #ebe6dc;border-radius:19px;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 3px 8px #38210706}img{display:block;width:100%;aspect-ratio:1.77;object-fit:cover}.heart,.badge{position:absolute;top:15px;border-radius:30px}.heart{right:15px;background:white;padding:9px}.liked{color:#f55321}.liked svg{fill:currentColor}.badge{left:15px;background:#e0f8df;color:#155c34;font-size:13px;font-weight:bold;padding:8px 12px;gap:6px}.badge:before{content:'';background:#219956;width:8px;height:8px;border-radius:50%}.wait{background:#fff1cf;color:#824312}.wait:before{background:#ec9322}.info{padding:17px 19px 20px}h3{font-size:21px;letter-spacing:-.6px}.meta{margin-top:9px;color:#69655e;font-size:14px}.star{color:#ff9700;font-size:18px}footer{padding:30px 0;color:#767068}dialog{border:none;border-radius:20px;padding:0;width:min(420px,92%)}dialog::backdrop{background:#17110d88}#close{position:absolute;right:12px;top:12px;background:white;border-radius:50%;padding:7px 12px;font-size:20px}
-@media(max-width:1000px){section{background-size:30%;padding:26px}form{width:73%}#grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:740px){nav{height:64px;gap:14px}strong{font-size:20px;margin:0}nav button span{display:none}nav label{font-size:12px}section{padding:22px 16px;margin:16px 0;background-position:right top 12px;background-size:37%}h1{font-size:34px;letter-spacing:-2px}h1 em{display:block}p{font-size:14px;max-width:65%;margin-bottom:16px}form{width:100%;flex-wrap:wrap;padding:10px}input{min-width:78%;height:32px}form label{border:0;padding-left:0}form button{margin-left:auto;padding:12px 17px}#filters button,#filters label{padding:9px 12px;font-size:13px}#grid{grid-template-columns:1fr}h2{font-size:22px}.heading small{display:none}.heading label{font-size:12px}.heading{margin:24px 0 14px}}
-form{width:68%}form label{padding-left:10px;margin-right:2px}form button{padding:15px}#filters .active{background:#28231e}#filters{margin-bottom:12px}#grid{align-items:start}.info{line-height:1.45}.info a,dialog a{color:#ac360f;font-weight:bold;text-decoration:none}a:hover{text-decoration:underline}.info .row{flex-wrap:wrap}.info small{display:block;margin-top:8px}.meta{flex-wrap:wrap;gap:5px}.heading{margin-top:24px}article img{aspect-ratio:2.08}.actions{border-top:1px solid #eee;padding-top:12px;margin-top:14px;justify-content:space-between;font-size:14px}.actions button{color:#ac360f}.actions a{color:#453e35}dialog{width:min(470px,95%);max-height:90dvh}dialog img{aspect-ratio:2.7}dialog .info p{font-size:15px;margin:12px 0}summary{cursor:pointer;font-weight:bold;margin:14px 0}dialog label{margin-top:14px;display:block;background:#fff0db;padding:12px;border-radius:10px}dialog label:after{right:18px;top:45%}dialog select{width:100%}#notice{line-height:1.5;color:#665d55;font-size:14px}#filters button,#filters label{font-size:13px;padding:10px 13px}#filters label:after{right:13px}.closed{background:#f7f3ec;color:#51483f}.closed:before{background:#817c77}.info time{float:right}.heart{z-index:1}article:focus-visible{outline:3px solid orange}nav .end{max-width:40%}footer{line-height:1.5}#count{display:inline}
-@media(max-width:1050px){form{width:100%}section{background-size:23%;background-position:98% 0}section p{max-width:72%}}
-@media(max-width:740px){section{background-size:32%;background-position:99% 12px}form{gap:5px}form label{padding:2px 0;border:0;font-size:13px}form button{padding:11px 8px;font-size:13px}form svg{width:16px}form label svg{display:none}nav{gap:10px}nav select{font-size:12px;width:100%}#filters{gap:6px}#filters button,#filters label{font-size:12px;padding:9px 10px}#filters label:after{right:9px}h2{font-size:20px}#count{font-size:12px}.heading{gap:4px}}
-#vibes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}#vibes button,#vibes label{border:1px solid #e3d9ca;border-radius:22px;padding:11px 15px;background:white}#vibes label:after{right:15px}#vibes .active{background:#ffead8;border-color:#fc8250;color:#913009}.verdict{font-size:15px;margin:12px 0 6px;line-height:1.45}.prices{color:#21603e;font-weight:bold;font-size:14px}.foodlist{padding:0;list-style:none}.foodlist li{padding:5px 0;border-bottom:1px solid #eee}.foodlist b{float:right}.actions a,.actions button{padding:6px 0}#notice{max-width:820px}#notice b{color:#94350c}#filters{margin-top:6px}form{width:70%}@media(max-width:1050px){form{width:100%}}@media(max-width:740px){#vibes button,#vibes label{font-size:13px;padding:10px 12px}#vibes label:after{right:12px}form{flex-wrap:wrap}.actions{gap:7px}section p{max-width:74%}}
-body{background:#fffcf6;color:#251f19}header{background:#fffcf6}nav{height:76px}nav strong{font-size:28px;letter-spacing:-1.8px}nav strong em{margin-left:-4px}#group svg{width:22px;height:22px}nav label.end{border:1px solid #e5ded4;padding:11px 14px;border-radius:25px;background:white}nav label.end:after{right:15px}
-section{background-color:#ffe4bf;border-radius:28px;background-position:96% center;background-size:auto 96%;padding:42px 46px;margin:22px 0 24px}h1{font-family:Georgia,serif;letter-spacing:-3.6px;font-size:clamp(48px,5vw,72px);font-weight:bold;line-height:1.06}h1 em{font-style:italic;color:#c63e13}section p{margin:13px 0 24px;color:#4e392b}
-form{border-radius:40px;padding:7px 7px 7px 22px;width:68%;box-shadow:0 4px 0 #50220b0a}form button,.orange{background:#cb4016;border-radius:30px;padding:15px 24px}input{font-size:16px}
-#vibes{gap:10px;margin:0;align-items:center}#vibes button,#vibes label{border-color:#ded7cd;padding:12px 17px}#vibes .active{background:#28231e;color:white;border-color:#28231e}#vibes #more{margin-left:auto}#vibes button svg{width:17px;height:17px}#filters{padding:14px 0 0}#filters[hidden],[hidden]{display:none!important}#filters label{background:white}.heading{margin:31px 0 18px}#count{background:#f1ece4;padding:5px 10px;border-radius:30px;font-weight:bold}#notice{margin:14px 0 0;font-size:13px}.heading h2{font-size:29px;letter-spacing:-1px}.heading button{border:1px solid #ded7cd;background:white;border-radius:30px;padding:10px 16px}
-article{display:flex;flex-direction:column;box-shadow:0 4px 12px #39200406;border-radius:21px}#grid{align-items:stretch;gap:22px}article img{aspect-ratio:1.85}article .info{display:flex;flex-direction:column;flex:1;padding:17px 20px 12px}article h3{font-size:23px}article .actions{margin-top:auto}article .prices{padding-bottom:14px}.meta{margin-top:3px}.verdict{color:#50483f}.badge{background:white;color:#205336}.badge.closed{color:#51483f}.badge.closed:before{background:#938775}
-.party{padding:36px 25px 26px}.party h2{margin:12px 0 20px}.party small{letter-spacing:1px;font-weight:bold}.party img{border-radius:15px;aspect-ratio:1.65;margin-bottom:15px;touch-action:pan-y}.party button{width:100%;justify-content:center;margin-top:14px}.party #pass{background:#f3eee6;color:#28231e}.winner{justify-content:space-between!important;padding:13px;text-align:left;background:#fff1dc;border-radius:12px;white-space:normal}.winner small{display:block;letter-spacing:0;font-weight:400;margin-top:6px}#close{box-shadow:0 1px 7px #0002}button:disabled{opacity:.48;cursor:default}
-@media(max-width:1050px){section{background-size:29%;background-position:right 3% top;padding:32px}form{width:100%}#vibes #more{margin-left:0}nav{gap:18px}}
-@media(max-width:740px){nav{gap:13px;height:64px}nav strong{font-size:21px;margin:0;letter-spacing:-1px}nav strong em{margin-left:0}nav label.end{padding:7px;gap:3px;width:auto;max-width:33%}nav label.end:after{right:9px}nav label svg{display:none}nav select{padding-right:15px}section{padding:23px 17px 17px;border-radius:20px;margin:12px 0 16px;background-size:40%;background-position:100% 8px}h1{font-size:clamp(34px,9.5vw,45px);letter-spacing:-1.8px}section p{font-size:14px;margin:10px 0 15px;max-width:100%;line-height:1.4}form{border-radius:17px;padding:10px 11px;gap:8px}form label{font-size:13px}form button{padding:12px}form input{min-width:78%;height:36px}#vibes{gap:7px}#vibes button{padding:10px 11px;font-size:12px;gap:5px}#vibes button svg{width:15px;height:15px}.heading{margin:20px 0 13px}.heading h2{font-size:22px}#count{padding:4px 6px}.heading button{padding:7px;font-size:12px}.heading button svg{display:none}#grid{gap:16px}.heading label{gap:3px}.heading select{max-width:109px}.heading label svg{display:none}}
-@media(max-width:385px){nav{gap:9px}nav strong{font-size:18px}.heading h2{font-size:19px}#count{display:none}form button{padding:11px 7px}form{gap:3px}}
-@media(max-width:740px){#vibes button{padding:11px 9px}#vibes #menu svg{display:none}.heading button{padding:9px 7px}.heading{margin-top:16px}#notice{margin-top:10px}article .actions{gap:6px}article .actions a,article .actions button{font-size:13px}}
-@media(max-width:385px){#vibes button svg{display:none}#vibes button{padding:11px 8px}}
-#fresh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:15px;font-size:13px;color:#5e5548}#fresh button{font-size:13px;color:#a6370e;text-decoration:underline}#fresh strong{font:700 13px Arial;letter-spacing:0;margin:0;color:#2f6645}#fresh a{color:#953615}#notice{margin-top:5px}.checked{font-size:12px;color:#62594f;line-height:1.4;padding-bottom:9px}.checked.warn{color:#9a3a09}.heading{margin-top:20px}</style>
-<meta name="theme-color" content="#fffdf8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<header><nav><strong>NoWait<em> Eats</em></strong><button id="explore" class="active" aria-label="Explore"><i>compass</i><span>Explore</span></button><button id="saved" aria-label="Saved"><i>heart</i><span>Saved</span></button><button id="group" aria-label="Group pick"><i>people</i><span>Group pick</span></button><label class="end"><i>pin</i><select id="area" aria-label="Area"><option value="">Portland, OR</option><option>NW</option><option>SW</option><option>NE</option><option>SE</option><option>N</option></select></label></nav></header>
-<main><section><h1>Hungry? <em>Pick a vibe.</em></h1><p>Portland spots for your mood and budget.</p>
-<form><i>search</i><input type="search" placeholder="Try “cute, semi-cheap, good menu”" aria-label="Search"><label><select id="day" aria-label="Day"><option value="">Today</option></select></label><label><i>clock</i><select id="when" aria-label="Dining time"><option value="">Now</option></select></label><button>Find food</button></form></section>
-<div id="vibes"><button id="all">All</button><button id="open"><i>clock</i>Open now</button><button id="local"><i>house</i>Non-chain</button><button id="cute"><i>spark</i>Cute</button><button id="cozy"><i>cup</i>Cozy</button><button id="cheap">Semi-cheap</button><button id="menu"><i>food</i>Good menu</button><button id="more" aria-expanded="false"><i>sliders</i>Filters</button></div>
-<div class="row" id="filters" hidden><label><select id="budget" aria-label="Maximum sample dish price"><option value="">Dish budget</option><option value="12">Up to $12</option><option value="15">Up to $15</option><option value="20">Up to $20</option><option value="25">Up to $25</option></select></label><label id="range" hidden><select id="radius" aria-label="Distance"><option value="">Any distance</option><option value="1">1 mile</option><option value="3">3 miles</option><option value="5">5 miles</option><option value="10">10 miles</option></select></label><button id="pickup"><i>bolt</i>Pickup</button><button id="reserve">Reservations</button><button id="late"><i>moon</i>24 hours</button><label><select id="type" aria-label="Cuisine"><option value="">Cuisine</option></select></label><label><select id="wait" aria-label="My wait notes"><option value="">My waits</option><option value="0">No wait</option><option value="10">Under 15 min</option></select></label></div>
-<div id="fresh" role="status"><strong id="coverage">Directory · Dec 26, 2026 PT</strong><span id="stamp">Offline copy · Open Live.py for updates</span><button id="refresh" hidden>Check again</button></div><div id="notice"></div><div class="row heading"><h2 id="title"></h2><small id="count" aria-live="polite"></small><button class="end" id="gps"><i>pin</i>Near me</button><label><i>sort</i><select id="sort" aria-label="Sort"><option>Open first</option><option>My waits</option><option>Closing soon</option><option>Name</option><option id="closest" disabled>Closest</option></select></label></div>
-<div id="grid"></div><footer>Non-chain uses a curated shortlist. Ownership is unverified. No live wait feed. Portland, Oregon · Pacific time · Regular hours from restaurant websites. Holidays, kitchen hours and seasonal schedules can vary. Photos illustrate cuisines, not actual interiors. Mood picks use restaurant descriptions and menus. Semi-cheap means a sample dish at $20 or less. Wait notes stay on this device and expire after 30 minutes.</footer>
-</main><dialog><div id="detail"></div><button id="close" aria-label="Close">×</button></dialog>
-<script src="data.js"></script><script>
-const paths={people:'M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0M17 4q6 3 0 7m0 3q5 1 5 7',sliders:'M3 7h5m4 0h9M3 17h9m4 0h5M8 5h4v4H8zM12 15h4v4h-4z',spark:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3M19 2v6m-3-3h6',house:'M3 10l9-8 9 8v11H3zM9 21v-8h6v8',cup:'M3 9h14v5q0 7-7 7t-7-7zM17 10h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3',heart:'M20.5 5.5Q16 1 12 6Q8 1 3.5 5.5Q-2 11 12 21Q26 11 20.5 5.5Z',pin:'M12 22Q-3 7 9 3Q20 0 20 10Q20 14 12 22ZM15 10a3 3 0 1 0-6 0a3 3 0 1 0 6 0',clock:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 2',search:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0M16 16l6 6',compass:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M16 8l-3 6-5 2 3-6z',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',food:'M3 3v6q3 5 6 0V3M6 3v18M19 21V3q-6 3-5 11h5',moon:'M21 14A10 10 0 0 1 10 3a10 10 0 1 0 11 11Z',sort:'M7 21V3L3 7M7 3l4 4M17 3v18l4-4M17 21l-4-4'}
-const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
-document.querySelectorAll('i').forEach(i=>i.outerHTML=icon(i.textContent))
-const $=id=>document.getElementById(id),q=document.querySelector('input'),modal=document.querySelector('dialog')
-const liveMode=false
-const edition='Dec 26, 2026 PT'
-let lastRead=0,loading=false
-const baseline=data.map(r=>r.hours)
-function evidence(r){
- const hours=r.issue==='review'?'Schedule needs confirmation':r.fetched?'Hours read from site':'Saved hours · '+edition
- return hours+(r.price?(r.newPrice?' · Prices read from menu':' · Saved prices'):'')
-}
-async function updateHours(){
- if(loading)return
- loading=true
- $('refresh').hidden=false
- $('refresh').disabled=true
- $('stamp').textContent='Checking official pages…'
- const control=new AbortController(),timeout=setTimeout(()=>control.abort(),50000)
- try{
-  const response=await fetch('/hours',{headers:{'X-NoWait':'1'},cache:'no-store',signal:control.signal})
-  if(!response.ok)throw Error()
-  const payload=await response.json()
-  let count=0,priceCount=0
-  data.forEach((r,i)=>{
-   const row=payload.rows[r.address]||{}
-   r.hours=row.hours||baseline[i]
-   r.fetched=!!row.hours;r.issue=row.issue
-   r.newPrice=row.prices||null
-   if(r.fetched)count++
-   priceCount+=r.newPrice?.length||0
-  })
-  lastRead=payload.time
-  $('coverage').textContent=count+' of '+data.length+' schedules read · '+priceCount+' dish prices'
-  $('stamp').textContent='Checked '+new Date(lastRead).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' PT · Refreshes every 15 min'
- }catch{
-  $('coverage').textContent='Refresh unavailable'
-  $('stamp').textContent='Using saved data · Check the official site'
-  data.forEach((r,i)=>{r.fetched=false;r.newPrice=null;r.hours=baseline[i]})
- }finally{
-  clearTimeout(timeout);loading=false;$('refresh').disabled=false
-  render()
- }
-}
-const days='Sun Mon Tue Wed Thu Fri Sat'.split(' ')
-function clock(h){return (Math.floor(h)%12||12)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'')+(h%24<12?' AM':' PM')}
-days.forEach((d,i)=>$('day').add(new Option(d,i)))
-for(let h=0;h<24;h+=.5)$('when').add(new Option(clock(h),h))
-for(let t of [...new Set(data.map(r=>r.cuisine))].sort())$('type').add(new Option(t,t))
-let prefs={likes:[],notes:{}},temporary=false
-try{prefs=JSON.parse(localStorage.portland||'null')||prefs}catch{temporary=true}
-function save(){try{localStorage.portland=JSON.stringify(prefs)}catch{temporary=true}}
-// Approximate Portland block centers, keyed to the catalog street addresses.
-const blocks={
-'949 SW Oak St':[45.5218,-122.6805],'923 SE 7th Ave':[45.5161,-122.6587],
-'2038 NE Alberta St':[45.559,-122.644], '3810 SE Division St':[45.505,-122.623],
-'3704 SW Bond Ave':[45.496,-122.671],'1131 NW Couch St':[45.524,-122.683],
-'2337 E Burnside St':[45.523,-122.641],'1205 SW Washington St':[45.521,-122.684],
-'1506 NW 23rd Ave':[45.533,-122.699],'1375 SE Hawthorne Blvd':[45.512,-122.652],
-'22 SW 3rd Avenue':[45.523,-122.673],'1501 NE Davis St':[45.525,-122.65],
-'2039 NE Alberta St':[45.559,-122.644],'523 SE Grand Ave':[45.519,-122.661],
-'425 NE Hassalo St':[45.531,-122.661],'11950 N Center Ave':[45.61,-122.683],
-'10428 SE Stark St':[45.519,-122.555],'1212 SE Hawthorne Blvd':[45.512,-122.653],
-'2811 NE Glisan St':[45.526,-122.637],'548 SE Ash St':[45.521,-122.66],
-'2448 E Burnside St':[45.523,-122.64],'1412 SE 12th Ave':[45.513,-122.654],
-'121 SW 3rd Ave':[45.522,-122.674],'411 SW 3rd Ave':[45.52,-122.675],
-'1717 NW 23rd Ave':[45.535,-122.699],'2204 NE Alberta St':[45.559,-122.643],
-'1100 SE Division St #100':[45.505,-122.655],'125 NE Schuyler St':[45.536,-122.664],
-'7151 NE Prescott St':[45.555,-122.589],'4110 SE Woodstock Blvd':[45.479,-122.62],
-'3320 SE Belmont St':[45.516,-122.63],'4405 SW Vermont St':[45.476,-122.722],
-'1914 NE 42nd Ave':[45.537,-122.62],'909 NW 21st Ave':[45.529,-122.695],
-'3715 SE Division St':[45.505,-122.625],'505 NW 23rd Ave':[45.526,-122.699]
-}
-let origin=null,results=[],geoMessage=''
-function miles(address){
- if(!origin)return 0
- const [a,b]=blocks[address]
- return Math.hypot((a-origin.latitude)*69,(b-origin.longitude)*48.4)
-}
-function locate(){
- if(origin){
-  origin=null;geoMessage='';$('radius').value='';$('sort').selectedIndex=0;render();return
- }
- const fail=()=>{geoMessage='Location unavailable. Choose an area in the header.';render()}
- if(!navigator.geolocation)return fail()
- geoMessage='Finding your location…';render()
- navigator.geolocation.getCurrentPosition(({coords})=>{
-  origin=coords;geoMessage='Approximate straight-line distances to Portland blocks.'
-  $('sort').selectedIndex=4;render()
- },fail,{timeout:9000,maximumAge:300000})
-}
-function group(){
- const list=results.slice(0,5)
- if(!list.length)return
- const panel=$('detail')
- const scores=list.map(()=>0)
- let person=1,total=2,index=0,touch
- function page(body){
-  panel.innerHTML='<div class="party">'+body+'</div>'
-  modal.scrollTop=0
- }
- function ready(){
-  page('<small>PASS THE PHONE</small><h2>Voter '+person+' of '+total+'</h2><p>Vote privately on each spot. Swipe right for yes or left to pass.</p><button class="orange" id="begin">Start voting</button>')
-  $('begin').onclick=ballot
- }
- function vote(yes){
-  if(yes)scores[index]++
-  if(++index<list.length)return ballot()
-  index=0
-  if(++person<=total)return ready()
-  const ranked=list.map((r,i)=>({r,n:scores[i]})).sort((a,b)=>b.n-a.n)
-  const top=ranked[0].n
-  page('<small>GROUP RESULTS</small><h2>'+(top===0?'No votes in favor':ranked[1]?.n===top?'It’s a tie':top===total?'Everyone agrees!':'Top choice')+'</h2>'+ranked.map(({r,n},i)=>'<button class="winner" id="pick'+i+'"><span>'+r.name+'<small>'+r.address+'</small></span><b>'+n+'/'+total+'</b></button>').join('')+'<p>Tap any place for hours and directions.</p>')
-  ranked.forEach(({r},i)=>$('pick'+i).onclick=()=>{modal.close();show(r)})
- }
- function ballot(){
-  const r=list[index]
-  page(`<small>VOTER ${person} · PLACE ${index+1} OF ${list.length}</small><h2>${r.name}</h2><img id="swipe" src="${r.image}.jpg" alt=""><p>${r.address} · ${r.label}</p>${r.why}<p class="prices">${r.price}</p><div class="row"><button class="orange" id="pass">Pass</button><button class="orange" id="yes">Yes, please</button></div>`)
-  $('pass').onclick=()=>vote(false);$('yes').onclick=()=>vote(true)
-  $('swipe').ontouchstart=e=>touch=e.touches[0].clientX
-  $('swipe').ontouchend=e=>{const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>65)vote(dx>0)}
- }
- page('<small>GROUP PICK</small><h2>Where should we eat?</h2><p>Vote on the first '+list.length+' results on this device. For a custom list, save your favorites and start from Saved.</p><label><select id="people" aria-label="People">'+[2,3,4,5,6,7,8].map(n=>'<option value="'+n+'">'+n+' people</option>').join('')+'</select></label><button class="orange" id="start">Get started →</button>')
- $('start').onclick=()=>{total=+$('people').value;ready()}
- modal.showModal()
-}
-
-const flags=new Set(['local'])
-const picks={
-'Tiny’s Coffee':['cute cozy','Local art rotates monthly alongside a community collection of tiny objects.',72,[['Vegan breakfast sandwich',12],['Lox bagel',12],['Breakfast burrito',12]]],
-'Huber’s Cafe':['cozy','A comfort lunch built around turkey sandwiches and gravy.',81,[['Hot turkey sandwich',17],['Club House',18],['California Club',19]]],
-'Mother’s Bistro':['cozy','Homestyle lunch with chicken soup and warm sandwiches.',85,[['Ham & Swiss panini',17],['Grilled portabella',18],['Chicken Cobb salad',19]]],
-'My Father’s Place':['cozy','Spacious booths and old-school diner food well past midnight.',82,[]],
-'Kann':['','Haitian cooking with hearth dishes and plantain brioche.',84,[['Plantain brioche'],['Duck leg confit'],['Black cod']]],
-'Tusk':['','Mediterranean plates with a golden hour Sunday through Thursday.',83,[]],
-'Pambiche':['','Cuban coffee, pastries and a first-come seating policy.',80,[]],
-'Bollywood Theater':['','Indian street food with pickup on Alberta.',55,[]],
-'AFURI Izakaya':['','Citrus ramen and a choice of Japanese small plates.',87,[['Yuzu Shio ramen',18],['Tonkotsu Shio ramen',19],['Tantanmen',20]]],
-'Screen Door':['cozy','Southern fried chicken with separate brunch and dinner shifts.',10,[]],
-'Lardo':['','Sandwiches on locally baked bread.',31,[]]
-}
-const menus={80:'pambiche.com/menus',81:'hubers.com/menu/',82:'myfathersplacepdx.com/foodanddrink',83:'tuskpdx.com/menus',84:'kannrestaurant.com/menu',85:'mothersbistro.com/menu/lunch/',87:'afuri.us/menu'}
-const intents={local:/\b(?:non[ -]?chains?|independent|local)\b/g,cute:/\bcute\b/g,cozy:/\bco[sz]y\b/g,cheap:/\b(?:semi[ -]?cheap|cheap|affordable|budget)\b/g,menu:/\bgood menu\b/g,open:/\bopen (?:now|then)\b/g,late:/\b24(?:\/7| hours?)\b/g,pickup:/\b(?:pickup|takeout)\b/g,reserve:/\breservations?\b/g}
-function intent(){
- let query=normalize(q.value),active=new Set(flags),limit=+$('budget').value||Infinity
- for(const [key,re] of Object.entries(intents))query=query.replace(re,()=>{active.add(key);return ' '})
- query=query.replace(/(?:under|below|up to)\s*\$?(\d+(?:\.\d+)?)/g,(match,n)=>{limit=Math.min(limit,+n-(/up to/.test(match)?0:0.01));return ' '})
- if(active.has('cheap'))limit=Math.min(limit,20)
- return {active,limit,terms:query.replace(/\b(?:a|an|the|and|with|for|in|portland|place|spot|restaurant|find|me|please)\b|[,!?.]/g,' ').trim().split(/\s+/)}
-}
-function profile(r){
- const [tags,why,id,original]=picks[r.name]||['',r.tip||r.cuisine+' in '+r.area+' Portland.',0,[]]
- const dishes=r.newPrice?original.map(([name],i)=>[name,r.newPrice[i]]):original
- const prices=dishes.map(x=>x[1]).filter(Number.isFinite)
- const min=Math.min(...prices),max=Math.max(...prices)
- return {tags,why,dishes,min,price:prices.length?'Sample dishes · $'+min+(min===max?'':'–$'+max):'',menuURL:menus[id]?'https://www.'+menus[id]:'',local:!!picks[r.name]&&!['AFURI Izakaya','Screen Door','Lardo'].includes(r.name)}
-}
-const maps=(r,apple=false)=>(apple?'https://maps.apple.com/?daddr=':'https://www.google.com/maps/dir/?api=1&destination=')+encodeURIComponent(r.address+', Portland, OR')
-
-let savedOnly=false
-function periods(r,d){
- const s=r.hours.split(' '),v=s[(d+7)%7]||s[0]
- return v==='x'?[]:v.split(',').map(x=>x.split('-').map(Number))
-}
-function status(r,d,h){
- if(r.hours==='0-24')return {open:true,end:99,label:'Open 24 hours'}
- for(let i=-1;i<=7;i++)for(let [a,b] of periods(r,d+i)){
- let start=a+i*24,end=b+i*24
- if(h>=start&&h<end)return {open:true,end,label:'Open until '+clock(b)}
- if(start>h)return {open:false,end:start,label:'Opens '+(i?days[(d+i)%7]+' ':'')+clock(a)}
- }
-}
-const normalize=s=>s.toLowerCase().replace(/[’']/g,'')
-const link=(url,name)=>url?'<a href="'+url+'" target="_blank" rel="noopener">'+name+' ↗</a>':''
-function show(r){
- const schedule=days.map((day,i)=>'<div><time>'+(periods(r,i).map(([a,b])=>clock(a)+' – '+clock(b)+(b>24?' (+1)':'')).join(' / ')||'Closed')+'</time>'+day+'</div>').join('')
- $('detail').innerHTML=`<img src="${r.image}.jpg" alt=""><div class="info"><h2>${r.name}</h2>${r.address}, Portland, OR<p>${r.why}</p>${r.tip!==r.why?'<p>'+r.tip+'</p>':''}${r.dishes.length?'<strong style="font-size:17px;letter-spacing:0">Menu examples</strong><ul class="foodlist">'+r.dishes.map(([dish,cost])=>'<li>'+(cost?'<b>$'+cost+'</b>':'')+dish+'</li>').join('')+'</ul><small>Selections may vary by meal and day. Check current prices before ordering.</small>':''}<div class="row actions">${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}${link(r.menuURL,'Menu')}</div><b>${r.label} · ${r.context}</b><details><summary>Regular weekly hours</summary><p class="checked">${evidence(r)}. Confirm holiday hours and seating directly.</p>${schedule}</details><div class="row actions">${link(r.pickup,'Pickup')}${link(r.reserve,'Reserve')}</div><p>${r.phone?'<a href="tel:+1'+r.phone+'">'+r.phone.replace(/(...)(...)(....)/,'($1) $2-$3')+'</a> · ':''}${link(r.source,'Official site')}</p><label><select id="note" aria-label="Record current wait"><option value="">My current wait · No note</option>${[0,5,10,15,20,30,45,60].map(n=>'<option value="'+n+'">My current wait · '+(n?n+' min':'No wait')+'</option>').join('')}</select></label><small>Record a wait you just confirmed. Private to this device for 30 minutes. Choosing “No note” clears it.</small></div>`
- const note=prefs.notes[r.address]
- $('note').value=note?.n??''
- $('note').onchange=()=>{const v=$('note').value;if(v==='')delete prefs.notes[r.address];else prefs.notes[r.address]={n:+v,t:Date.now()};save();modal.close();render()}
- modal.showModal()
-}
-function render(){
- const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts().map(p=>[p.type,p.value]))
- const now=!$('day').value&&!$('when').value,d=+$('day').value||0,h=$('when').value?+$('when').value:+parts.hour+parts.minute/60
- const day=$('day').value?d:days.indexOf(parts.weekday)
- if(!now)$('wait').value=''
- $('wait').disabled=!now
- $('open').innerHTML=icon('clock')+(now?'Open now':'Open then')
- const {active,limit,terms}=intent()
- let options=['local','cute','cozy','cheap','menu','open','pickup','reserve','late']
- for(let key of [...options,'saved','explore','all']){
- const on=key==='saved'?savedOnly:key==='explore'?!savedOnly:key==='all'?!active.size&&!$('type').value&&!$('wait').value&&!$('budget').value:active.has(key)
- $(key).classList.toggle('active',on);$(key).setAttribute('aria-pressed',on)
- }
- $('range').hidden=!origin
- $('closest').disabled=!origin
- $('gps').innerHTML=icon('pin')+(origin?'Clear location':'Near me')
- $('more').innerHTML=icon('sliders')+'Filters'+([$('budget').value,$('radius').value,$('type').value,$('wait').value,...['pickup','late','reserve'].filter(k=>active.has(k))].filter(Boolean).length?' •':'')
- $('notice').textContent=(temporary?'Storage unavailable. Changes last for this session. ':'') +[geoMessage,'Pacific time · Regular hours only · Confirm holidays and waits directly',active.has('menu')?'3 documented dishes':'',limit<Infinity?'Sample dish up to $'+limit:'',$('wait').value?'Only your recent wait notes':''].filter(Boolean).join(' · ')
- $('notice').hidden=!$('notice').textContent
- let seen=new Set(),rows=[]
- for(let r of data){
- let note=prefs.notes[r.address]
- if(note&&Date.now()-note.t>=1800000){delete prefs.notes[r.address];save();note=null}
- const p=profile(r),distance=miles(r.address)
- if(origin&&$('radius').value&&distance>+$('radius').value)continue
- if(active.has('local')&&!p.local||active.has('cute')&&!p.tags.includes('cute')||active.has('cozy')&&!p.tags.includes('cozy')||active.has('menu')&&p.dishes.length<3||p.min>limit)continue
- const st=r.issue==='review'?{open:false,end:100,label:'Check hours'}:status(r,day,h),wait=now&&note?note.n:99
- if(savedOnly&&!prefs.likes.includes(r.address)||$('area').value&&$('area').value!==r.area||$('type').value&&$('type').value!==r.cuisine||$('wait').value&&wait>+$('wait').value||active.has('open')&&!st.open||active.has('late')&&r.hours!=='0-24'||active.has('pickup')&&!r.pickup||active.has('reserve')&&!r.reserve)continue
- const hay=normalize([r.name,r.address,r.cuisine,r.tip,p.why,...p.dishes.map(x=>x[0])].join(' '))
- if(!terms.every(t=>hay.includes(t)))continue
- const key=r.name+st.open
- rows.push({distance,...r,...p,...st,context:now?'Now':days[day]+' '+clock(h),wait,age:note?Math.floor((Date.now()-note.t)/60000):0,repeat:+seen.has(key)})
- seen.add(key)
- }
- rows.sort((a,b)=>{let open=b.open-a.open;return [open||(a.open?a.repeat-b.repeat:a.end-b.end),a.wait-b.wait||open,open||a.end-b.end,a.name.localeCompare(b.name),a.distance-b.distance][$('sort').selectedIndex]})
- results=rows;$('group').disabled=!rows.length
- $('title').textContent=savedOnly?'Saved places':'Portland picks'
- $('count').textContent='('+rows.length+')'
- $('grid').innerHTML=''
- for(let r of rows){
- let card=document.createElement('article'),liked=prefs.likes.includes(r.address)
- card.tabIndex=0
- card.innerHTML=`<img loading="lazy" src="${r.image}.jpg" alt=""><span class="badge row ${r.open?'':'closed'}">${r.label}</span><button class="heart ${liked?'liked':''}" aria-label="Save ${r.name} on ${r.address}" aria-pressed="${liked}">${icon('heart')}</button><div class="info"><h3>${r.name}</h3><div class="meta">${r.cuisine} · ${r.address}${origin?' · ~'+r.distance.toFixed(1)+' mi':''}</div><p class="verdict">${r.why}</p><div class="prices">${r.price}</div>${r.wait<99?'<small>My note · '+(r.wait?r.wait+' min':'No wait')+' · '+r.age+'m ago</small>':''}<div class="checked ${r.issue?'warn':''}">${evidence(r)}</div><div class="row actions"><button>Details</button>${r.phone?'<a href="tel:+1'+r.phone+'">Call</a>':''}${link(maps(r),'Maps')}${link(r.menuURL||r.reserve||r.pickup||r.source,r.menuURL?'Menu':r.reserve?'Reserve':r.pickup?'Pickup':'Website')}</div></div>`
- card.querySelector('.heart').onclick=e=>{e.stopPropagation();if(liked)prefs.likes=prefs.likes.filter(a=>a!==r.address);else prefs.likes.push(r.address);save();render()}
- card.onclick=e=>{if(!e.target.closest('a'))show(r)}
- card.onkeydown=e=>{if(e.target===card&&e.key==='Enter')show(r)}
- $('grid').append(card)
- }
- if(!rows.length&&active.has('local')&&!savedOnly){
- $('grid').innerHTML='<div><p>No local shortlist matches. Include other Portland locations?</p><button class="orange">Search all locations</button></div>'
- $('grid').querySelector('button').onclick=()=>$('local').click()
- }else if(!rows.length){$('grid').innerHTML='<div><p>'+(savedOnly&&!prefs.likes.length?'Tap a heart to save a restaurant.':$('wait').value?'No matching notes. Record a current wait in Details & hours.':'No documented match. Try fewer filters or choose All to include multi-location spots.')+'</p><button class="orange">Show all Portland eats</button></div>';$('grid').querySelector('button').onclick=()=>{savedOnly=false;q.value=$('area').value=$('day').value=$('when').value='';$('day').onchange();$('all').click()}}
-}
-$('gps').onclick=locate
-$('group').onclick=group
-$('more').onclick=()=>{const f=$('filters');f.hidden=!f.hidden;$('more').setAttribute('aria-expanded',!f.hidden)}
-$('close').onclick=()=>modal.close()
-$('all').onclick=()=>{flags.clear();$('radius').value='';q.value=$('budget').value='';$('wait').value=$('type').value='';render()}
-for(let id of Object.keys(intents))$(id).onclick=()=>{
- if(intent().active.has(id)){flags.delete(id);q.value=q.value.replace(intents[id],'').replace(/^[, ]+|[, ]+$/g,'').trim()}else flags.add(id)
- render()
-}
-for(let id of ['saved','explore'])$(id).onclick=()=>{savedOnly=id==='saved';if(savedOnly){$('area').value=$('when').value=$('day').value='';$('day').onchange();$('all').click()}else render()}
-document.querySelectorAll('select').forEach(s=>s.onchange=render)
-$('day').onchange=()=>{const future=$('day').value;$('when').options[0].disabled=!!future;if(future&&!$('when').value)$('when').value='18';if(!future)$('when').value='';$('when').onchange()}
-$('when').onchange=()=>{if($('when').value)flags.add('open');render()}
-q.oninput=render
-document.querySelector('form').onsubmit=e=>{e.preventDefault();render();$('vibes').scrollIntoView({behavior:'smooth'})}
-render()
-if(liveMode){
- $('refresh').onclick=updateHours
- updateHours()
- const due=()=>{if(!document.hidden&&Date.now()-lastRead>=900000&&!modal.open)updateHours()}
- setInterval(due,30000)
- document.addEventListener('visibilitychange',due)
-}
-setInterval(()=>{if(!modal.open&&!document.activeElement.closest('article'))render()},30000)
-</script><script src="register.js"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoWait Eats Portland</title>
+<meta name="description" content="Find a Portland restaurant that fits your mood, budget and patience.">
+<meta name="theme-color" content="#fffcf6">
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header><div class="wrap">
+ <strong class="logo">NoWait <em>Eats</em></strong>
+ <nav aria-label="Main">
+  <button id="explore" aria-pressed="true"><i>compass</i><span>Explore</span></button>
+  <button id="saved" aria-pressed="false"><i>heart</i><span>Saved</span></button>
+  <button id="group"><i>people</i><span>Group pick</span></button>
+ </nav>
+ <label class="pick"><i>pin</i><span class="sr">Area</span><select id="area"><option value="">Portland</option><option value="NW">NW</option><option value="SW">SW</option><option value="NE">NE</option><option value="SE">SE</option><option value="N">North</option></select></label>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <h1>Hungry? <em>Pick a vibe.</em></h1>
+  <p>Portland spots for your mood and budget.</p>
+  <form role="search">
+   <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="cozy brunch under $20" aria-label="What are you in the mood for?">
+   <label class="pick"><span class="sr">Day</span><select id="day"></select></label>
+   <label class="pick"><span class="sr">Time</span><select id="when"></select></label>
+   <button class="go">Find food</button>
+  </form>
+ </section>
+ <div class="chips" role="group" aria-label="Quick filters">
+  <button class="chip" id="all">Clear all</button>
+  <button class="chip" data-flag="open"><i>clock</i><span id="openLabel">Open now</span></button>
+  <button class="chip" data-flag="local"><i>house</i>Small &amp; local</button>
+  <button class="chip" data-flag="cute"><i>spark</i>Cute</button>
+  <button class="chip" data-flag="cozy"><i>cup</i>Cozy</button>
+  <button class="chip" data-flag="date">Date night</button>
+  <button class="chip" data-flag="cheap">Semi-cheap</button>
+  <button class="chip" id="more" aria-expanded="false" aria-controls="filters"><i>sliders</i><span id="moreLabel">Filters</span></button>
+ </div>
+ <div id="filters" hidden>
+  <h2>Price and food</h2>
+  <div class="chips">
+   <label class="pick"><span class="sr">Listed main up to</span><select id="budget"><option value="">Any price</option><option value="12">A main up to $12</option><option value="15">A main up to $15</option><option value="20">A main up to $20</option><option value="25">A main up to $25</option></select></label>
+   <label class="pick"><span class="sr">Cuisine</span><select id="type"><option value="">Any cuisine</option></select></label>
+   <button class="chip" data-flag="menu"><i>food</i>3+ dishes on file</button>
+   <button class="chip" data-flag="vegan">Vegan options</button>
+   <button class="chip" data-flag="gf">Gluten-free options</button>
+  </div>
+  <h2>Setting</h2>
+  <div class="chips"><button class="chip" data-flag="patio">Outdoor seating</button><button class="chip" data-flag="work">Good for working</button><button class="chip" data-flag="historic">Historic</button><button class="chip" data-flag="lively">Lively</button></div>
+  <h2>Timing</h2>
+  <div class="chips">
+   <button class="chip" data-flag="night"><i>moon</i>Open past 11 PM</button><button class="chip" data-flag="late">24 hours</button>
+   <button class="chip" data-flag="pickup"><i>bolt</i>Pickup</button><button class="chip" data-flag="reserve">Reservations</button>
+   <label class="pick"><span class="sr">Fresh wait reports</span><select id="wait"><option value="">Any wait</option><option value="0">Reported: no wait</option><option value="15">Reported: 15 min or less</option></select></label>
+   <label class="pick" id="range" hidden><span class="sr">Distance</span><select id="radius"><option value="">Any distance</option><option value="1">Within 1 mile</option><option value="3">Within 3 miles</option><option value="5">Within 5 miles</option></select></label>
+  </div>
+ </div>
+ <div id="read" hidden></div>
+ <div id="fresh"><b id="coverage"></b><span id="stamp"></span><button id="refresh" hidden>Check again</button></div>
+ <section id="results" tabindex="-1" aria-label="Checked restaurants">
+  <div class="bar"><h2><span id="title"></span> <small id="count"></small></h2>
+   <button class="chip" id="gps" aria-pressed="false"><i>pin</i><span id="gpsLabel">Near me</span></button>
+   <label class="pick"><span class="sr">Sort</span><select id="sort"><option value="best">Best match</option><option value="closest" disabled>Closest</option><option value="price">Lowest price</option><option value="closing">Closing soonest</option><option value="wait">Fresh waits first</option><option value="name">Name</option></select></label>
+  </div>
+  <p class="lead" id="notice" hidden></p>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section id="wider" aria-label="More places from the map">
+  <div class="bar"><h2>More on the map <small id="widerCount"></small></h2></div>
+  <p class="lead" id="widerNote"></p>
+  <div class="grid" id="widerGrid"></div>
+  <div class="more"><button class="btn" id="widerMore">Show more</button></div>
+ </section>
+ <p id="say" class="sr" role="status"></p>
+ <footer>
+  <p><b>Waits.</b> There is no public live feed of restaurant waits. “Wait unknown” means exactly that. A number appears only when you record one or a restaurant posts one, and it disappears after 30 minutes.</p>
+  <p><b>Hours, prices and vibes.</b> Checked restaurants use hours and prices read from their own websites. Kitchens can close early and holiday hours change. Vibes quote the restaurant or are marked as our read. Dietary filters mean options are listed, not that food is allergy-safe.</p>
+  <p><b>Photos</b> illustrate the cuisine, not the restaurant.</p>
+  <p>More on the map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Chain matches: name-suggestion-index, BSD-3-Clause. Positions of checked restaurants: US Census Geocoder.</p>
+ </footer>
+</main>
+<dialog aria-labelledby="dialogTitle"><button id="close" aria-label="Close">×</button><div id="detail"></div></dialog>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,2040 @@
+[
+ {
+  "id": "sizzle-pie-949-sw-oak-st",
+  "name": "Sizzle Pie",
+  "address": "949 SW Oak St",
+  "area": "SW",
+  "lat": 45.52271,
+  "lon": -122.68055,
+  "phone": "5032347437",
+  "hours": "11-24",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Pizza",
+  "image": 7,
+  "why": "Meat, vegetarian and vegan pizza, open to midnight downtown.",
+  "tip": "",
+  "source": "https://www.sizzlepie.com/locations",
+  "reserve": "",
+  "pickup": "https://order.sizzlepie.com/order/sizzle-pie-west-949-sw-oak-st?diningOption=takeout",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "v",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "afuri-izakaya-923-se-7th-ave",
+  "name": "AFURI Izakaya",
+  "address": "923 SE 7th Ave",
+  "area": "SE",
+  "lat": 45.51631,
+  "lon": -122.65876,
+  "phone": "9713862945",
+  "hours": "11.5-21 17-21 17-21 17-21 17-21 17-22 11.5-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Japanese",
+  "image": 6,
+  "why": "Citrus-bright yuzu ramen and Japanese small plates.",
+  "tip": "Reservations and a waitlist run through Toast.",
+  "source": "https://www.afuri.us/reservations",
+  "reserve": "https://tables.toasttab.com/afuri-izakaya-portland-923-se-7th-ave/findTime",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": null,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.afuri.us/menu",
+    "style": "before",
+    "items": [
+     {
+      "name": "Yuzu Shio ramen",
+      "price": 18,
+      "find": "yuzu shio"
+     },
+     {
+      "name": "Yuzu Shoyu ramen",
+      "price": 18,
+      "find": "yuzu shoyu"
+     },
+     {
+      "name": "Tonkotsu Shio ramen",
+      "price": 19,
+      "find": "tonkotsu shio"
+     },
+     {
+      "name": "Tantanmen",
+      "price": 20,
+      "find": "tantanmen"
+     },
+     {
+      "name": "Shio ramen",
+      "price": 15,
+      "find": "shio ramen"
+     },
+     {
+      "name": "Shoyu ramen",
+      "price": 15,
+      "find": "shoyu ramen"
+     },
+     {
+      "name": "Chicken katsu curry",
+      "price": 17,
+      "find": "chicken katsu curry"
+     },
+     {
+      "name": "Karaage don",
+      "price": 15,
+      "find": "karaage don"
+     },
+     {
+      "name": "Gyu-don",
+      "price": 16,
+      "find": "gyu-don"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "little-big-burger-2038-ne-alberta-st",
+  "name": "Little Big Burger",
+  "address": "2038 NE Alberta St",
+  "area": "NE",
+  "lat": 45.55901,
+  "lon": -122.64444,
+  "phone": "",
+  "hours": "11-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Burgers",
+  "image": 5,
+  "why": "Small brioche burgers with truffle fries.",
+  "tip": "Choose the correct branch before ordering.",
+  "source": "https://www.littlebigburger.com/",
+  "reserve": "",
+  "pickup": "https://www.littlebigburger.com/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "g",
+  "count": 7,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://littlebigburger.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "Cheeseburger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Chipotle chicken burger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Beyond Burger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Truffle fries",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "little-big-burger-3810-se-division-st",
+  "name": "Little Big Burger",
+  "address": "3810 SE Division St",
+  "area": "SE",
+  "lat": 45.50472,
+  "lon": -122.62402,
+  "phone": "",
+  "hours": "11-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Burgers",
+  "image": 5,
+  "why": "Small brioche burgers with truffle fries.",
+  "tip": "Choose the correct branch before ordering.",
+  "source": "https://www.littlebigburger.com/",
+  "reserve": "",
+  "pickup": "https://www.littlebigburger.com/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "g",
+  "count": 7,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://littlebigburger.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "Cheeseburger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Chipotle chicken burger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Beyond Burger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Truffle fries",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "little-big-burger-3704-sw-bond-ave",
+  "name": "Little Big Burger",
+  "address": "3704 SW Bond Ave",
+  "area": "SW",
+  "lat": 45.49634,
+  "lon": -122.67079,
+  "phone": "",
+  "hours": "11-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Burgers",
+  "image": 5,
+  "why": "Small brioche burgers with truffle fries.",
+  "tip": "Choose the correct branch before ordering.",
+  "source": "https://www.littlebigburger.com/",
+  "reserve": "",
+  "pickup": "https://www.littlebigburger.com/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "g",
+  "count": 7,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://littlebigburger.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "Cheeseburger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Chipotle chicken burger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Beyond Burger",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Truffle fries",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "screen-door-1131-nw-couch-st",
+  "name": "Screen Door",
+  "address": "1131 NW Couch St",
+  "area": "NW",
+  "lat": 45.52372,
+  "lon": -122.68249,
+  "phone": "5035420882",
+  "hours": "8.5-14,16.5-21",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Southern",
+  "image": 15,
+  "why": "Southern fried chicken, with separate brunch and dinner shifts.",
+  "tip": "Limited reservations and an in-person waitlist.",
+  "source": "https://www.screendoorrestaurant.com/",
+  "reserve": "https://www.opentable.com/r/screen-door-pearl-district-reservations-portland?restref=1210135&lang=en-US",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "The restaurant suggests Tuesday to Thursday for lighter crowds.",
+  "diet": "",
+  "count": 2,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "screen-door-2337-e-burnside-st",
+  "name": "Screen Door",
+  "address": "2337 E Burnside St",
+  "area": "SE",
+  "lat": 45.52293,
+  "lon": -122.6421,
+  "phone": "5035420880",
+  "hours": "8.5-14,16.5-21",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Southern",
+  "image": 15,
+  "why": "Southern fried chicken, with separate brunch and dinner shifts.",
+  "tip": "Limited reservations and an in-person waitlist.",
+  "source": "https://www.screendoorrestaurant.com/",
+  "reserve": "https://www.opentable.com/r/screen-door-eastside-reservations-portland?restref=277804&lang=en-US",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "The restaurant suggests Tuesday to Thursday for lighter crowds.",
+  "diet": "",
+  "count": 2,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "grassa-1205-sw-washington-st",
+  "name": "Grassa",
+  "address": "1205 SW Washington St",
+  "area": "SW",
+  "lat": 45.52197,
+  "lon": -122.6835,
+  "phone": "5032411133",
+  "hours": "11-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Italian",
+  "image": 0,
+  "why": "Handmade pasta, most plates under $20.",
+  "tip": "",
+  "source": "https://www.grassapdx.com/locations",
+  "reserve": "",
+  "pickup": "https://grassa.order.online/business/grassa-137774",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 7,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.grassapdx.com/menu",
+    "style": null,
+    "items": [
+     {
+      "name": "Spaghetti aglio olio",
+      "price": 12,
+      "find": ""
+     },
+     {
+      "name": "Wild mushroom alfredo",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Black truffle pappardelle",
+      "price": 14,
+      "find": ""
+     },
+     {
+      "name": "Carbonara",
+      "price": 15,
+      "find": ""
+     },
+     {
+      "name": "Butternut squash agnolotti",
+      "price": 17,
+      "find": ""
+     },
+     {
+      "name": "Fusilli alla vodka",
+      "price": 16,
+      "find": ""
+     },
+     {
+      "name": "Rigatoni with pork ragu",
+      "price": 15,
+      "find": ""
+     },
+     {
+      "name": "Pork belly mac & cheese",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Chicken parmesan",
+      "price": 20,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grassa-1506-nw-23rd-ave",
+  "name": "Grassa",
+  "address": "1506 NW 23rd Ave",
+  "area": "NW",
+  "lat": 45.53345,
+  "lon": -122.69866,
+  "phone": "9713862196",
+  "hours": "11-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Italian",
+  "image": 0,
+  "why": "Handmade pasta, most plates under $20.",
+  "tip": "",
+  "source": "https://www.grassapdx.com/locations",
+  "reserve": "",
+  "pickup": "https://grassa.order.online/business/grassa-137774",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 7,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.grassapdx.com/menu",
+    "style": null,
+    "items": [
+     {
+      "name": "Spaghetti aglio olio",
+      "price": 12,
+      "find": ""
+     },
+     {
+      "name": "Wild mushroom alfredo",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Black truffle pappardelle",
+      "price": 14,
+      "find": ""
+     },
+     {
+      "name": "Carbonara",
+      "price": 15,
+      "find": ""
+     },
+     {
+      "name": "Butternut squash agnolotti",
+      "price": 17,
+      "find": ""
+     },
+     {
+      "name": "Fusilli alla vodka",
+      "price": 16,
+      "find": ""
+     },
+     {
+      "name": "Rigatoni with pork ragu",
+      "price": 15,
+      "find": ""
+     },
+     {
+      "name": "Pork belly mac & cheese",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Chicken parmesan",
+      "price": 20,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grassa-1375-se-hawthorne-blvd",
+  "name": "Grassa",
+  "address": "1375 SE Hawthorne Blvd",
+  "area": "SE",
+  "lat": 45.51226,
+  "lon": -122.65224,
+  "phone": "9714073090",
+  "hours": "11-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Italian",
+  "image": 0,
+  "why": "Handmade pasta, most plates under $20.",
+  "tip": "",
+  "source": "https://www.grassapdx.com/locations",
+  "reserve": "",
+  "pickup": "https://grassa.order.online/business/grassa-137774",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 7,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.grassapdx.com/menu",
+    "style": null,
+    "items": [
+     {
+      "name": "Spaghetti aglio olio",
+      "price": 12,
+      "find": ""
+     },
+     {
+      "name": "Wild mushroom alfredo",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Black truffle pappardelle",
+      "price": 14,
+      "find": ""
+     },
+     {
+      "name": "Carbonara",
+      "price": 15,
+      "find": ""
+     },
+     {
+      "name": "Butternut squash agnolotti",
+      "price": 17,
+      "find": ""
+     },
+     {
+      "name": "Fusilli alla vodka",
+      "price": 16,
+      "find": ""
+     },
+     {
+      "name": "Rigatoni with pork ragu",
+      "price": 15,
+      "find": ""
+     },
+     {
+      "name": "Pork belly mac & cheese",
+      "price": 18,
+      "find": ""
+     },
+     {
+      "name": "Chicken parmesan",
+      "price": 20,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "voodoo-doughnut-22-sw-3rd-avenue",
+  "name": "Voodoo Doughnut",
+  "address": "22 SW 3rd Avenue",
+  "area": "SW",
+  "lat": 45.52249,
+  "lon": -122.67327,
+  "phone": "5032414707",
+  "hours": "6-27",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bakery",
+  "image": 14,
+  "why": "Doughnuts from early morning until late.",
+  "tip": "Old Town serves past midnight.",
+  "source": "https://www.voodoodoughnut.com/locations/",
+  "reserve": "",
+  "pickup": "https://www.voodoodoughnut.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": null,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "voodoo-doughnut-1501-ne-davis-st",
+  "name": "Voodoo Doughnut",
+  "address": "1501 NE Davis St",
+  "area": "NE",
+  "lat": 45.52438,
+  "lon": -122.65092,
+  "phone": "5032352666",
+  "hours": "6-24 6-23 6-23 6-23 6-23 6-24 6-24",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bakery",
+  "image": 14,
+  "why": "Doughnuts from early morning until late.",
+  "tip": "",
+  "source": "https://www.voodoodoughnut.com/locations/",
+  "reserve": "",
+  "pickup": "https://www.voodoodoughnut.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": null,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "bollywood-theater-2039-ne-alberta-st",
+  "name": "Bollywood Theater",
+  "address": "2039 NE Alberta St",
+  "area": "NE",
+  "lat": 45.55913,
+  "lon": -122.64444,
+  "phone": "9712004711",
+  "hours": "11-21",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Indian",
+  "image": 16,
+  "why": "Indian street food with pickup on Alberta.",
+  "tip": "",
+  "source": "https://www.bollywoodtheaterpdx.com/",
+  "reserve": "",
+  "pickup": "https://order.toasttab.com/online/bollywood-theater-2039-ne-alberta-st",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "my-fathers-place-523-se-grand-ave",
+  "name": "My Father’s Place",
+  "address": "523 SE Grand Ave",
+  "area": "SE",
+  "lat": 45.51917,
+  "lon": -122.66081,
+  "phone": "5032355494",
+  "hours": "7-26.5",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Diner",
+  "image": 10,
+  "why": "Spacious booths and old-school diner food well past midnight.",
+  "tip": "Bar and comfort food. Call for late-night kitchen hours and age restrictions.",
+  "source": "https://www.myfathersplacepdx.com/location",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "https://www.myfathersplacepdx.com/foodanddrink",
+  "lighter": "",
+  "diet": "",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "Spacious booths and old-school diner food",
+    "read"
+   ]
+  },
+  "menus": []
+ },
+ {
+  "id": "dennys-425-ne-hassalo-st",
+  "name": "Denny’s",
+  "address": "425 NE Hassalo St",
+  "area": "NE",
+  "lat": 45.53085,
+  "lon": -122.66138,
+  "phone": "5032363727",
+  "hours": "0-24",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Diner",
+  "image": 11,
+  "why": "All-day breakfast at any hour.",
+  "tip": "",
+  "source": "https://locations.dennys.com/OR/PORTLAND/",
+  "reserve": "",
+  "pickup": "https://locations.dennys.com/OR/PORTLAND/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": null,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "dennys-11950-n-center-ave",
+  "name": "Denny’s",
+  "address": "11950 N Center Ave",
+  "area": "N",
+  "lat": 45.60962,
+  "lon": -122.68154,
+  "phone": "5032850735",
+  "hours": "0-24",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Diner",
+  "image": 11,
+  "why": "All-day breakfast at any hour.",
+  "tip": "",
+  "source": "https://locations.dennys.com/OR/PORTLAND/",
+  "reserve": "",
+  "pickup": "https://locations.dennys.com/OR/PORTLAND/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": null,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "dennys-10428-se-stark-st",
+  "name": "Denny’s",
+  "address": "10428 SE Stark St",
+  "area": "SE",
+  "lat": 45.51899,
+  "lon": -122.55702,
+  "phone": "5032548460",
+  "hours": "0-24",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Diner",
+  "image": 11,
+  "why": "All-day breakfast at any hour.",
+  "tip": "",
+  "source": "https://locations.dennys.com/OR/PORTLAND/",
+  "reserve": "",
+  "pickup": "https://locations.dennys.com/OR/PORTLAND/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": null,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "lardo-1212-se-hawthorne-blvd",
+  "name": "Lardo",
+  "address": "1212 SE Hawthorne Blvd",
+  "area": "SE",
+  "lat": 45.51215,
+  "lon": -122.65351,
+  "phone": "5032347786",
+  "hours": "11-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Sandwiches",
+  "image": 9,
+  "why": "Big sandwiches on locally baked bread.",
+  "tip": "",
+  "source": "https://www.lardosandwiches.com/locations",
+  "reserve": "",
+  "pickup": "https://lardo.order.online/business/lardo-136833",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 2,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "pambiche-2811-ne-glisan-st",
+  "name": "Pambiche",
+  "address": "2811 NE Glisan St",
+  "area": "NE",
+  "lat": 45.52652,
+  "lon": -122.637,
+  "phone": "5032330511",
+  "hours": "11-22 x x 11-22 11-22 11-22 11-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Cuban",
+  "image": 1,
+  "why": "Cuban coffee, pastries and lunch bowls with walk-in seating.",
+  "tip": "No reservations: first come, first served. Lunch bowls Wednesday to Friday, 11 AM to 6 PM.",
+  "source": "https://www.pambiche.com/",
+  "reserve": "",
+  "pickup": "https://www.pambiche.com/",
+  "menuURL": "https://www.pambiche.com/menus",
+  "lighter": "",
+  "diet": "",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "kann-548-se-ash-st",
+  "name": "Kann",
+  "address": "548 SE Ash St",
+  "area": "SE",
+  "lat": 45.52145,
+  "lon": -122.66022,
+  "phone": "9714892202",
+  "hours": "16-21.5 x x 16-21.5 16-21.5 16-21.5 16-21.5",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Haitian",
+  "image": 13,
+  "why": "Haitian cooking with hearth dishes and plantain brioche.",
+  "tip": "The phone line is for reservations.",
+  "source": "https://www.kannrestaurant.com/",
+  "reserve": "https://resy.com/cities/pdx/kann",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "Dinner",
+    "start": 15,
+    "end": 30,
+    "url": "https://www.kannrestaurant.com/menu",
+    "style": null,
+    "items": [
+     {
+      "name": "Warm plantain brioche",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Griyo, twice-cooked pork",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Duck leg confit",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Black cod in coconut broth",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Cauliflower jerk",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tusk-2448-e-burnside-st",
+  "name": "Tusk",
+  "address": "2448 E Burnside St",
+  "area": "SE",
+  "lat": 45.52281,
+  "lon": -122.64087,
+  "phone": "5038948082",
+  "hours": "17-21 17-21 17-21 17-21 17-21 17-22 17-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Mediterranean",
+  "image": 3,
+  "why": "Seasonal Mediterranean plates, with a golden hour Sunday to Thursday.",
+  "tip": "Dine-in checks add a 20% service charge.",
+  "source": "https://www.tuskpdx.com/",
+  "reserve": "https://resy.com/cities/portland-or/venues/tusk",
+  "pickup": "https://order.toasttab.com/online/tusk",
+  "menuURL": "https://www.tuskpdx.com/menus",
+  "lighter": "",
+  "diet": "",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "date": [
+    "“modern elegance and warm ambiance”",
+    "site"
+   ],
+   "lively": [
+    "“vibrant atmosphere”",
+    "site"
+   ],
+   "patio": [
+    "“covered patio”",
+    "site"
+   ]
+  },
+  "menus": []
+ },
+ {
+  "id": "tinys-coffee-1412-se-12th-ave",
+  "name": "Tiny’s Coffee",
+  "address": "1412 SE 12th Ave",
+  "area": "SE",
+  "lat": 45.51279,
+  "lon": -122.65359,
+  "phone": "5032395859",
+  "hours": "7-17",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Coffee",
+  "image": 12,
+  "why": "Local art rotates monthly beside a community shelf of tiny objects.",
+  "tip": "",
+  "source": "https://www.tinyscoffee.com/",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cute": [
+    "“a gallery of ‘tiny’ things built by the community” and new local art each month",
+    "site"
+   ],
+   "cozy": [
+    "“comfy cafe” with “cozy vibes”",
+    "site"
+   ],
+   "artsy": [
+    "“a new local artist’s work on our walls” each month",
+    "site"
+   ],
+   "work": [
+    "“working space, outlets + wi-fi”",
+    "site"
+   ],
+   "patio": [
+    "“outdoor patio”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.tinyscoffee.com/",
+    "style": "far",
+    "items": [
+     {
+      "name": "Vegan breakfast sandwich",
+      "price": 12,
+      "find": "vegan breakfast sandwich"
+     },
+     {
+      "name": "Lox bagel",
+      "price": 12,
+      "find": "lox bagel"
+     },
+     {
+      "name": "Breakfast burrito",
+      "price": 12,
+      "find": "breakfast burrito"
+     },
+     {
+      "name": "Breakfast sandwich",
+      "price": 11,
+      "find": "breakfast sandwich with egg"
+     },
+     {
+      "name": "Turkey club",
+      "price": 12,
+      "find": "turkey club"
+     },
+     {
+      "name": "Avocado toast",
+      "price": 10,
+      "find": "avocado toast"
+     },
+     {
+      "name": "Grilled cheese",
+      "price": 10,
+      "find": "grilled cheese"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mothers-bistro-121-sw-3rd-ave",
+  "name": "Mother’s Bistro",
+  "address": "121 SW 3rd Ave",
+  "area": "SW",
+  "lat": 45.52211,
+  "lon": -122.67354,
+  "phone": "5034641122",
+  "hours": "9-14 x 17-21 9-14,17-21 9-14,17-21 9-14,17-22 9-14,17-22",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "American",
+  "image": 10,
+  "why": "Scratch-made comfort food, from matzoh ball soup to pot roast.",
+  "tip": "An allergen guide is on the restaurant website.",
+  "source": "https://www.mothersbistro.com/",
+  "reserve": "https://www.mothersbistro.com/",
+  "pickup": "https://www.mothersbistro.com/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "“Comfort food that takes you home again”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "Breakfast",
+    "start": 7,
+    "end": 14,
+    "url": "https://www.mothersbistro.com/menu/breakfast/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Buttermilk pancakes",
+      "price": 14,
+      "find": "buttermilk pancakes"
+     },
+     {
+      "name": "Greek frittata",
+      "price": 20,
+      "find": "greek frittata"
+     },
+     {
+      "name": "Three little pig scramble",
+      "price": 19,
+      "find": "three little pig scramble"
+     },
+     {
+      "name": "Migas",
+      "price": 20,
+      "find": "migas"
+     },
+     {
+      "name": "Tofu hash",
+      "price": 19,
+      "find": "tofu hash"
+     }
+    ]
+   },
+   {
+    "meal": "Lunch",
+    "start": 7,
+    "end": 14,
+    "url": "https://www.mothersbistro.com/menu/lunch/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Ham & Swiss panini",
+      "price": 17,
+      "find": "ham & swiss panini"
+     },
+     {
+      "name": "Grilled portabella sandwich",
+      "price": 18,
+      "find": "grilled marinated portabella"
+     },
+     {
+      "name": "Chicken Cobb salad",
+      "price": 19,
+      "find": "grilled chicken breast cobb salad"
+     },
+     {
+      "name": "Corned beef Reuben",
+      "price": 19,
+      "find": "corned beef reuben"
+     },
+     {
+      "name": "Mom’s meatloaf sandwich",
+      "price": 16,
+      "find": "mom’s meatloaf"
+     },
+     {
+      "name": "Classic mac & cheese",
+      "price": 16,
+      "find": "classic macaroni & cheese"
+     }
+    ]
+   },
+   {
+    "meal": "Dinner",
+    "start": 14,
+    "end": 30,
+    "url": "https://www.mothersbistro.com/menu/dinner/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Five-hour pot roast",
+      "price": 29,
+      "find": "five-hour braised pot roast"
+     },
+     {
+      "name": "Fried chicken",
+      "price": 28,
+      "find": "chicken fried chicken"
+     },
+     {
+      "name": "Meatloaf & gravy",
+      "price": 28,
+      "find": "mom’s meatloaf & gravy"
+     },
+     {
+      "name": "Chicken & dumplings",
+      "price": 25,
+      "find": "chicken & dumplings"
+     },
+     {
+      "name": "Burger",
+      "price": 18,
+      "find": "grilled natural beef burger"
+     },
+     {
+      "name": "Tofu or chicken stir-fry",
+      "price": 21,
+      "find": "chicken or vegan tofu stir-fry"
+     },
+     {
+      "name": "Classic mac & cheese",
+      "price": 16,
+      "find": "classic macaroni & cheese"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hubers-cafe-411-sw-3rd-ave",
+  "name": "Huber’s Cafe",
+  "address": "411 SW 3rd Ave",
+  "area": "SW",
+  "lat": 45.52016,
+  "lon": -122.67459,
+  "phone": "5032285686",
+  "hours": "16-22 11.5-22 11.5-22 11.5-22 11.5-22 11.5-23 11.5-23",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "American",
+  "image": 1,
+  "why": "Portland’s oldest restaurant, built around turkey dinners and gravy.",
+  "tip": "Closed Christmas, New Year’s Day, Memorial Day and Labor Day.",
+  "source": "https://www.hubers.com/",
+  "reserve": "https://www.yelp.com/reservations/hubers-cafe-portland-4",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "g",
+  "count": 1,
+  "season": [],
+  "closed": [
+   "christmas",
+   "newyear",
+   "memorial",
+   "labor"
+  ],
+  "vibes": {
+   "historic": [
+    "“established in 1879 … Portland’s oldest restaurant”",
+    "site"
+   ],
+   "cozy": [
+    "“majestic decor that’s reminiscent of another time” with a comfort-food menu",
+    "read"
+   ],
+   "date": [
+    "“majestic decor that’s reminiscent of another time”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.hubers.com/menu/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Hot turkey sandwich",
+      "price": 17,
+      "find": "hot turkey sandwich"
+     },
+     {
+      "name": "The Club House",
+      "price": 18,
+      "find": "the club house"
+     },
+     {
+      "name": "California Club",
+      "price": 19,
+      "find": "california club"
+     },
+     {
+      "name": "Reuben",
+      "price": 18,
+      "find": "reuben sandwich"
+     },
+     {
+      "name": "Hamburger & fries",
+      "price": 17,
+      "find": "hamburger"
+     },
+     {
+      "name": "Roast turkey dinner",
+      "price": 23,
+      "find": "roast young tom turkey"
+     },
+     {
+      "name": "Turkey pot pie",
+      "price": 21,
+      "find": "turkey pot pie"
+     },
+     {
+      "name": "Turkey enchiladas",
+      "price": 19,
+      "find": "turkey enchiladas"
+     },
+     {
+      "name": "Chicken piccata",
+      "price": 24,
+      "find": "chicken piccata"
+     },
+     {
+      "name": "Cod fish & chips",
+      "price": 23,
+      "find": "cod fish & chips"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pine-state-biscuits-1717-nw-23rd-ave",
+  "name": "Pine State Biscuits",
+  "address": "1717 NW 23rd Ave",
+  "area": "NW",
+  "lat": 45.53493,
+  "lon": -122.69888,
+  "phone": "9714073621",
+  "hours": "8-14",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 10,
+  "why": "Fried chicken biscuits and mushroom gravy.",
+  "tip": "",
+  "source": "https://pinestatebiscuits.com/locations/",
+  "reserve": "",
+  "pickup": "https://pinestatebiscuits.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 6,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://pinestatebiscuits.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "The McIsley chicken biscuit",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Biscuit with mushroom gravy",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "The Moneyball",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Bacon, egg & cheddar biscuit",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pine-state-biscuits-2204-ne-alberta-st",
+  "name": "Pine State Biscuits",
+  "address": "2204 NE Alberta St",
+  "area": "NE",
+  "lat": 45.55901,
+  "lon": -122.64277,
+  "phone": "5034776605",
+  "hours": "8-14",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 10,
+  "why": "Fried chicken biscuits and mushroom gravy.",
+  "tip": "",
+  "source": "https://pinestatebiscuits.com/locations/",
+  "reserve": "",
+  "pickup": "https://pinestatebiscuits.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 6,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://pinestatebiscuits.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "The McIsley chicken biscuit",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Biscuit with mushroom gravy",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "The Moneyball",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Bacon, egg & cheddar biscuit",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pine-state-biscuits-1100-se-division-st-100",
+  "name": "Pine State Biscuits",
+  "address": "1100 SE Division St #100",
+  "area": "SE",
+  "lat": 45.5048,
+  "lon": -122.65388,
+  "phone": "5032363346",
+  "hours": "8-14",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 10,
+  "why": "Fried chicken biscuits and mushroom gravy.",
+  "tip": "",
+  "source": "https://pinestatebiscuits.com/locations/",
+  "reserve": "",
+  "pickup": "https://pinestatebiscuits.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 6,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://pinestatebiscuits.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "The McIsley chicken biscuit",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Biscuit with mushroom gravy",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "The Moneyball",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Bacon, egg & cheddar biscuit",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pine-state-biscuits-125-ne-schuyler-st",
+  "name": "Pine State Biscuits",
+  "address": "125 NE Schuyler St",
+  "area": "NE",
+  "lat": 45.53585,
+  "lon": -122.66439,
+  "phone": "9712549623",
+  "hours": "8-14",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 10,
+  "why": "Fried chicken biscuits and mushroom gravy.",
+  "tip": "",
+  "source": "https://pinestatebiscuits.com/locations/",
+  "reserve": "",
+  "pickup": "https://pinestatebiscuits.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 6,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://pinestatebiscuits.com/menu/",
+    "style": null,
+    "items": [
+     {
+      "name": "The McIsley chicken biscuit",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Biscuit with mushroom gravy",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "The Moneyball",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Bacon, egg & cheddar biscuit",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pine-state-food-truck-7151-ne-prescott-st",
+  "name": "Pine State Food Truck",
+  "address": "7151 NE Prescott St",
+  "area": "NE",
+  "lat": 45.5555,
+  "lon": -122.58966,
+  "phone": "",
+  "hours": "8-14 x x x x 8-14 8-14",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 10,
+  "why": "Biscuit sandwiches from an Airstream.",
+  "tip": "Airstream food truck. Friday to Sunday only.",
+  "source": "https://pinestatebiscuits.com/locations/",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "count": 6,
+  "season": [],
+  "closed": [],
+  "vibes": {},
+  "menus": []
+ },
+ {
+  "id": "laughing-planet-4110-se-woodstock-blvd",
+  "name": "Laughing Planet",
+  "address": "4110 SE Woodstock Blvd",
+  "area": "SE",
+  "lat": 45.47913,
+  "lon": -122.62042,
+  "phone": "5037882921",
+  "hours": "10.5-20",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bowls",
+  "image": 3,
+  "why": "Bowls and burritos with easy vegan and gluten-free choices.",
+  "tip": "",
+  "source": "https://www.laughingplanet.com/locations/",
+  "reserve": "",
+  "pickup": "https://www.laughingplanet.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 10,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "casual": [
+    "“a relaxed and casual environment”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.laughingplanet.com/menu/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Comfort bowl",
+      "price": 14.75,
+      "find": "comfort bowl"
+     },
+     {
+      "name": "Harvest bowl",
+      "price": 15.5,
+      "find": "harvest bowl"
+     },
+     {
+      "name": "Thai bowl",
+      "price": 15.5,
+      "find": "thai bowl"
+     },
+     {
+      "name": "Korean BBQ bowl",
+      "price": 16.5,
+      "find": "korean bbq bowl"
+     },
+     {
+      "name": "Bubba burrito",
+      "price": 12,
+      "find": "bubba burrito"
+     },
+     {
+      "name": "Bean & cheese burrito",
+      "price": 8.5,
+      "find": "bean & cheese"
+     },
+     {
+      "name": "Zappatista salad",
+      "price": 12,
+      "find": "zappatista salad"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "laughing-planet-3320-se-belmont-st",
+  "name": "Laughing Planet",
+  "address": "3320 SE Belmont St",
+  "area": "SE",
+  "lat": 45.5164,
+  "lon": -122.63061,
+  "phone": "5032356472",
+  "hours": "10.5-20",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bowls",
+  "image": 3,
+  "why": "Bowls and burritos with easy vegan and gluten-free choices.",
+  "tip": "",
+  "source": "https://www.laughingplanet.com/locations/",
+  "reserve": "",
+  "pickup": "https://www.laughingplanet.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 10,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "casual": [
+    "“a relaxed and casual environment”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.laughingplanet.com/menu/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Comfort bowl",
+      "price": 14.75,
+      "find": "comfort bowl"
+     },
+     {
+      "name": "Harvest bowl",
+      "price": 15.5,
+      "find": "harvest bowl"
+     },
+     {
+      "name": "Thai bowl",
+      "price": 15.5,
+      "find": "thai bowl"
+     },
+     {
+      "name": "Korean BBQ bowl",
+      "price": 16.5,
+      "find": "korean bbq bowl"
+     },
+     {
+      "name": "Bubba burrito",
+      "price": 12,
+      "find": "bubba burrito"
+     },
+     {
+      "name": "Bean & cheese burrito",
+      "price": 8.5,
+      "find": "bean & cheese"
+     },
+     {
+      "name": "Zappatista salad",
+      "price": 12,
+      "find": "zappatista salad"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "laughing-planet-4405-sw-vermont-st",
+  "name": "Laughing Planet",
+  "address": "4405 SW Vermont St",
+  "area": "SW",
+  "lat": 45.47628,
+  "lon": -122.72213,
+  "phone": "5032444254",
+  "hours": "10.5-20",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bowls",
+  "image": 3,
+  "why": "Bowls and burritos with easy vegan and gluten-free choices.",
+  "tip": "",
+  "source": "https://www.laughingplanet.com/locations/",
+  "reserve": "",
+  "pickup": "https://www.laughingplanet.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 10,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "casual": [
+    "“a relaxed and casual environment”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.laughingplanet.com/menu/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Comfort bowl",
+      "price": 14.75,
+      "find": "comfort bowl"
+     },
+     {
+      "name": "Harvest bowl",
+      "price": 15.5,
+      "find": "harvest bowl"
+     },
+     {
+      "name": "Thai bowl",
+      "price": 15.5,
+      "find": "thai bowl"
+     },
+     {
+      "name": "Korean BBQ bowl",
+      "price": 16.5,
+      "find": "korean bbq bowl"
+     },
+     {
+      "name": "Bubba burrito",
+      "price": 12,
+      "find": "bubba burrito"
+     },
+     {
+      "name": "Bean & cheese burrito",
+      "price": 8.5,
+      "find": "bean & cheese"
+     },
+     {
+      "name": "Zappatista salad",
+      "price": 12,
+      "find": "zappatista salad"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "laughing-planet-1914-ne-42nd-ave",
+  "name": "Laughing Planet",
+  "address": "1914 NE 42nd Ave",
+  "area": "NE",
+  "lat": 45.53665,
+  "lon": -122.61984,
+  "phone": "5032812326",
+  "hours": "10.5-20 10.5-20 10.5-21 10.5-21 10.5-21 10.5-21 10.5-21",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bowls",
+  "image": 3,
+  "why": "Bowls and burritos with easy vegan and gluten-free choices.",
+  "tip": "",
+  "source": "https://www.laughingplanet.com/locations/",
+  "reserve": "",
+  "pickup": "https://www.laughingplanet.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 10,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "casual": [
+    "“a relaxed and casual environment”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.laughingplanet.com/menu/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Comfort bowl",
+      "price": 14.75,
+      "find": "comfort bowl"
+     },
+     {
+      "name": "Harvest bowl",
+      "price": 15.5,
+      "find": "harvest bowl"
+     },
+     {
+      "name": "Thai bowl",
+      "price": 15.5,
+      "find": "thai bowl"
+     },
+     {
+      "name": "Korean BBQ bowl",
+      "price": 16.5,
+      "find": "korean bbq bowl"
+     },
+     {
+      "name": "Bubba burrito",
+      "price": 12,
+      "find": "bubba burrito"
+     },
+     {
+      "name": "Bean & cheese burrito",
+      "price": 8.5,
+      "find": "bean & cheese"
+     },
+     {
+      "name": "Zappatista salad",
+      "price": 12,
+      "find": "zappatista salad"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "laughing-planet-909-nw-21st-ave",
+  "name": "Laughing Planet",
+  "address": "909 NW 21st Ave",
+  "area": "NW",
+  "lat": 45.52926,
+  "lon": -122.69462,
+  "phone": "5034451319",
+  "hours": "10.5-20 10.5-20 10.5-21 10.5-21 10.5-21 10.5-21 10.5-21",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bowls",
+  "image": 3,
+  "why": "Bowls and burritos with easy vegan and gluten-free choices.",
+  "tip": "",
+  "source": "https://www.laughingplanet.com/locations/",
+  "reserve": "",
+  "pickup": "https://www.laughingplanet.com/locations/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 10,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "casual": [
+    "“a relaxed and casual environment”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.laughingplanet.com/menu/",
+    "style": "after",
+    "items": [
+     {
+      "name": "Comfort bowl",
+      "price": 14.75,
+      "find": "comfort bowl"
+     },
+     {
+      "name": "Harvest bowl",
+      "price": 15.5,
+      "find": "harvest bowl"
+     },
+     {
+      "name": "Thai bowl",
+      "price": 15.5,
+      "find": "thai bowl"
+     },
+     {
+      "name": "Korean BBQ bowl",
+      "price": 16.5,
+      "find": "korean bbq bowl"
+     },
+     {
+      "name": "Bubba burrito",
+      "price": 12,
+      "find": "bubba burrito"
+     },
+     {
+      "name": "Bean & cheese burrito",
+      "price": 8.5,
+      "find": "bean & cheese"
+     },
+     {
+      "name": "Zappatista salad",
+      "price": 12,
+      "find": "zappatista salad"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "harlow-3715-se-division-st",
+  "name": "Harlow",
+  "address": "3715 SE Division St",
+  "area": "SE",
+  "lat": 45.50484,
+  "lon": -122.62536,
+  "phone": "9712550138",
+  "hours": "9-19",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bowls",
+  "image": 3,
+  "why": "Vegetable-forward bowls and juices, all gluten-free.",
+  "tip": "Winter hours. Check again when the season changes.",
+  "source": "https://www.harlowpdx.com/",
+  "reserve": "",
+  "pickup": "https://order.toasttab.com/online/harlow3715-se-division-st",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 2,
+  "season": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "closed": [],
+  "vibes": {
+   "patio": [
+    "“Outdoor seating available”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.harlowpdx.com/menu-1-1",
+    "style": "after",
+    "items": [
+     {
+      "name": "Mighty bowl",
+      "price": 11.75,
+      "find": "mighty bowl"
+     },
+     {
+      "name": "Urban bowl",
+      "price": 15.5,
+      "find": "urban bowl"
+     },
+     {
+      "name": "Betty bowl",
+      "price": 16,
+      "find": "betty bowl"
+     },
+     {
+      "name": "Hawthorne mac",
+      "price": 15.25,
+      "find": "hawthorne mac"
+     },
+     {
+      "name": "Outlaw scramble",
+      "price": 17.5,
+      "find": "outlaw scramble"
+     },
+     {
+      "name": "Kale Caesar",
+      "price": 15.5,
+      "find": "kale caesar salad"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "harlow-505-nw-23rd-ave",
+  "name": "Harlow",
+  "address": "505 NW 23rd Ave",
+  "area": "NW",
+  "lat": 45.52631,
+  "lon": -122.69856,
+  "phone": "5034778203",
+  "hours": "9-19",
+  "checked": "2026-12-26T20:35:00-08:00",
+  "cuisine": "Bowls",
+  "image": 3,
+  "why": "Vegetable-forward bowls and juices, all gluten-free.",
+  "tip": "Winter hours. Check again when the season changes.",
+  "source": "https://www.harlowpdx.com/",
+  "reserve": "",
+  "pickup": "https://order.toasttab.com/online/harlow-505-nw-23rd-ave",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "count": 2,
+  "season": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "closed": [],
+  "vibes": {
+   "patio": [
+    "“Outdoor seating available”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.harlowpdx.com/menu",
+    "style": "after",
+    "items": [
+     {
+      "name": "Mighty bowl",
+      "price": 11.5,
+      "find": "mighty bowl"
+     },
+     {
+      "name": "Urban bowl",
+      "price": 15.5,
+      "find": "urban bowl"
+     },
+     {
+      "name": "Betty bowl",
+      "price": 16,
+      "find": "betty bowl"
+     },
+     {
+      "name": "Hawthorne mac",
+      "price": 15.25,
+      "find": "hawthorne mac"
+     },
+     {
+      "name": "Outlaw scramble",
+      "price": 17.5,
+      "find": "outlaw scramble"
+     },
+     {
+      "name": "Kale Caesar",
+      "price": 15.5,
+      "find": "kale caesar salad"
+     }
+    ]
+   }
+  ]
+ }
+]

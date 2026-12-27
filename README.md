@@ -1,46 +1,51 @@
-# NoWait Eats for Claude
+# NoWait Eats, Portland
 
-Open this folder in Claude Code. CLAUDE.md contains the engineering brief. START HERE.txt explains how to run the app.
+A restaurant finder that matches mood, budget and time, and says plainly what it does not know. `START HERE.txt` explains how to run it. `INTEGRATIONS.md` lists what still needs an outside agreement.
 
-## Suggested first message
-
-> Read CLAUDE.md and README.md, inspect the working app and my living spec, then implement the first milestone. Start with freshness, holiday hours and honest wait statuses. Preserve both offline and live modes. Add regression tests, verify the exported build and return one complete updated folder. Explain anything that still needs an external data agreement.
-
-## Source map
+## Files
 
 | File | Purpose |
 |---|---|
-| index.html | Editable interface, CSS, search, profiles, approximate coordinates, schedules, live client, notes and voting |
-| catalog.py | Source for 36 branch records, links and recurring schedules. Sunday comes first, x is closed, commas split shifts and hours above 24 cross midnight. |
-| data.js and Portland.csv | Generated directory and human-readable snapshot |
-| build.py and NoWait-Eats.html | Bundles data and imagery into an offline browser file. Live.py reads this same generated file when starting. |
-| Live.py | Python standard library loopback server. Reads 19 restaurant websites and three extra menu pages. No hosted backend or queue feed. |
-| register.js, sw.js, manifest.webmanifest, icons | Static PWA edition served from index.html. The bundled HTML omits registration. |
-| research/ | Original PDF, extracted text, prior research and desktop/mobile screenshots of the baseline |
-| scratch/current.json | Prior live check fixture with 36 schedules and 12 example dish prices. Keep separate from fresh observations. |
+| `catalog.py` | Source for the 36 checked branches: hours, holiday closures, menus by meal, vibes with evidence, positions. Writes `data/restaurants.json`, `data.js`, `Portland.csv` |
+| `tools/places.py` | Builds `data/places.json` (2,413 places) from OpenStreetMap and the name-suggestion-index chain list. Queries are at the top of the file |
+| `core.js` | All decision rules: dates, holidays, hours, freshness, meal-aware prices, reading a request, matching, waits, votes |
+| `app.js`, `index.html`, `styles.css` | The page |
+| `Live.py` | Live server, standard library only. Reads restaurants' pages, remembers the last good facts in `state/` |
+| `host.html` | Page where a participating restaurant posts its wait |
+| `build.py` | Writes `NoWait-Eats.html` (one offline file) and `site/` (safe to host) |
+| `tests/` | Automated checks. `research/` holds the original spec and before/after screenshots |
 
-## Reproduce from the project root
+Hours format: Sunday first, `x` closed, commas split shifts, numbers above 24 run past midnight.
 
-Use Python 3.9+ and Node.js 18+. Substitute python3 for python where necessary.
+## After any change
 
 ```sh
-node check.js
-python verify.py
-python catalog.py
-python build.py
-node check.js
-python verify.py
+python3 catalog.py        # when restaurant data changed
+python3 build.py
+node --test tests/core.test.js
+python3 tests/test_data.py
+python3 tests/test_live.py
+node tests/ui.cjs         # these three need Playwright and Chromium
+node tests/offline.cjs
+node tests/live.cjs
+python3 Live.py --check   # reads the real sites once and reports what changed
 ```
 
-After any source change, rebuild before running Live.py and restart the server. The Python check compares against a historical fixture. When updating the catalog, preserve a dated baseline and test the new records independently. check.js runs mocked DOM and schedule checks. It does not verify physical openings.
+Restart `Live.py` after a build. Node 18+ is needed for tests only. Set `CHROME` to use a specific browser.
 
-### Browser checks
+## Rules the app keeps
 
-These require Playwright for Node and Chromium. The original environment used Playwright 1.62.1 and /usr/bin/chromium. Adapt the executable path and Python command for your machine. The existing scripts launch Chromium with --no-sandbox. Prefer normal browser sandboxing where supported and run these local tests in an isolated environment.
+- A failed read never replaces good data. The last good value stays, with its age and the reason.
+- An unreadable page flags the branch as "Check hours" until a later read succeeds. An outage does not clear the flag.
+- "Open now" contains only checked branches with a readable schedule. Map hours need an extra tap and stay labeled.
+- On holidays, listed closures are applied. Otherwise the card says the holiday hours are not confirmed.
+- Prices belong to a meal. Lunch prices are not used at dinner. "Semi-cheap" means the middle listed main is $20 or less for that meal.
+- Waits come only from your note or a restaurant's post, and expire within 30 minutes.
 
-- Run `node ui.cjs` to exercise the standalone build, location, voting and favorites. Writes screenshots under scratch.
-- Run `node offline.cjs` to test the static PWA, denied GPS and offline reload.
-- Run `node scratch/livecheck.cjs` with internet access and port 8765 free. It requests real restaurant pages, then simulates changed values and a network outage. Stop Live.py first.
-- Review whether a test measures what its name claims. The live browser check logs coverage. Assert parsed branch counts separately.
+## Restaurant-posted waits
 
-Do not run a public server from the whole project directory. For static hosting include only the browser assets and review the service worker asset list. The prior scripts used to assemble earlier designs are obsolete. Edit index.html directly.
+`python3 Live.py --add-host BRANCH_ID` prints a private key once. The restaurant opens `/host` on your server and posts a range, party size and expiry. Branch IDs are in `Portland.csv`.
+
+## Hosting
+
+Static: upload the contents of `site/` to any HTTPS host. Live: run `Live.py` behind HTTPS with `PORT`, `NOWAIT_BIND`, `NOWAIT_HOSTS` and a persistent `NOWAIT_STATE`. Never serve this whole folder.

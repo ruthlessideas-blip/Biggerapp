@@ -1,50 +1,130 @@
-import json,csv,re,base64
-urls=["https://www.pizzicato.com/locations","https://www.burgerville.com/locations/","https://www.killerburger.com/locations/","https://www.porquenotacos.com/","https://www.sizzlepie.com/locations","https://www.voodoodoughnut.com/locations/","https://www.originalhotcakehouse.com/","https://www.theoriginalpancakehouse.com/","https://www.pdxsliders.com/","https://www.lardosandwiches.com/","https://www.screendoorrestaurant.com/","https://www.mothersbistro.com/","https://www.desipdx.com/","https://www.marukinramen.com/","https://www.afuri.us/","https://www.bamboosushi.com/locations","https://www.pipsoriginal.com/","https://www.grassafed.com/","https://www.lucLackitchen.com/","https://www.pineStatebiscuits.com/","https://developers.google.com/maps/documentation/places/web-service/data-fields","https://support.google.com/business/answer/6263531?hl=en","https://developers.google.com/actions-center/verticals/reservations/waitlists/overview","https://www.besttime.app/","https://www.saltandstraw.com/pages/locations","https://www.jojopdx.com/","https://www.rosecitytaqueria.com/","https://www.muchasgraciasmexicanfood.com/locations/","https://www.sharis.com/","https://www.donutland.com/","https://pinestatebiscuits.com/locations/","https://www.lardosandwiches.com/locations","https://bamboosushi.com/location/portland-ne/details","https://bamboosushi.com/location/portland-nw/details","https://bamboosushi.com/location/portland-se/details","https://bamboosushi.com/location/portland-sw/details","https://www.grassapdx.com/locations","https://www.hottcakehouse.com/","https://www.dennys.com/locations/or/portland","https://locations.dennys.com/OR/PORTLAND/","https://www.burgerville.com/location/hawthorne/","https://www.killerburger.com/locations/oregon/","https://www.portlandcitygrill.com/","https://www.tastytacospdx.com/","https://www.pdxmonthly.com/eat-and-drink/portland-late-night-food","https://www.rigobertos.com/","https://www.myfathersplacepdx.com/","https://www.theportlandbottle.shop/","https://www.hubers.com/","https://www.pizzajerkpdx.com/","https://www.elephantsdeli.com/locations/","https://www.afuri.us/reservations","https://www.killerburger.com/locations/oregon/portland/","https://www.myfathersplacepdx.com/location","https://www.harlowpdx.com/","https://www.bollywoodtheaterpdx.com/","https://www.nongs.com/","https://khaomangai.com/pages/locations","https://www.losgorditospdx.com/","https://www.tacospdx.com/","https://www.laughingplanet.com/locations/","https://www.littlebigburger.com/locations/","https://www.eemspdx.com/","https://www.kannrestaurant.com/","https://www.luclackitchen.com/","https://www.burgerstevens.com/","https://www.tuskpdx.com/","https://www.hattoyama.com/","https://www.sizzlepie.com/locations/","https://www.mirakutei.com/","https://www.pastinipastaria.com/locations/","https://www.pambiche.com/","https://www.tinyscoffee.com/","https://www.pineandstate.com/","https://www.pizzacat.com/"]
+"""Source of truth for the verified Portland restaurants. Run it to regenerate data/restaurants.json, data.js and Portland.csv.
+
+Everything here was read from the restaurant's own website on SNAPSHOT unless a comment says otherwise.
+hours   Sunday first. x is closed, commas split shifts, numbers above 24 run past midnight. One value means every day.
+count   Portland-area and other branches listed on the restaurant's own site. None means many, or a franchise.
+diet    v vegan options, g gluten-free options, as listed on the restaurant's menu. Not an allergy claim.
+vibes   key: (evidence, kind). kind 'site' is a phrase from the restaurant's site; 'read' is our own interpretation.
+menus   (meal, from hour, to hour, url, price style, [(dish, price, text to find on the page)]). Prices are mains.
+        style: after 'label $17', before '$ 18 label', far 'label ...description... 12', None not machine-read.
+"""
+import csv,json,re
+from pathlib import Path
+root=Path(__file__).resolve().parent
+SNAPSHOT='2026-12-26T20:35:00-08:00'
+# Street-segment positions from the US Census Geocoder (Public_AR_Current), read on SNAPSHOT.
+where={
+'949 SW Oak St':(45.52271,-122.68055),'923 SE 7th Ave':(45.51631,-122.65876),'2038 NE Alberta St':(45.55901,-122.64444),
+'3810 SE Division St':(45.50472,-122.62402),'3704 SW Bond Ave':(45.49634,-122.67079),'1131 NW Couch St':(45.52372,-122.68249),
+'2337 E Burnside St':(45.52293,-122.6421),'1205 SW Washington St':(45.52197,-122.6835),'1506 NW 23rd Ave':(45.53345,-122.69866),
+'1375 SE Hawthorne Blvd':(45.51226,-122.65224),'22 SW 3rd Avenue':(45.52249,-122.67327),'1501 NE Davis St':(45.52438,-122.65092),
+'2039 NE Alberta St':(45.55913,-122.64444),'523 SE Grand Ave':(45.51917,-122.66081),'425 NE Hassalo St':(45.53085,-122.66138),
+'11950 N Center Ave':(45.60962,-122.68154),'10428 SE Stark St':(45.51899,-122.55702),'1212 SE Hawthorne Blvd':(45.51215,-122.65351),
+'2811 NE Glisan St':(45.52652,-122.637),'548 SE Ash St':(45.52145,-122.66022),'2448 E Burnside St':(45.52281,-122.64087),
+'1412 SE 12th Ave':(45.51279,-122.65359),'121 SW 3rd Ave':(45.52211,-122.67354),'411 SW 3rd Ave':(45.52016,-122.67459),
+'1717 NW 23rd Ave':(45.53493,-122.69888),'2204 NE Alberta St':(45.55901,-122.64277),'1100 SE Division St #100':(45.5048,-122.65388),
+'125 NE Schuyler St':(45.53585,-122.66439),'7151 NE Prescott St':(45.5555,-122.58966),'4110 SE Woodstock Blvd':(45.47913,-122.62042),
+'3320 SE Belmont St':(45.5164,-122.63061),'4405 SW Vermont St':(45.47628,-122.72213),'1914 NE 42nd Ave':(45.53665,-122.61984),
+'909 NW 21st Ave':(45.52926,-122.69462),'3715 SE Division St':(45.50484,-122.62536),'505 NW 23rd Ave':(45.52631,-122.69856)}
+
+M='https://www.mothersbistro.com/menu/'
+brands={
+'Sizzle Pie':dict(cuisine='Pizza',image=7,source='https://www.sizzlepie.com/locations',count=1,why='Meat, vegetarian and vegan pizza, open to midnight downtown.',diet='v'),
+'AFURI Izakaya':dict(cuisine='Japanese',image=6,source='https://www.afuri.us/reservations',count=None,why='Citrus-bright yuzu ramen and Japanese small plates.',tip='Reservations and a waitlist run through Toast.',diet='vg',
+ menus=[('',0,30,'https://www.afuri.us/menu','before',[('Yuzu Shio ramen',18,'yuzu shio'),('Yuzu Shoyu ramen',18,'yuzu shoyu'),('Tonkotsu Shio ramen',19,'tonkotsu shio'),('Tantanmen',20,'tantanmen'),('Shio ramen',15,'shio ramen'),('Shoyu ramen',15,'shoyu ramen'),('Chicken katsu curry',17,'chicken katsu curry'),('Karaage don',15,'karaage don'),('Gyu-don',16,'gyu-don')])]),
+# /locations/ sits behind a browser check for automated readers. The homepage publishes the same hours openly.
+'Little Big Burger':dict(cuisine='Burgers',image=5,source='https://www.littlebigburger.com/',count=7,why='Small brioche burgers with truffle fries.',tip='Choose the correct branch before ordering.',diet='g',pickup='https://www.littlebigburger.com/',
+ menus=[('',0,30,'https://littlebigburger.com/menu/',None,[('Cheeseburger',None,''),('Chipotle chicken burger',None,''),('Beyond Burger',None,''),('Truffle fries',None,'')])]),
+'Screen Door':dict(cuisine='Southern',image=15,source='https://www.screendoorrestaurant.com/',count=2,why='Southern fried chicken, with separate brunch and dinner shifts.',tip='Limited reservations and an in-person waitlist.',lighter='The restaurant suggests Tuesday to Thursday for lighter crowds.'),
+'Grassa':dict(cuisine='Italian',image=0,source='https://www.grassapdx.com/locations',count=7,why='Handmade pasta, most plates under $20.',pickup='https://grassa.order.online/business/grassa-137774',
+ menus=[('',0,30,'https://www.grassapdx.com/menu',None,[('Spaghetti aglio olio',12,''),('Wild mushroom alfredo',18,''),('Black truffle pappardelle',14,''),('Carbonara',15,''),('Butternut squash agnolotti',17,''),('Fusilli alla vodka',16,''),('Rigatoni with pork ragu',15,''),('Pork belly mac & cheese',18,''),('Chicken parmesan',20,'')])]),
+'Voodoo Doughnut':dict(cuisine='Bakery',image=14,source='https://www.voodoodoughnut.com/locations/',count=None,why='Doughnuts from early morning until late.',pickup='https://www.voodoodoughnut.com/locations/'),
+'Bollywood Theater':dict(cuisine='Indian',image=16,source='https://www.bollywoodtheaterpdx.com/',count=1,why='Indian street food with pickup on Alberta.',pickup='https://order.toasttab.com/online/bollywood-theater-2039-ne-alberta-st'),
+'My Father’s Place':dict(cuisine='Diner',image=10,source='https://www.myfathersplacepdx.com/location',count=1,why='Spacious booths and old-school diner food well past midnight.',tip='Bar and comfort food. Call for late-night kitchen hours and age restrictions.',menuURL='https://www.myfathersplacepdx.com/foodanddrink',
+ vibes={'cozy':('Spacious booths and old-school diner food','read')}),
+'Denny’s':dict(cuisine='Diner',image=11,source='https://locations.dennys.com/OR/PORTLAND/',count=None,why='All-day breakfast at any hour.',pickup='https://locations.dennys.com/OR/PORTLAND/'),
+'Lardo':dict(cuisine='Sandwiches',image=9,source='https://www.lardosandwiches.com/locations',count=2,why='Big sandwiches on locally baked bread.',pickup='https://lardo.order.online/business/lardo-136833'),
+'Pambiche':dict(cuisine='Cuban',image=1,source='https://www.pambiche.com/',count=1,why='Cuban coffee, pastries and lunch bowls with walk-in seating.',tip='No reservations: first come, first served. Lunch bowls Wednesday to Friday, 11 AM to 6 PM.',pickup='https://www.pambiche.com/',menuURL='https://www.pambiche.com/menus'),
+'Kann':dict(cuisine='Haitian',image=13,source='https://www.kannrestaurant.com/',count=1,why='Haitian cooking with hearth dishes and plantain brioche.',tip='The phone line is for reservations.',reserve='https://resy.com/cities/pdx/kann',
+ menus=[('Dinner',15,30,'https://www.kannrestaurant.com/menu',None,[('Warm plantain brioche',None,''),('Griyo, twice-cooked pork',None,''),('Duck leg confit',None,''),('Black cod in coconut broth',None,''),('Cauliflower jerk',None,'')])]),
+'Tusk':dict(cuisine='Mediterranean',image=3,source='https://www.tuskpdx.com/',count=1,why='Seasonal Mediterranean plates, with a golden hour Sunday to Thursday.',tip='Dine-in checks add a 20% service charge.',reserve='https://resy.com/cities/portland-or/venues/tusk',pickup='https://order.toasttab.com/online/tusk',menuURL='https://www.tuskpdx.com/menus',
+ vibes={'date':('“modern elegance and warm ambiance”','site'),'lively':('“vibrant atmosphere”','site'),'patio':('“covered patio”','site')}),
+'Tiny’s Coffee':dict(cuisine='Coffee',image=12,source='https://www.tinyscoffee.com/',count=1,why='Local art rotates monthly beside a community shelf of tiny objects.',diet='vg',
+ vibes={'cute':('“a gallery of ‘tiny’ things built by the community” and new local art each month','site'),'cozy':('“comfy cafe” with “cozy vibes”','site'),'artsy':('“a new local artist’s work on our walls” each month','site'),'work':('“working space, outlets + wi-fi”','site'),'patio':('“outdoor patio”','site')},
+ menus=[('',0,30,'https://www.tinyscoffee.com/','far',[('Vegan breakfast sandwich',12,'vegan breakfast sandwich'),('Lox bagel',12,'lox bagel'),('Breakfast burrito',12,'breakfast burrito'),('Breakfast sandwich',11,'breakfast sandwich with egg'),('Turkey club',12,'turkey club'),('Avocado toast',10,'avocado toast'),('Grilled cheese',10,'grilled cheese')])]),
+'Mother’s Bistro':dict(cuisine='American',image=10,source='https://www.mothersbistro.com/',count=1,why='Scratch-made comfort food, from matzoh ball soup to pot roast.',tip='An allergen guide is on the restaurant website.',diet='vg',reserve='https://www.mothersbistro.com/',pickup='https://www.mothersbistro.com/',
+ vibes={'cozy':('“Comfort food that takes you home again”','site')},
+ menus=[('Breakfast',7,14,M+'breakfast/','after',[('Buttermilk pancakes',14,'buttermilk pancakes'),('Greek frittata',20,'greek frittata'),('Three little pig scramble',19,'three little pig scramble'),('Migas',20,'migas'),('Tofu hash',19,'tofu hash')]),
+  ('Lunch',7,14,M+'lunch/','after',[('Ham & Swiss panini',17,'ham & swiss panini'),('Grilled portabella sandwich',18,'grilled marinated portabella'),('Chicken Cobb salad',19,'grilled chicken breast cobb salad'),('Corned beef Reuben',19,'corned beef reuben'),('Mom’s meatloaf sandwich',16,'mom’s meatloaf'),('Classic mac & cheese',16,'classic macaroni & cheese')]),
+  ('Dinner',14,30,M+'dinner/','after',[('Five-hour pot roast',29,'five-hour braised pot roast'),('Fried chicken',28,'chicken fried chicken'),('Meatloaf & gravy',28,'mom’s meatloaf & gravy'),('Chicken & dumplings',25,'chicken & dumplings'),('Burger',18,'grilled natural beef burger'),('Tofu or chicken stir-fry',21,'chicken or vegan tofu stir-fry'),('Classic mac & cheese',16,'classic macaroni & cheese')])]),
+'Huber’s Cafe':dict(cuisine='American',image=1,source='https://www.hubers.com/',count=1,why='Portland’s oldest restaurant, built around turkey dinners and gravy.',tip='Closed Christmas, New Year’s Day, Memorial Day and Labor Day.',reserve='https://www.yelp.com/reservations/hubers-cafe-portland-4',diet='g',closed=['christmas','newyear','memorial','labor'],
+ vibes={'historic':('“established in 1879 … Portland’s oldest restaurant”','site'),'cozy':('“majestic decor that’s reminiscent of another time” with a comfort-food menu','read'),'date':('“majestic decor that’s reminiscent of another time”','site')},
+ menus=[('',0,30,'https://www.hubers.com/menu/','after',[('Hot turkey sandwich',17,'hot turkey sandwich'),('The Club House',18,'the club house'),('California Club',19,'california club'),('Reuben',18,'reuben sandwich'),('Hamburger & fries',17,'hamburger'),('Roast turkey dinner',23,'roast young tom turkey'),('Turkey pot pie',21,'turkey pot pie'),('Turkey enchiladas',19,'turkey enchiladas'),('Chicken piccata',24,'chicken piccata'),('Cod fish & chips',23,'cod fish & chips')])]),
+'Pine State Biscuits':dict(cuisine='Breakfast',image=10,source='https://pinestatebiscuits.com/locations/',count=6,why='Fried chicken biscuits and mushroom gravy.',pickup='https://pinestatebiscuits.com/locations/',
+ menus=[('',0,30,'https://pinestatebiscuits.com/menu/',None,[('The McIsley chicken biscuit',None,''),('Biscuit with mushroom gravy',None,''),('The Moneyball',None,''),('Bacon, egg & cheddar biscuit',None,'')])]),
+'Pine State Food Truck':dict(cuisine='Breakfast',image=10,source='https://pinestatebiscuits.com/locations/',count=6,why='Biscuit sandwiches from an Airstream.',tip='Airstream food truck. Friday to Sunday only.'),
+'Laughing Planet':dict(cuisine='Bowls',image=3,source='https://www.laughingplanet.com/locations/',count=10,why='Bowls and burritos with easy vegan and gluten-free choices.',pickup='https://www.laughingplanet.com/locations/',diet='vg',
+ vibes={'casual':('“a relaxed and casual environment”','site')},
+ menus=[('',0,30,'https://www.laughingplanet.com/menu/','after',[('Comfort bowl',14.75,'comfort bowl'),('Harvest bowl',15.5,'harvest bowl'),('Thai bowl',15.5,'thai bowl'),('Korean BBQ bowl',16.5,'korean bbq bowl'),('Bubba burrito',12,'bubba burrito'),('Bean & cheese burrito',8.5,'bean & cheese'),('Zappatista salad',12,'zappatista salad')])]),
+'Harlow':dict(cuisine='Bowls',image=3,source='https://www.harlowpdx.com/',count=2,why='Vegetable-forward bowls and juices, all gluten-free.',tip='Winter hours. Check again when the season changes.',season=[11,12,1,2,3],diet='vg',
+ vibes={'patio':('“Outdoor seating available”','site')}),
+}
+H='https://www.harlowpdx.com/'
+harlow=[('Mighty bowl',11.5,'mighty bowl'),('Urban bowl',15.5,'urban bowl'),('Betty bowl',16,'betty bowl'),('Hawthorne mac',15.25,'hawthorne mac'),('Outlaw scramble',17.5,'outlaw scramble'),('Kale Caesar',15.5,'kale caesar salad')]
 rows=[]
-def add(i,name,cuisine,img,schedule,entries,tip='',book='',order=''):
- for entry in entries.split('|'):
-  addr,tel=entry.split('/')
-  area=re.search(r' (NW|NE|SW|SE|N|E) ',addr)[1]
-  if area=='E':area='SE'
-  rows.append(dict(name=name,cuisine=cuisine,image=img,address=addr,area=area,phone=tel,hours=schedule,tip=tip,source=urls[i],reserve=book,pickup=order))
-add(4,'Sizzle Pie','Pizza',7,'11-24','949 SW Oak St/5032347437','Meat, vegetarian and vegan pizza.','', 'https://order.sizzlepie.com/order/sizzle-pie-west-949-sw-oak-st?diningOption=takeout')
-add(51,'AFURI Izakaya','Japanese',6,'11.5-21 17-21 17-21 17-21 17-21 17-22 11.5-22','923 SE 7th Ave/9713862945','Ramen, sushi and charcoal grilling. Check the restaurant site for waitlist options.','https://tables.toasttab.com/afuri-izakaya-portland-923-se-7th-ave/findTime')
-add(61,'Little Big Burger','Burgers',5,'11-22','2038 NE Alberta St/|3810 SE Division St/|3704 SW Bond Ave/','Choose the correct branch before ordering.',order=urls[61])
-add(10,'Screen Door','Southern',15,'8.5-14,16.5-21','1131 NW Couch St/5035420882|2337 E Burnside St/5035420880','The restaurant suggests Tuesday through Thursday for lighter crowds. Limited reservations and an in-person waitlist.',urls[10])
-for r,branch,code in zip(rows[-2:],['pearl-district','eastside'],[1210135,277804]):r['reserve']=f'https://www.opentable.com/r/screen-door-{branch}-reservations-portland?restref={code}&lang=en-US'
-add(36,'Grassa','Italian',0,'11-22','1205 SW Washington St/5032411133|1506 NW 23rd Ave/9713862196|1375 SE Hawthorne Blvd/9714073090','Handcrafted pasta.',order='https://grassa.order.online/business/grassa-137774')
-add(5,'Voodoo Doughnut','Bakery',14,'6-27','22 SW 3rd Avenue/5032414707','Old Town serves past midnight.',order=urls[5])
-add(5,'Voodoo Doughnut','Bakery',14,'6-24 6-23 6-23 6-23 6-23 6-24 6-24','1501 NE Davis St/5032352666',order=urls[5])
-add(55,'Bollywood Theater','Indian',16,'11-21','2039 NE Alberta St/9712004711','Indian street food.',order='https://order.toasttab.com/online/bollywood-theater-2039-ne-alberta-st')
-add(53,"My Father’s Place",'Diner',10,'7-26.5','523 SE Grand Ave/5032355494','Bar and comfort food. Call for late-night kitchen hours and age restrictions.')
-add(39,"Denny’s",'Diner',11,'0-24','425 NE Hassalo St/5032363727|11950 N Center Ave/5032850735|10428 SE Stark St/5032548460','All-day breakfast.',order=urls[39])
-add(31,'Lardo','Sandwiches',9,'11-22','1212 SE Hawthorne Blvd/5032347786',order='https://lardo.order.online/business/lardo-136833')
-add(71,'Pambiche','Cuban',1,'11-22 x x 11-22 11-22 11-22 11-22','2811 NE Glisan St/5032330511','First come, first served. Cuban lunch bowls Wednesday through Friday, 11 AM to 6 PM.',order=urls[71])
-add(63,'Kann','Haitian',13,'16-21.5 x x 16-21.5 16-21.5 16-21.5 16-21.5','548 SE Ash St/9714892202','Phone number is for reservations.','https://resy.com/cities/pdx/kann')
-add(66,'Tusk','Mediterranean',3,'17-21 17-21 17-21 17-21 17-21 17-22 17-22','2448 E Burnside St/5038948082','The restaurant lists a 20% service charge for dine-in.','https://resy.com/cities/portland-or/venues/tusk','https://order.toasttab.com/online/tusk')
-add(72,'Tiny’s Coffee','Coffee',12,'7-17','1412 SE 12th Ave/5032395859')
-add(11,'Mother’s Bistro','American',10,'9-14 x 17-21 9-14,17-21 9-14,17-21 9-14,17-22 9-14,17-22','121 SW 3rd Ave/5034641122','Check the allergen guide on the restaurant website.',urls[11],urls[11])
-add(48,'Huber’s Cafe','American',1,'16-22 11.5-22 11.5-22 11.5-22 11.5-22 11.5-23 11.5-23','411 SW 3rd Ave/5032285686','Closed Christmas, New Year’s Day, Memorial Day and Labor Day.','https://www.yelp.com/reservations/hubers-cafe-portland-4')
-add(30,'Pine State Biscuits','Breakfast',10,'8-14','1717 NW 23rd Ave/9714073621|2204 NE Alberta St/5034776605|1100 SE Division St #100/5032363346|125 NE Schuyler St/9712549623',order=urls[30])
-add(30,'Pine State Food Truck','Breakfast',10,'8-14 x x x x 8-14 8-14','7151 NE Prescott St/','Airstream food truck. Friday through Sunday only.')
-add(60,'Laughing Planet','Bowls',3,'10.5-20','4110 SE Woodstock Blvd/5037882921|3320 SE Belmont St/5032356472|4405 SW Vermont St/5032444254','Bowls and burritos.',order=urls[60])
-add(60,'Laughing Planet','Bowls',3,'10.5-20 10.5-20 10.5-21 10.5-21 10.5-21 10.5-21 10.5-21','1914 NE 42nd Ave/5032812326|909 NW 21st Ave/5034451319','Bowls and burritos.',order=urls[60])
-for addr,slug in [('3715 SE Division St/9712550138','harlow3715-se-division-st'),('505 NW 23rd Ave/5034778203','harlow-505-nw-23rd-ave')]:
- add(54,'Harlow','Bowls',3,'9-19',addr,'Winter hours. Check seasonal changes and vegan options before visiting.',order='https://order.toasttab.com/online/'+slug)
-print(len(rows),len(set(r['name'] for r in rows)))
-with open('Portland.csv','w') as f:
- w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
-open('data.js','w').write('const data='+json.dumps(rows,ensure_ascii=False)+';')
-def time(t):
- h=float(t)
- return f'{int(h)%12 or 12}:{ "30" if h%1 else "00"} {"AM" if h%24<12 else "PM"}'
-def fmt(v):
- if v=='x':return 'Closed'
- if v=='0-24':return '24 hours'
- return ' / '.join(' to '.join(map(time,p.split('-')))+(' next day' if float(p.split('-')[1])>=24 else '') for p in v.split(','))
-with open('Portland.csv','w',encoding='utf-8-sig') as f:
- w=csv.writer(f)
- w.writerow('Name,Cuisine,Street,City,State,Phone,Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Notes,Source,Reservation,Pickup'.split(','))
- for r in rows:
-  hours=r['hours'].split()
-  w.writerow([r['name'],r['cuisine'],r['address'],'Portland','OR',r['phone'],*[fmt(x) for x in (hours*7)[:7]],r['tip'],r['source'],r['reserve'],r['pickup']])
+def add(name,hours,*branches,**extra):
+    for address,phone,*own in branches:
+        b=dict(brands[name],**extra,**(own[0] if own else {}))
+        lat,lon=where[address]
+        area=re.search(r' (NW|NE|SW|SE|N|E) ',address)[1].replace('E','SE') if ' E ' in address else re.search(r' (NW|NE|SW|SE|N) ',address)[1]
+        key=re.sub(r'[^a-z0-9]+','-',(name.replace('’','')+' '+address).lower()).strip('-')
+        rows.append(dict(id=key,name=name,address=address,area=area,lat=lat,lon=lon,phone=phone,hours=hours,checked=SNAPSHOT,
+            **{k:b.get(k,d) for k,d in dict(cuisine='',image=0,why='',tip='',source='',reserve='',pickup='',menuURL='',lighter='',diet='',count=None,season=[],closed=[],vibes={}).items()},
+            menus=[dict(meal=m,start=a,end=z,url=u,style=s,items=[dict(name=n,price=p,find=f) for n,p,f in items]) for m,a,z,u,s,items in b.get('menus',[])]))
+T='https://order.toasttab.com/online/'
+add('Sizzle Pie','11-24',('949 SW Oak St','5032347437'),pickup='https://order.sizzlepie.com/order/sizzle-pie-west-949-sw-oak-st?diningOption=takeout')
+add('AFURI Izakaya','11.5-21 17-21 17-21 17-21 17-21 17-22 11.5-22',('923 SE 7th Ave','9713862945'),reserve='https://tables.toasttab.com/afuri-izakaya-portland-923-se-7th-ave/findTime')
+add('Little Big Burger','11-22',('2038 NE Alberta St',''),('3810 SE Division St',''),('3704 SW Bond Ave',''))
+OT='https://www.opentable.com/r/screen-door-%s-reservations-portland?restref=%s&lang=en-US'
+add('Screen Door','8.5-14,16.5-21',('1131 NW Couch St','5035420882',{'reserve':OT%('pearl-district',1210135)}),('2337 E Burnside St','5035420880',{'reserve':OT%('eastside',277804)}))
+add('Grassa','11-22',('1205 SW Washington St','5032411133'),('1506 NW 23rd Ave','9713862196'),('1375 SE Hawthorne Blvd','9714073090'))
+add('Voodoo Doughnut','6-27',('22 SW 3rd Avenue','5032414707'),tip='Old Town serves past midnight.')
+add('Voodoo Doughnut','6-24 6-23 6-23 6-23 6-23 6-24 6-24',('1501 NE Davis St','5032352666'))
+add('Bollywood Theater','11-21',('2039 NE Alberta St','9712004711'))
+add('My Father’s Place','7-26.5',('523 SE Grand Ave','5032355494'))
+add('Denny’s','0-24',('425 NE Hassalo St','5032363727'),('11950 N Center Ave','5032850735'),('10428 SE Stark St','5032548460'))
+add('Lardo','11-22',('1212 SE Hawthorne Blvd','5032347786'))
+add('Pambiche','11-22 x x 11-22 11-22 11-22 11-22',('2811 NE Glisan St','5032330511'))
+add('Kann','16-21.5 x x 16-21.5 16-21.5 16-21.5 16-21.5',('548 SE Ash St','9714892202'))
+add('Tusk','17-21 17-21 17-21 17-21 17-21 17-22 17-22',('2448 E Burnside St','5038948082'))
+add('Tiny’s Coffee','7-17',('1412 SE 12th Ave','5032395859'))
+add('Mother’s Bistro','9-14 x 17-21 9-14,17-21 9-14,17-21 9-14,17-22 9-14,17-22',('121 SW 3rd Ave','5034641122'))
+add('Huber’s Cafe','16-22 11.5-22 11.5-22 11.5-22 11.5-22 11.5-23 11.5-23',('411 SW 3rd Ave','5032285686'))
+add('Pine State Biscuits','8-14',('1717 NW 23rd Ave','9714073621'),('2204 NE Alberta St','5034776605'),('1100 SE Division St #100','5032363346'),('125 NE Schuyler St','9712549623'))
+add('Pine State Food Truck','8-14 x x x x 8-14 8-14',('7151 NE Prescott St',''))
+add('Laughing Planet','10.5-20',('4110 SE Woodstock Blvd','5037882921'),('3320 SE Belmont St','5032356472'),('4405 SW Vermont St','5032444254'))
+add('Laughing Planet','10.5-20 10.5-20 10.5-21 10.5-21 10.5-21 10.5-21 10.5-21',('1914 NE 42nd Ave','5032812326'),('909 NW 21st Ave','5034451319'))
+add('Harlow','9-19',('3715 SE Division St','9712550138',{'pickup':T+'harlow3715-se-division-st','menus':[('',0,30,H+'menu-1-1','after',[('Mighty bowl',11.75,'mighty bowl'),*harlow[1:]])]}),('505 NW 23rd Ave','5034778203',{'pickup':T+'harlow-505-nw-23rd-ave','menus':[('',0,30,H+'menu','after',harlow)]}))
+
+def clock(t):
+    h=float(t);return f'{int(h)%12 or 12}:{round(h%1*60):02d} {"AM" if h%24<12 else "PM"}'
+def words(v):
+    if v=='x':return 'Closed'
+    if v=='0-24':return '24 hours'
+    return ' / '.join(' to '.join(map(clock,p.split('-')))+(' next day' if float(p.split('-')[1])>=24 else '') for p in v.split(','))
+def write():
+    assert len({r['id'] for r in rows})==len(rows)
+    (root/'data').mkdir(exist_ok=True)
+    (root/'data/restaurants.json').write_text(json.dumps(rows,ensure_ascii=False,indent=1),encoding='utf-8')
+    places=root/'data/places.json'
+    wide=places.read_text(encoding='utf-8') if places.exists() else '{"places":[]}'
+    # "<" is escaped so map data can never close the script element it is embedded in.
+    (root/'data.js').write_text(('const data='+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+';\nconst directory='+wide+';\n').replace('<','\\u003c'),encoding='utf-8')
+    with open(root/'Portland.csv','w',encoding='utf-8-sig',newline='') as f:
+        w=csv.writer(f)
+        w.writerow('ID,Name,Cuisine,Street,City,State,Latitude,Longitude,Phone,Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Listed mains,Notes,Source,Checked,Reservation,Pickup'.split(','))
+        for r in rows:
+            mains='; '.join(f"{m['meal']+': ' if m['meal'] else ''}"+', '.join(i['name']+(f" ${i['price']:g}" if i['price'] else '') for i in m['items']) for m in r['menus'])
+            w.writerow([r['id'],r['name'],r['cuisine'],r['address'],'Portland','OR',r['lat'],r['lon'],r['phone'],*[words(x) for x in (r['hours'].split()*7)[:7]],mains,r['tip'],r['source'],SNAPSHOT[:10],r['reserve'],r['pickup']])
+    print(len(rows),'branches,',len({r['name'] for r in rows}),'restaurants,',sum(1 for r in rows for m in r['menus'] for i in m['items'] if i['price']),'priced mains')
+if __name__=='__main__':write()

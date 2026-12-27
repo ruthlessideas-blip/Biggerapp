@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Post your wait · NoWait Eats</title>
+<style>body{font:18px/1.5 system-ui,Arial,sans-serif;background:#fffcf6;color:#241f19;margin:0;padding:24px}main{max-width:420px;margin:auto}label{display:grid;gap:4px;margin:14px 0;font-weight:600}input,button{font:inherit;padding:12px;border:1px solid #b9ab98;border-radius:12px;width:100%;box-sizing:border-box}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{background:#b93a12;color:white;border:0;font-weight:700}:focus-visible{outline:3px solid #1f5fbf}</style></head>
+<body><main><h1>Post your wait</h1><p>Diners see this with the time you posted it. It disappears on its own.</p>
+<form><label>Your restaurant’s key<input name="key" type="password" autocomplete="current-password" required></label>
+<div class="two"><label>From (minutes)<input name="lo" type="number" inputmode="numeric" min="0" max="240" required></label><label>To (minutes)<input name="hi" type="number" inputmode="numeric" min="0" max="240" required></label>
+<label>Party size<input name="party" type="number" inputmode="numeric" min="1" max="20" value="2" required></label><label>Good for (minutes)<input name="minutes" type="number" inputmode="numeric" min="5" max="30" value="20" required></label></div>
+<button>Post wait</button></form><p role="status" id="out"></p></main>
+<script>
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();const f=new FormData(e.target),out=document.getElementById('out')
+ const body={key:f.get('key')};for(const k of ['lo','hi','party','minutes'])body[k]=Number(f.get(k))
+ try{const r=await fetch('/api/waits',{method:'POST',headers:{'Content-Type':'application/json','X-NoWait':'1'},body:JSON.stringify(body)}),j=await r.json();out.textContent=j.ok||j.error}
+ catch{out.textContent='Couldn’t reach the server. Try again.'}
+}
+</script></body></html>
