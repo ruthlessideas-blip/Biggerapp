@@ -29,8 +29,10 @@ function holiday(date){
 }
 
 // ---- Schedules ----
+// closed holds holiday keys, or dates such as 2027-01-05 for one announced closure.
+const shut=(r,date)=>!!r.closed&&(r.closed.includes(date)||r.closed.includes(holiday(date)?.key))
 function periods(r,date){
- if(r.closed&&r.closed.includes(holiday(date)?.key))return []
+ if(shut(r,date))return []
  const week=r.hours.split(' '),v=week[weekday(date)]||week[0]
  return v==='x'?[]:v.split(',').map(x=>x.split('-').map(Number))
 }
@@ -45,7 +47,7 @@ function status(r,date,hour,now=Date.now()){
   if(last&&s<=last.end)last.end=Math.max(last.end,e);else spans.push({start:s,end:e,day:i})
  }
  const age=now-r.okAt,old=r.okAt&&age>OLD_DAYS*86400000?'Hours last confirmed '+ago(age):''
- const special=day=>{const h=holiday(addDays(date,day));return h&&!(r.closed||[]).includes(h.key)?h.name+' hours not confirmed':''}
+ const special=day=>{const h=holiday(addDays(date,day));return h&&!shut(r,addDays(date,day))?h.name+' hours not confirmed':''}
  for(const s of spans){
   if(hour>=s.start&&hour<s.end){
    // The date the current shift began decides whether a holiday applies.
@@ -53,8 +55,8 @@ function status(r,date,hour,now=Date.now()){
    return {state:'open',open:true,end:s.end,label:s.end-s.start>=168?'Open 24 hours':'Open until '+clock(s.end),caution:special(began)||old}
   }
   if(s.start>hour){
-   const h=holiday(date),shut=h&&r.closed?.includes(h.key)?'Closed '+h.name+' · ':''
-   return {state:'closed',open:false,end:s.start,label:shut+(shut?'opens ':'Opens ')+(s.day>0?DAYS[weekday(addDays(date,s.day))]+' ':'')+clock(s.start),caution:special(s.day)||old,next:{date:addDays(date,s.day),hour:s.start-s.day*24}}
+   const why=shut(r,date)?'Closed '+(holiday(date)?.name||'for the day')+' · ':''
+   return {state:'closed',open:false,end:s.start,label:why+(why?'opens ':'Opens ')+(s.day>0?DAYS[weekday(addDays(date,s.day))]+' ':'')+clock(s.start),caution:special(s.day)||old,next:{date:addDays(date,s.day),hour:s.start-s.day*24}}
   }
  }
  return {state:'closed',open:false,end:998,label:'Closed',caution:old}
@@ -269,10 +271,12 @@ function test(r,ask,ctx){
  const known=norm(r.name+' '+[].concat(r.cuisine).join(' ')),fit=ask.terms.filter(t=>wordIn(known,t)).length
  let score=0
  for(const k of ask.like)if(k==='cheap'?menu.median<=CHEAP:k==='local'?isSmall(r):k==='open'?st.open:k==='menu'?menu.items.length>2:has(r,k))score++
- return {r,st,menu,distance,wait,score,fit,shown:(menu.prices.length>0)+(Object.keys(r.vibes||{}).length>0)}
+ // A vibe quoted from the restaurant's own site ranks above our reading of one.
+ const proof=[...ask.need,...ask.like].filter(k=>r.vibes?.[k]?.[1]==='site').length
+ return {r,st,menu,distance,wait,score,fit,proof,shown:(menu.prices.length>0)+(Object.keys(r.vibes||{}).length>0)}
 }
 const CMP={
- best:(a,b)=>b.st.open-a.st.open||b.score-a.score||b.fit-a.fit||!!a.st.caution-!!b.st.caution||a.repeat-b.repeat||b.shown-a.shown||isSmall(b.r)-isSmall(a.r)||(a.st.open?0:a.st.end-b.st.end),
+ best:(a,b)=>b.st.open-a.st.open||b.score-a.score||b.fit-a.fit||!!a.st.caution-!!b.st.caution||a.repeat-b.repeat||b.proof-a.proof||b.shown-a.shown||isSmall(b.r)-isSmall(a.r)||(a.st.open?0:a.st.end-b.st.end),
  closest:(a,b)=>a.distance-b.distance,
  price:(a,b)=>(a.menu.median||1e3)-(b.menu.median||1e3),
  closing:(a,b)=>b.st.open-a.st.open||a.st.end-b.st.end,
@@ -290,7 +294,7 @@ function search(list,ask,ctx){
 function relax(list,ask,ctx){
  const tries=[]
  const drop=(k,label)=>{if(ask.need.has(k)){const need=new Set(ask.need);need.delete(k);tries.push([{...ask,need},ctx,label,{flag:k}])}}
- drop('local','places with more locations');drop('open','places that aren’t confirmed open then');drop('menu','places with shorter menus on file');drop('cheap','places above the semi-cheap line')
+ drop('local','places with more locations');drop('open','places that aren’t confirmed open then');drop('menu','places with shorter menus on file');drop('cheap','places above '+money(CHEAP)+' or without prices on file')
  if(ask.hood)tries.push([{...ask,hood:''},ctx,'places outside '+ask.hood,{word:ask.read.find(x=>x[1].startsWith('in or on '))?.[0]}])
  if(ctx.radius)tries.push([ask,{...ctx,radius:0},'places farther away',{field:'radius'}])
  if(ctx.area)tries.push([ask,{...ctx,area:''},'the rest of Portland',{field:'area'}])

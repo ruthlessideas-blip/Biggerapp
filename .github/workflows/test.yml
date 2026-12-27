@@ -31,5 +31,6 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: node tests/ui.cjs
       - run: node tests/live.cjs
+      - run: node tests/link.cjs
       - if: matrix.browser == 'chromium'
         run: node tests/offline.cjs

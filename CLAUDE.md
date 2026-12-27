@@ -2,7 +2,7 @@
 
 Help someone choose a restaurant that fits their mood, budget, time and patience. Preserve the working Portland experience while improving trust and speed. Start with the first milestone below. Implement and verify changes in the files. A written review alone is insufficient.
 
-## Status, December 26, 2026
+## Status, December 27, 2026
 
 The first milestone below is implemented, with a regression test for every required scenario. From the next milestones: branch IDs, geocoded positions, a citywide directory, a dated chain list and a wait-posting page are done. Still open: hosting, participating restaurants, authentic photos, licensed place data and ownership evidence. See CHANGELOG.md and INTEGRATIONS.md. File names below that mention index.html functions now live in core.js and app.js.
 

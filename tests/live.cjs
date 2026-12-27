@@ -20,7 +20,7 @@ await run({
   now=null;await p.click('#refresh');await p.locator('#stamp:has-text("Can’t reach the live reader")').waitFor();assert.match(await c.innerText(),/Check hours/);assert.match(await c.innerText(),/\$14–\$16/)
   await p.reload();await p.fill('#q','tiny');await p.locator('#count:text-is("1 match")').waitFor();await c.getByText('Check hours').waitFor();assert.deepEqual(p.errors,[])},
  'real server: every site down keeps saved hours, and a host can post a wait':async open=>{
-  const p=await open();await p.goto(base);await p.locator('#coverage:has-text("0 of 36 schedules")').waitFor();await p.fill('#q','tiny');await p.locator('#count:text-is("1 match")').waitFor();assert.match(await p.locator('#grid article').innerText(),/site could not be reached/)
+  const p=await open();await p.goto(base);await p.locator('#coverage:has-text("0 of 55 schedules")').waitFor();await p.fill('#q','tiny');await p.locator('#count:text-is("1 match")').waitFor();assert.match(await p.locator('#grid article').innerText(),/site could not be reached/)
   const h=await open();await h.goto(base+'host');await h.fill('[name=key]','k');await h.fill('[name=lo]','15');await h.fill('[name=hi]','20');await h.click('button');await h.getByText('Posted for Tiny’s Coffee').waitFor()
   await p.click('#refresh');await p.locator('#grid article:has-text("Host posted 15–20 min for 2")').waitFor();assert.deepEqual([...p.errors,...h.errors],[])},
 });server.kill();fs.rmSync(dir,{recursive:true})

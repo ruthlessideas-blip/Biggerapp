@@ -6,8 +6,8 @@ A restaurant finder that matches mood, budget and time, and says plainly what it
 
 | File | Purpose |
 |---|---|
-| `catalog.py` | Source for the 36 checked branches: hours, holiday closures, menus by meal, vibes with evidence, positions. Writes `data/restaurants.json`, `data.js`, `Portland.csv` |
-| `tools/places.py` | Builds `data/places.json` (2,218 places, with neighborhoods) from OpenStreetMap and the name-suggestion-index chain list. Queries are at the top of the file |
+| `catalog.py` | Source for the 55 checked branches: hours, holiday closures, menus by meal, vibes with evidence, positions. Writes `data/restaurants.json`, `data.js`, `Portland.csv` |
+| `tools/places.py` | Builds `data/places.json` (2,197 places, with neighborhoods) from OpenStreetMap and the name-suggestion-index chain list. Queries are at the top of the file |
 | `core.js` | All decision rules: dates, holidays, hours, freshness, meal-aware prices, reading a request, matching, waits, votes |
 | `app.js`, `index.html`, `styles.css` | The page |
 | `Live.py` | Live server, standard library only. Reads restaurants' pages, remembers the last good facts in `state/` |
@@ -25,9 +25,10 @@ python3 build.py
 node --test tests/core.test.js
 python3 tests/test_data.py
 python3 tests/test_live.py
-node tests/ui.cjs         # these three need Playwright and Chromium. BROWSER=webkit uses Safari's engine
+node tests/ui.cjs         # these four need Playwright and Chromium. BROWSER=webkit uses Safari's engine
 node tests/offline.cjs
 node tests/live.cjs
+node tests/link.cjs
 python3 Live.py --check   # reads the real sites once and reports what changed
 ```
 

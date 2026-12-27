@@ -3,7 +3,7 @@ const {run,serve,assert,root}=require('./browser.cjs'),fs=require('fs'),os=requi
 ;(async()=>{run({
  'loads offline with photos and search':async open=>{
   const p=await open({viewport:{width:390,height:820}});await p.goto(await serve(root+'/site'));await p.evaluate(()=>navigator.serviceWorker.ready)
-  await p.context().setOffline(true);await p.reload();assert.equal(await p.locator('#grid article').count(),36);await p.fill('#q','ramen under $19');await p.locator('#count:text-is("1 match")').waitFor()
+  await p.context().setOffline(true);await p.reload();assert.equal(await p.locator('#grid article').count(),55);await p.fill('#q','ramen under $19');await p.locator('#count:text-is("1 match")').waitFor()
   await p.waitForFunction(()=>document.querySelector('#grid img').naturalWidth>0);assert.deepEqual(p.errors,[])},
  'a new build replaces the old one and live answers skip the cache':async open=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nowait-'));fs.cpSync(root+'/site',dir,{recursive:true})

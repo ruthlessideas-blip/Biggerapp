@@ -56,7 +56,7 @@ test('menu failure leaves hours alone, and the reverse',()=>{
 })
 test('“cute, semi-cheap, good menu, non-chain” gives Tiny’s and explains each word',()=>{
  const q='cute, semi-cheap, good menu, non-chain',a=C.understand(q)
- assert.deepEqual(names(q),['Tiny’s Coffee']);assert.equal(a.read.length,4);assert.ok(a.read.some(([w,m])=>w==='non-chain'&&/not verified/.test(m)))
+ assert.deepEqual(names(q),['Tiny’s Coffee','Toast']);assert.equal(a.read.length,4);assert.ok(a.read.some(([w,m])=>w==='non-chain'&&/not verified/.test(m)))
  const r=get('Tiny’s Coffee');assert.equal(r.vibes.cute[1],'site');assert.match(r.vibes.cute[0],/‘tiny’ things/)
  assert.equal(C.waitFor(r.id,NOW,{},{}),null)
 })
@@ -74,8 +74,21 @@ test('a lunch price is never used for dinner',()=>{
 })
 test('late-night menus still count after midnight',()=>{const r={...get('Huber’s Cafe'),hours:'17-26'};assert.ok(C.menuFor(r,'2026-12-30',1,st(r,'2026-12-30',1)).items.length)})
 test('preferences reorder, requirements remove, “not” excludes',()=>{
- const a=C.understand('ideally cozy');assert.equal(a.need.size,0);assert.ok(a.like.has('cozy'));assert.equal(C.search(list,a,ctx()).length,36)
+ const a=C.understand('ideally cozy');assert.equal(a.need.size,0);assert.ok(a.like.has('cozy'));assert.equal(C.search(list,a,ctx()).length,list.length)
  assert.ok(C.search(list,a,ctx())[0].r.vibes.cozy);assert.ok(!names('not pizza').includes('Sizzle Pie'));assert.ok(names('pizza').includes('Sizzle Pie'))
+})
+test('Luce: announced closing dates apply, and the unlisted holiday stays a question',()=>{
+ const l=get('Luce')
+ for(const d of ['2027-01-01','2027-01-05'])for(let t=0;t<24;t+=.5)assert.equal(st(l,d,t).open,false,d+' '+t)
+ assert.equal(st(l,'2027-01-05',12).label,'Closed for the day · opens Wed 4 PM');assert.match(st(l,'2027-01-01',12).label,/^Closed New Year’s Day · opens Sat/)
+ assert.match(st(l,'2026-12-31',18).caution,/New Year’s Eve hours not confirmed/);assert.equal(st(l,'2028-01-05',18).open,true)
+})
+test('Either/Or: brunch daily, evenings only Thursday to Saturday',()=>{
+ const e=get('Either/Or');assert.equal(st(e,'2026-12-30',17).open,false);assert.equal(st(e,'2027-01-07',17).label,'Open until 10 PM');assert.equal(st(e,'2027-01-07',15).label,'Opens 4 PM')
+})
+test('cute, cozy and date night each offer a real choice of small places, quoted evidence first',()=>{
+ for(const [k,n] of [['cute',8],['cozy',15],['date night',10]])assert.ok(new Set(C.search(list,C.understand(k),ctx({hour:12})).filter(x=>C.isSmall(x.r)).map(x=>x.r.name)).size>=n,k)
+ const dinner=C.search(list,C.understand('romantic italian'),ctx({hour:18})).map(x=>x.r.name);assert.deepEqual([...dinner].sort(),['Gabbiano’s','Luce','Mucca Osteria','Serratto']);assert.equal(dinner[0],'Serratto')
 })
 test('“no wait” is never turned into a claim',()=>{const a=C.understand('no wait tacos');assert.ok(a.nowait);assert.deepEqual(a.terms,['tacos']);assert.match(a.read[0][1],/can’t be promised/)})
 test('“not a chain” and “non chain” mean the same thing',()=>{for(const q of ['non chain','non-chain','not a chain','nonchain'])assert.deepEqual([[...C.understand(q).need],C.understand(q).avoid],[['local'],[]],q)})

@@ -1,5 +1,6 @@
 // Page behavior. Rules live in core.js, facts in data.js.
 const liveMode=false // Live.py switches this on when it serves the page.
+const linkEdition=false // build.py switches this on for the edition opened from a private claude.ai link. That page can't use location, sharing or live checks.
 const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)]
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 const paths={people:'M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0M17 4q6 3 0 7m0 3q5 1 5 7',sliders:'M3 7h5m4 0h9M3 17h9m4 0h5M8 5h4v4H8zM12 15h4v4h-4z',spark:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3M19 2v6m-3-3h6',house:'M3 10l9-8 9 8v11H3zM9 21v-8h6v8',cup:'M3 9h14v5q0 7-7 7t-7-7zM17 10h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3',heart:'M20.5 5.5Q16 1 12 6Q8 1 3.5 5.5Q-2 11 12 21Q26 11 20.5 5.5Z',pin:'M12 22Q-3 7 9 3Q20 0 20 10Q20 14 12 22ZM15 10a3 3 0 1 0-6 0a3 3 0 1 0 6 0',clock:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 2',compass:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M16 8l-3 6-5 2 3-6z',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',food:'M3 3v6q3 5 6 0V3M6 3v18M19 21V3q-6 3-5 11h5',moon:'M21 14A10 10 0 0 1 10 3a10 10 0 1 0 11 11Z'}
@@ -9,7 +10,7 @@ const photo=n=>typeof photos==='undefined'?n+'.jpg':photos[n]
 const url=u=>/^https?:\/\//i.test(u||'')?esc(u):''
 const link=(u,text,cls='btn')=>url(u)?`<a class="${cls}" href="${url(u)}" target="_blank" rel="noopener">${text}</a>`:''
 const telephone=p=>p.replace(/(...)(...)(....)/,'($1) $2-$3')
-const call=(r,text,cls='btn')=>r.phone?`<a class="${cls}" href="tel:+1${esc(r.phone)}">${text}</a>`:''
+const call=(r,text,cls='btn')=>r.phone?`<a class="${cls}" href="tel:+1${esc(r.phone)}">${linkEdition&&!text.includes('(')?text+' '+telephone(r.phone):text}</a>`:''
 const maps=(r,apple)=>(apple?'https://maps.apple.com/?daddr=':'https://www.google.com/maps/dir/?api=1&destination=')+encodeURIComponent(r.address?r.name+', '+r.address+', Portland, OR':r.lat+','+r.lon)
 
 // ---- Saved things ----
@@ -144,14 +145,14 @@ function render(quiet){
  const mapFirst=!rows.length&&wideRows.length>0&&!savedView
  document.body.classList.toggle('mapfirst',mapFirst)
  $('all').hidden=!(a.need.size||a.read.length||extra||$('area').value||ctx.date!==Core.portland(ctx.now).date||!ctx.isNow)
- $('share').hidden=savedView
+ $('share').hidden=linkEdition||savedView
  const notes=[memoryOnly?'This browser isn’t letting the app save, so hearts and notes last until you close the tab.':'',S.geo,ctx.isNow?'':'Showing '+Core.pretty(ctx.date)+' at '+Core.clock(ctx.hour)+'. Wait reports only apply to now.']
  const h=Core.holiday(ctx.date);if(h)notes.push(h.name+' hours often differ. Call before you go.')
  $('notice').textContent=notes.filter(Boolean).join(' ');$('notice').hidden=!notes.some(Boolean)
  if(rows.length)paint($('grid'),rows,x=>card(x,a,ctx),'card')
  else if(savedView&&!prefs.likes.length)empty('<p>Nothing saved yet. Tap a heart to keep a place here.</p><button class="btn main">Browse places</button>',()=>{S.view='explore';render()})
  else{
-  const r=savedView?null:Core.relax(checked,a,ctx),more=!savedView&&!wideRows.length&&unread&&(a.terms.length||a.hood)&&(!r||r.change.word)?findWide(blind).length:0,wide=mapFirst?' There '+(wideRows.length===1?'is 1 possible match':'are '+wideRows.length+' possible matches')+' on the map, below.':''
+  const r=savedView?null:Core.relax(checked,a,ctx),more=!savedView&&!wideRows.length&&unread&&(a.terms.length||a.hood)&&(!r||r.change.word||r.change.flag==='cheap'&&r.count<3)?findWide(blind).length:0,wide=mapFirst?' There '+(wideRows.length===1?'is 1 possible match':'are '+wideRows.length+' possible matches')+' on the map, below.':''
   if(more)empty(`<p>No checked spot fits everything you asked for.</p><button class="btn main">Show ${more.toLocaleString()} on the map, ${esc(unread)} unknown</button>`,()=>{S.loose=true;render()})
   else if(r&&!S.loose)empty(`<p>No checked spot fits everything you asked for.${wide}</p><button class="btn main">Include ${esc(r.label)} (${r.count})</button>`,()=>loosen(r.change))
   else empty(`<p>${savedView?'No checked place among your saved ones.':wide?'None of our checked spots fit.'+wide:'Nothing fits, even with one filter removed.'}</p>${savedView||wide?'':'<button class="btn main">Clear all filters</button>'}`,clearAll)
@@ -190,11 +191,11 @@ function address(){
  return p.toString()
 }
 function remember(){
- if(S.view==='saved')return
+ if(linkEdition||S.view==='saved')return
  const next=address();if(next!==location.hash.slice(1))try{history.replaceState(null,'',next?'#'+next:location.pathname+location.search)}catch{}
 }
-function open_link(){
- const p=new URLSearchParams(location.hash.slice(1))
+function open_link(state=location.hash.slice(1)){
+ const p=new URLSearchParams(state)
  $('q').value=(p.get('q')||'').slice(0,200)
  S.flags=new Set((p.get('f')||'').split(',').filter(k=>Core.FLAGS.includes(k)))
  for(const [k,n] of Object.entries(FIELDS)){const v=p.get(n)||(k==='sort'?'best':'');$(k).value=[...$(k).options].some(o=>o.value===v)?v:k==='sort'?'best':''}
@@ -237,14 +238,14 @@ function show(id){
  const week=Array.from({length:7},(_,i)=>Core.addDays(today,i)).map((d,i)=>`<li class="${i?'':'now'}"><span>${esc(Core.pretty(d))}${Core.holiday(d)?' · '+esc(Core.holiday(d).name):''}</span><span>${r.hours?esc(dayHours(r,d)):'Not listed'}${Core.holiday(d)&&!(r.closed||[]).includes(Core.holiday(d).key)?' ?':''}</span></li>`).join('')
  const noteBox=ctx.isNow?`<div class="note"><b>${wait?esc(wait.text):'Wait unknown'}</b><span>Called or walked by? Note what they told you. It stays on this device for 30 minutes.</span><div class="chips"><label class="pick"><span class="sr">Wait</span><select id="noteWait"><option value="">No note</option>${[0,5,10,15,20,30,45,60,90].map(n=>`<option value="${n}">${n?n+' min':'No wait'}</option>`).join('')}</select></label><label class="pick"><span class="sr">Party size</span><select id="noteParty">${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}">Party of ${n}</option>`).join('')}</select></label><button class="btn" id="noteSave">Save note</button></div></div>`:''
  let body
- if(r.mapped)body=`<div class="detail plain"><h2 id="dialogTitle">${esc(r.name)}</h2><p>${esc([r.cuisine.join(', '),r.address?r.address+', Portland':'',r.hood||r.area+' Portland'].filter(Boolean).join(' · '))}</p>${r.attrs?`<div class="tags">${tags(r)}</div>`:''}<p class="caution">From OpenStreetMap, last edited ${esc(r.seen)}. We haven’t checked it. Hours can be out of date.</p><div class="act">${call(r,'Call '+telephone(r.phone||''),'btn main')}${link(r.site,'Website')}${link(r.menu,'Menu')}${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}<button class="btn" id="shareOne">Share</button></div><p class="toast" id="toastIn" role="status" hidden></p>${noteBox}<h3>Hours on the map (unconfirmed)</h3><ul class="list">${week}</ul>${link('https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[r.id[0]]+'/'+r.id.slice(1),'See or fix this map entry','')}</div>`
+ if(r.mapped)body=`<div class="detail plain"><h2 id="dialogTitle">${esc(r.name)}</h2><p>${esc([r.cuisine.join(', '),r.address?r.address+', Portland':'',r.hood||r.area+' Portland'].filter(Boolean).join(' · '))}</p>${r.attrs?`<div class="tags">${tags(r)}</div>`:''}<p class="caution">From OpenStreetMap, last edited ${esc(r.seen)}. We haven’t checked it. Hours can be out of date.</p><div class="act">${call(r,'Call '+telephone(r.phone||''),'btn main')}${link(r.site,'Website')}${link(r.menu,'Menu')}${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}${linkEdition?'':'<button class="btn" id="shareOne">Share</button>'}</div><p class="toast" id="toastIn" role="status" hidden></p>${noteBox}<h3>Hours on the map (unconfirmed)</h3><ul class="list">${week}</ul>${link('https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[r.id[0]]+'/'+r.id.slice(1),'See or fix this map entry','')}</div>`
  else{
   const vibes=Object.entries(r.vibes).map(([k,[text,kind]])=>`<p class="quote"><b>${esc(Core.VIBES[k])}</b> ${esc(text)}<br><span class="src">${kind==='site'?'From the restaurant’s site':'Our read, not the restaurant’s words'}</span></p>`).join('')
   const menus=r.menus.map(m=>`<h3>${esc(m.meal||'Menu')} <span class="src">${m.items.some(i=>i.price)?'read '+esc(Core.ago(ctx.now-m.okAt)):'prices not posted'}</span></h3>${m.doubt?`<p class="caution">${esc(m.doubt)}</p>`:''}<ul class="list">${m.items.map(i=>`<li><span>${esc(i.name)}</span>${i.price?'<b>'+Core.money(i.price)+'</b>':''}</li>`).join('')}</ul>`).join('')
-  body=`<div class="detail"><div class="photo">${badge({st},ctx)}<img src="${photo(r.image)}" alt=""><span class="cap">Cuisine photo</span></div><h2 id="dialogTitle">${esc(r.name)}</h2><p>${esc(r.address)}, Portland, OR${r.hood?' · '+esc(r.hood):''}</p><p>${esc(r.why)}</p>${st.caution?`<p class="caution">${esc(st.caution)}</p>`:''}${r.was?`<p class="caution">Hours changed on the restaurant’s site ${esc(Core.ago(ctx.now-r.changed))}.</p>`:''}<div class="act">${call(r,'Call '+telephone(r.phone),'btn main')}${link(r.reserve,'Reserve')}${link(r.pickup,'Pickup')}${link(r.menus[0]?.url||r.menuURL,'Menu')}${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}<button class="btn" id="shareOne">Share</button></div><p class="toast" id="toastIn" role="status" hidden></p>${noteBox}${r.lighter?`<p>${esc(r.lighter)}</p>`:''}${r.tip?`<p>${esc(r.tip)}</p>`:''}${vibes?'<h3>Vibe</h3>'+vibes:''}${menus}${r.menus.length?'<p class="src">A selection of mains, before tax and tip. Menus change by day and season.</p>':''}<h3>Hours</h3><ul class="list">${week}</ul>${r.notice?`<p class="quote"><b>On their site now</b> “${esc(r.notice)}”</p>`:''}<p class="src">${esc(Core.evidence(r,ctx.now))}. “?” marks a holiday the restaurant hasn’t confirmed. Kitchens may close earlier.</p><p>${link(r.source,'Check the restaurant’s site','')}</p><p class="src">${r.count===1?'One location listed on its site.':r.count?r.count+' locations listed on its site.':'Part of a larger group or franchise.'} Ownership isn’t verified.</p></div>`
+  body=`<div class="detail"><div class="photo">${badge({st},ctx)}<img src="${photo(r.image)}" alt=""><span class="cap">Cuisine photo</span></div><h2 id="dialogTitle">${esc(r.name)}</h2><p>${esc(r.address)}, Portland, OR${r.hood?' · '+esc(r.hood):''}</p><p>${esc(r.why)}</p>${st.caution?`<p class="caution">${esc(st.caution)}</p>`:''}${r.was?`<p class="caution">Hours changed on the restaurant’s site ${esc(Core.ago(ctx.now-r.changed))}.</p>`:''}<div class="act">${call(r,'Call '+telephone(r.phone),'btn main')}${link(r.reserve,'Reserve')}${link(r.pickup,'Pickup')}${link(r.menus[0]?.url||r.menuURL,'Menu')}${link(maps(r,true),'Apple Maps')}${link(maps(r),'Google Maps')}${linkEdition?'':'<button class="btn" id="shareOne">Share</button>'}</div><p class="toast" id="toastIn" role="status" hidden></p>${noteBox}${r.lighter?`<p>${esc(r.lighter)}</p>`:''}${r.tip?`<p>${esc(r.tip)}</p>`:''}${vibes?'<h3>Vibe</h3>'+vibes:''}${menus}${r.menus.length?'<p class="src">A selection of mains, before tax and tip. Menus change by day and season.</p>':''}<h3>Hours</h3><ul class="list">${week}</ul>${r.notice?`<p class="quote"><b>On their site now</b> “${esc(r.notice)}”</p>`:''}<p class="src">${esc(Core.evidence(r,ctx.now))}. “?” marks a holiday the restaurant hasn’t confirmed. Kitchens may close earlier.</p><p>${link(r.source,'Check the restaurant’s site','')}</p><p class="src">${r.count===1?'One location listed on its site.':r.count?r.count+' locations listed on its site.':'Part of a larger group or franchise.'} Ownership isn’t verified.</p></div>`
  }
  $('detail').innerHTML=body
- $('shareOne').onclick=()=>share(r.name,'place='+encodeURIComponent(r.id))
+ if(!linkEdition)$('shareOne').onclick=()=>share(r.name,'place='+encodeURIComponent(r.id))
  if($('noteSave')){
   const n=prefs.notes[id];$('noteWait').value=n&&wait?.by==='you'?n.n:'';$('noteParty').value=n?.p||2
   $('noteSave').onclick=()=>{const v=$('noteWait').value;if(v==='')delete prefs.notes[id];else prefs.notes[id]={n:+v,p:+$('noteParty').value,t:Date.now()};save();modal.close();render();$('say').textContent=v===''?'Wait note cleared':'Wait note saved for 30 minutes'}
@@ -299,6 +300,7 @@ function freshness(){
  if(!liveMode){
   const age=Date.now()-Date.parse(data[0].checked)
   $('coverage').textContent='Hours and prices saved '+Core.portlandDate(Date.parse(data[0].checked))
+  if(linkEdition)return $('stamp').textContent='This page can’t check sites by itself. Call before a special trip.'
   $('stamp').textContent=age>14*86400000?'That’s '+Core.ago(age)+'. Call to confirm, or run Live.py for current hours.':'Run Live.py to check restaurants’ sites now.'
   return
  }
@@ -350,9 +352,13 @@ for(const g of ['grid','widerGrid'])$(g).onclick=e=>{
 }
 $('close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
-const linked=open_link();render(true)
+// A new version of the linked page reloads it, so the search is handed over.
+const hot=linkEdition?window.claude?.hot:null
+if(linkEdition)$('gps').hidden=true
+hot?.snapshot?.(()=>({search:address()}))
+const linked=open_link(linkEdition?hot?.data?.search||'':undefined);render(true)
 if(linked)show(linked)
-window.onhashchange=()=>{const id=open_link();render();if(id)show(id)}
+window.onhashchange=()=>{if(linkEdition)return;const id=open_link();render();if(id)show(id)}
 $('share').onclick=()=>share('NoWait Eats Portland',address())
 setInterval(()=>{days();if($('day').selectedIndex===0&&document.activeElement!==$('when'))times();render(true);if(liveMode&&!document.hidden&&(Date.now()>=(facts.next||0)||++polling%2===0))update()},30000)
 if(liveMode){update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})}

@@ -4,6 +4,7 @@ Everything here was read from the restaurant's own website on SNAPSHOT unless a 
 hours   Sunday first. x is closed, commas split shifts, numbers above 24 run past midnight. One value means every day.
 count   Portland-area and other branches listed on the restaurant's own site. None means many, or a franchise.
 diet    v vegan options, g gluten-free options, as listed on the restaurant's menu. Not an allergy claim.
+closed  holiday keys (christmas, newyear ...), or a date such as 2027-01-05 for one announced closure.
 extra   more words from the restaurant's own site that a search should find. Not shown on cards.
 vibes   key: (evidence, kind). kind 'site' is a phrase from the restaurant's site; 'read' is our own interpretation.
 menus   (meal, from hour, to hour, url, price style, [(dish, price, text to find on the page)]). Prices are mains.
@@ -13,6 +14,7 @@ import csv,json,re
 from pathlib import Path
 root=Path(__file__).resolve().parent
 SNAPSHOT='2026-12-26T20:35:00-08:00'
+ADDED='2026-12-27T10:05:00-08:00'   # when the cute, cozy and date-night places at the end were read
 # Street-segment positions from the US Census Geocoder (Public_AR_Current), read on SNAPSHOT.
 where={
 '949 SW Oak St':(45.52271,-122.68055),'923 SE 7th Ave':(45.51631,-122.65876),'2038 NE Alberta St':(45.55901,-122.64444),
@@ -26,7 +28,14 @@ where={
 '1717 NW 23rd Ave':(45.53493,-122.69888),'2204 NE Alberta St':(45.55901,-122.64277),'1100 SE Division St #100':(45.5048,-122.65388),
 '125 NE Schuyler St':(45.53585,-122.66439),'7151 NE Prescott St':(45.5555,-122.58966),'4110 SE Woodstock Blvd':(45.47913,-122.62042),
 '3320 SE Belmont St':(45.5164,-122.63061),'4405 SW Vermont St':(45.47628,-122.72213),'1914 NE 42nd Ave':(45.53665,-122.61984),
-'909 NW 21st Ave':(45.52926,-122.69462),'3715 SE Division St':(45.50484,-122.62536),'505 NW 23rd Ave':(45.52631,-122.69856)}
+'909 NW 21st Ave':(45.52926,-122.69462),'3715 SE Division St':(45.50484,-122.62536),'505 NW 23rd Ave':(45.52631,-122.69856),
+'1229 SW 10th Ave':(45.51652,-122.68408),'4003 N Williams Ave':(45.55214,-122.66682),'3957 N Mississippi Ave':(45.55156,-122.67562),
+'1831 N Killingsworth St':(45.56274,-122.68587),'1909 SW 6th Ave':(45.51026,-122.68348),'5222 SE 52nd Ave':(45.48515,-122.60866),
+'837 SW 11th Ave':(45.51938,-122.6837),'2387 NW Thurman St':(45.53552,-122.70061),'1438 NE Alberta St':(45.55904,-122.65077),
+'5202 N Albina Ave':(45.56051,-122.67491),'5411 NE 30th Ave':(45.56249,-122.63496),'1022 SW Morrison St':(45.52003,-122.6824),
+'2112 NW Kearney St':(45.52909,-122.69483),'1111 E Burnside St':(45.52297,-122.65445),'5474 NE Sandy Blvd':(45.54128,-122.60682),
+'5829 SE Milwaukie Ave':(45.48058,-122.64962),'701 NW 23rd Ave':(45.52771,-122.69861),'2140 E Burnside St':(45.52282,-122.6449),
+'5237 NE Martin Luther King Jr Blvd':(45.56084,-122.66155)}
 
 M='https://www.mothersbistro.com/menu/'
 brands={
@@ -79,6 +88,53 @@ brands={
  menus=[('',0,30,'https://www.laughingplanet.com/menu/','after',[('Comfort bowl',14.75,'comfort bowl'),('Harvest bowl',15.5,'harvest bowl'),('Thai bowl',15.5,'thai bowl'),('Korean BBQ bowl',16.5,'korean bbq bowl'),('Bubba burrito',12,'bubba burrito'),('Bean & cheese burrito',8.5,'bean & cheese'),('Zappatista salad',12,'zappatista salad')])]),
 'Harlow':dict(cuisine='Bowls',image=3,source='https://www.harlowpdx.com/',count=2,why='Vegetable-forward bowls and juices, all gluten-free.',tip='Winter hours. Check again when the season changes.',season=[11,12,1,2,3],diet='vg',extra='vegetarian juice smoothies healthy salads',
  vibes={'patio':('“Outdoor seating available”','site'),'casual':('“We invite you to join us, eat, drink, hang out & revitalize”','read')}),
+# ---- Small places added for their feel: cute, cozy and date night. Read on ADDED. ----
+'Behind the Museum Café':dict(cuisine='Coffee',image=12,source='https://www.behindthemuseumcafe.com/contact',count=1,why='Japanese tea, matcha sweets and sandwiches among antiques and art.',tip='Homemade daifuku and seasonal small plates change often.',extra='japanese tea matcha hojicha dessert sweets parfait bakery sake',
+ vibes={'cozy':('“a warm, welcoming space, with an inviting atmosphere”','site'),'artsy':('“Japanese antiques and art and crafts”','site'),'cute':('“our own homemade sweets” beside “Japanese antiques and art and crafts”','read')},
+ menus=[('',0,30,'https://www.behindthemuseumcafe.com/menu-pkikj',None,[('Matcha set',None,''),('Matcha parfait',None,''),('Ham & egg sandwich',None,''),('Tofu & egg sandwich',None,''),('Mini baguette',None,''),('Zenzai',None,'')])]),
+'Either/Or':dict(cuisine='Coffee',image=12,source='https://www.eitherorpdx.com/',count=1,why='Coffee and brunch by day, cocktails Thursday to Saturday nights.',tip='The dinner menu and bar run Thursday to Saturday from 4 PM.',pickup='https://eitheror-cafe.square.site/',extra='brunch breakfast burrito cocktails bar dinner karaoke',
+ vibes={'cozy':('“a cozy, welcoming space”','site'),'lively':('“live DJs on the weekends or our monthly karaoke night”','site')}),
+'Gravy':dict(cuisine='Breakfast',image=10,source='https://gravyrestaurant.com/contact/',count=1,why='Scratch-made breakfast with fresh biscuits and gravy.',tip='No reservations, so its site suggests coming early.',extra='brunch comfort food american diner',
+ vibes={'cozy':('“a warm and welcoming atmosphere where you can enjoy a satisfying breakfast”','site'),'casual':('“made-from-scratch comfort food, huge portions”','site')},
+ menus=[('',0,30,'https://gravyrestaurant.com/about-us/',None,[('Biscuits & gravy',None,''),('Corned beef hash',None,''),('Oatmeal brûlée',None,''),('Challah French toast',None,'')])]),
+'The Stacks Coffeehouse':dict(cuisine='Coffee',image=12,source='https://www.thestackscoffeehouse.com/about',count=1,why='A neighborhood coffeehouse with a community library and tacos.',tip='Tacos until 1 PM. Most Tuesdays it stays open to 8 PM for a writing cafe.',pickup='https://thestackscoffeehouse.square.site',extra='books library breakfast tacos reading writing',
+ vibes={'cozy':('Neighbors “gather together over cups of delicious coffee, great snacks, and beautiful books”','read'),'cute':('A “community library” on the shelves, “donated by friends and neighbors”','read'),'work':('A “writing cafe” almost every Tuesday','read')}),
+'Wild Rose Coffee':dict(cuisine='Coffee',image=12,source='https://www.wildrosecoffee.com/',count=2,why='Hand-crafted drinks near Portland State.',extra='cafe espresso study',
+ vibes={'cozy':('A customer quoted on its site: “The warm 70s aesthetic can’t be beat”','read')}),
+'Toast':dict(cuisine='Breakfast',image=10,source='https://www.toastpdx.com/',count=1,why='Home-style brunch with rosti, braised greens and house-baked bread.',pickup='https://order.toasttab.com/online/toast-5222-se-52nd-ave',diet='g',extra='brunch eggs benedict american vegetarian comfort food',
+ vibes={'cute':('A customer quoted on its site: “Small, cute little place to go have breakfast!”','read'),'cozy':('A customer quoted on its site: “Cozy storefront restaurant with good light”','read')},
+ menus=[('',0,30,'https://toastpdx.com/portland-woodstock-toast-food-menu','after',[('Bybee belly',21,'bybee belly'),('52nd sando',16.5,'52nd sando'),('Bad ass sando',16.5,'bad ass sando'),('The Duke',16,'the duke'),('Breakfast patty melt',17.5,'breakfast patty melt'),('Chilaquiles',17.5,'chilaquiles'),('Flavel French toast',16.25,'flavel french'),('BLT',17.5,'blt')])]),
+'The Daily Feast':dict(cuisine='Breakfast',image=11,source='https://www.thedailyfeastpdx.com/',count=1,why='Scratch-made diner breakfasts and fresh-squeezed juice downtown.',pickup='https://order.toasttab.com/online/the-daily-feast-837-sw-11th-ave',extra='brunch diner american pancakes burger comfort food vegetarian',
+ vibes={'cute':('A customer quoted on its site: “It feels like a cute little New York City brunch spot”','read'),'casual':('“feel like a regular, straight from your first visit”','site')},
+ menus=[('',0,30,'https://www.thedailyfeastpdx.com/portland-downtown-the-daily-feast-pdx-food-menu',None,[('Biscuits and gravy',None,''),('Buttermilk pancakes',None,''),('The Daily Benny',None,''),('Chilaquiles',None,''),('Veggie scramble',None,''),('Classic cheeseburger',None,'')])]),
+'The Dragonfly Coffee House':dict(cuisine='Coffee',image=12,source='https://www.thedragonflycoffeehouse.com/contact',count=1,why='Neighborhood coffee, tea and pastries near Forest Park.',diet='vg',extra='bakery pastries tea chai matcha muffins scones',
+ vibes={'cozy':('“the cozy community coffee house you thought was long gone”','site'),'cute':('“good medicine with a hearty side of not taking ourselves too seriously”','read')},
+ menus=[('',0,30,'https://www.thedragonflycoffeehouse.com/menu',None,[('Scones',None,''),('Hearty muffins',None,''),('Coffee cake',None,''),('Chai latte',None,'')])]),
+'Tin Shed Garden Cafe':dict(cuisine='Breakfast',image=10,source='https://www.tinshedgardencafe.com/',count=1,why='An Alberta Street brunch favorite with a featured artist each month.',tip='Its site has a page for visitors bringing a dog.',reserve='https://tables.toasttab.com/restaurants/9a932ce3-d9ff-4d2e-8a20-62cf0ce8c51d/findTime',pickup='https://order.toasttab.com/online/tin-shed',extra='brunch american comfort food dog cocktails',
+ vibes={'artsy':('“Our featured artist for the month”','site'),'cozy':('“making every guest who walks through our doors feel at home”','read'),'cute':('Art of “hybrid creatures” on show and a “doggie bandana program” for animal rescue','read')}),
+'Sweedeedee':dict(cuisine='American',image=10,source='https://www.sweedeedee.com/about',count=1,why='Seasonal comfort food next door to Mississippi Records.',tip='First come, first served.',extra='brunch breakfast lunch wine natural bakery comfort food',
+ vibes={'cozy':('“a neighborhood restaurant serving an ever-changing selection of fresh and seasonal, wholesome comfort food”','read'),'cute':('A corner spot that works with its community on “flowers, art, music”','read')}),
+'Gabbiano’s':dict(cuisine='Italian',image=0,source='https://www.gabbianospdx.com/',count=1,why='Neighborhood Italian-American cooking and playful cocktails.',tip='Walk-in only, with final seating at 9:30 PM. A 3% service charge is added.',extra='pasta chicken parm meatballs espresso martini cocktails comfort food',
+ vibes={'cozy':('“Our small, cozy space”','site'),'date':('“comfort food, fancy cocktails, and a whole lotta love” behind a pink door','read'),'cute':('“Our pink door opens at 4 PM every day of the week”','read'),'patio':('“It’s covered and heated when needed”','site')},
+ menus=[('Dinner',15,30,'https://www.gabbianospdx.com/about',None,[('Chicken parmesan',None,''),('Pasta with Sunday gravy',None,''),('Caesar salad',None,'')])]),
+'Mucca Osteria':dict(cuisine='Italian',image=0,source='https://muccaosteria.com/',count=1,why='Modern Italian pasta and four-course dinners downtown.',tip='Last seating is 30 minutes before closing. It lists a special New Year’s Eve menu.',menuURL='https://muccaosteria.com/menu',extra='pasta wine prix fixe fine dining pizzeria',
+ vibes={'cozy':('“our cozy setting for a memorable dining experience”','site'),'date':('“an exquisite dining experience” in a “cozy setting”','read')}),
+'Serratto':dict(cuisine='Italian',image=0,source='https://www.serratto.com/',count=1,why='House pasta, stone-oven pizza and a long copper-topped bar.',tip='Happy hour daily from 4 to 5 PM in the lounge and bar.',reserve='https://www.opentable.com/serratto',extra='mediterranean french wine cocktails happy hour seafood steak risotto',diet='g',
+ vibes={'date':('“the place you return to for anniversaries”','site'),'cozy':('“its warm and cozy lounge”','site'),'lively':('“a lively and elegant neighborhood restaurant”','site')},
+ menus=[('Dinner',15,30,'https://www.serratto.com/menu','far',[('Pizza margherita',17,'pizza margherita'),('Rigatoni with sausage',29,'rigatoni'),('Radiatore bolognese',29,'radiatore'),('Butternut squash ravioli',29,'ravioli'),('Beef cheek stroganoff',32,'pappardelle'),('Squid ink spaghetti',32,'squid ink spaghetti'),('Alaskan halibut',40,'alaskan halibut'),('Leg of lamb',35,'grilled oregon leg of lamb'),('Double-cut pork chop',35,'double-cut pork chop'),('Roasted chicken',30,'roasted mary’s chicken'),('Burger & fries',22,'painted hills burger')])]),
+'Noble Rot':dict(cuisine='American',image=1,source='https://www.noblerotpdx.com/',count=1,why='Wine flights and seasonal plates with a fourth-floor city view.',tip='Its online menu is a sample. Reservations are recommended.',reserve='https://www.noblerotpdx.com/',extra='wine bar tasting cocktails seafood steak burger mac and cheese',
+ vibes={'date':('“spectacular 4th-floor urban views”','read'),'patio':('“outdoor seating when weather permits”','site')},
+ menus=[('Dinner',15,30,'https://www.noblerotpdx.com/portland-noble-rot-food-menu','after',[('Macaroni & cheese',18,'macaroni & cheese'),('Hamburger',22,'hamburger'),('Pasta of the day',30,'pasta of the day'),('Masa corn fritters',28,'masa corn fritters,'),('Halibut',42,'halibut,'),('Lamb loin',42,'lamb loin'),('Pork secreto',43,'pork secreto'),('Beef short ribs',40,'beef short ribs,')])]),
+'Clyde’s Prime Rib':dict(cuisine='Steakhouse',image=13,source='https://www.clydesprimerib.com/',count=1,why='Slow-roasted prime rib, velvet booths and live jazz.',tip='A 20% gratuity is added for six or more. Live music most weekends.',reserve='https://tables.toasttab.com/restaurants/08a8649b-287c-4052-acaa-83041389b113/findTime',extra='american seafood cocktails bar music jazz happy hour lobster burger',
+ vibes={'date':('“Dim chandelier light, plush red velvet booths”','read'),'cozy':('“Whether you’re by the fireplace or in the Rat Pack Lounge, every seat has a story”','read'),'historic':('“Portland’s legendary steakhouse since 1954”','site'),'lively':('“old-school style, classic steakhouse food, and live music”','site')},
+ menus=[('',0,30,'https://www.clydesprimerib.com/menu','far',[('Prime rib, 10 oz',35,'served au jus. 10 oz'),('Hanger steak',28,'chargrilled painted hills hanger steak'),('Baby back ribs',28,'baby back ribs'),('Chinook salmon',27,'oregon chinook salmon'),('Pork tenderloin',27,'pork tenderloin'),('Country fried chicken dinner',25,'country fried chicken dinner'),('Four cheese ravioli',24,'four cheese ravioli'),('Pasta primavera',23,'pasta primavera'),('Fish & chips',23,'fish-n-chips'),('Prime rib French dip',15,'mama lil’s peppers, and onions +$2'),('Lounge burger',15,'add bacon +$2'),('Fried chicken sandwich',15,'buttermilk fried chicken sandwich')])]),
+'Papa Haydn':dict(cuisine='Dessert',image=1,source='https://www.papahaydn.com/pages/se-portland',count=2,why='A dessert case of tortes and cakes, with a full lunch and dinner menu.',tip='Happy hour daily from 3 to 6 PM.',extra='bakery cake pastry brunch american lunch dinner wine',
+ vibes={'date':('A dessert case filled with “Viennese pastries” and tortes','read'),'historic':('“Part of the fabric of Portland since 1978”','site')},
+ menus=[('',0,30,'https://www.papahaydn.com/pages/our-story',None,[('Sacher torte',None,''),('Dobos torte',None,''),('Apple strudel',None,''),('Linzertorte',None,'')])]),
+'Luce':dict(cuisine='Italian',image=0,source='https://www.luceportland.com/',count=1,why='A small Italian restaurant that is also a little store.',tip='First come, first served. New Year’s Eve is a $95 four-course dinner by phone reservation. Closed January 1 and 5.',menuURL='https://www.luceportland.com/pages/menu',extra='pasta wine shop',closed=['2026-12-24','2026-12-25','2027-01-01','2027-01-05'],
+ vibes={'cozy':('“a small restaurant that makes Italian food”','read'),'date':('“a small restaurant that makes Italian food. It also has a little store.”','read'),'patio':('“Outdoor and indoor seating available”','site')}),
+'Alma':dict(cuisine='Balkan',image=3,source='https://www.almapdx.com/',count=1,why='All-you-can-enjoy Balkan plates made for sharing.',tip='Tables have a two-hour limit. A 22% service gratuity is added. Walk-ins and reservations.',reserve='https://www.almapdx.com/',extra='mediterranean serbian croatian cocktails sharing plates',
+ vibes={'date':('Dishes “designed for sharing and lingering”','read'),'lively':('“Start the party. Press play.”','read')}),
 }
 H='https://www.harlowpdx.com/'
 harlow=[('Mighty bowl',11.5,'mighty bowl'),('Urban bowl',15.5,'urban bowl'),('Betty bowl',16,'betty bowl'),('Hawthorne mac',15.25,'hawthorne mac'),('Outlaw scramble',17.5,'outlaw scramble'),('Kale Caesar',15.5,'kale caesar salad')]
@@ -89,7 +145,7 @@ def add(name,hours,*branches,**extra):
         lat,lon=where[address]
         area=re.search(r' (NW|NE|SW|SE|N|E) ',address)[1].replace('E','SE') if ' E ' in address else re.search(r' (NW|NE|SW|SE|N) ',address)[1]
         key=re.sub(r'[^a-z0-9]+','-',(name.replace('’','')+' '+address).lower()).strip('-')
-        rows.append(dict(id=key,name=name,address=address,area=area,lat=lat,lon=lon,phone=phone,hours=hours,checked=SNAPSHOT,
+        rows.append(dict(id=key,name=name,address=address,area=area,lat=lat,lon=lon,phone=phone,hours=hours,checked=b.get('checked',SNAPSHOT),
             **{k:b.get(k,d) for k,d in dict(cuisine='',image=0,why='',tip='',source='',reserve='',pickup='',menuURL='',lighter='',diet='',extra='',count=None,season=[],closed=[],vibes={}).items()},
             menus=[dict(meal=m,start=a,end=z,url=u,style=s,items=[dict(name=n,price=p,find=f) for n,p,f in items]) for m,a,z,u,s,items in b.get('menus',[])]))
 T='https://order.toasttab.com/online/'
@@ -117,6 +173,28 @@ add('Laughing Planet','10.5-20',('4110 SE Woodstock Blvd','5037882921'),('3320 S
 add('Laughing Planet','10.5-20 10.5-20 10.5-21 10.5-21 10.5-21 10.5-21 10.5-21',('1914 NE 42nd Ave','5032812326'),('909 NW 21st Ave','5034451319'))
 add('Harlow','9-19',('3715 SE Division St','9712550138',{'pickup':T+'harlow3715-se-division-st','menus':[('',0,30,H+'menu-1-1','after',[('Mighty bowl',11.75,'mighty bowl'),*harlow[1:]])]}),('505 NW 23rd Ave','5034778203',{'pickup':T+'harlow-505-nw-23rd-ave','menus':[('',0,30,H+'menu','after',harlow)]}))
 
+def new(name,hours,*branches):add(name,hours,*branches,checked=ADDED)
+new('Behind the Museum Café','11-17 11-15 11-17 11-17 11-17 11-17 11-17',('1229 SW 10th Ave','5034776625'))
+new('Either/Or','8-14 8-14 8-14 8-14 8-14,16-22 8-14,16-22 8-14,16-22',('4003 N Williams Ave',''))
+new('Gravy','7.5-14',('3957 N Mississippi Ave','5032878800'))
+new('The Stacks Coffeehouse','8-15 7-15 7-15 7-15 7-15 7-15 7-15',('1831 N Killingsworth St','5033842834'))
+new('Wild Rose Coffee','7-16',('1909 SW 6th Ave',''))
+new('Toast','8-14 9-14 9-14 9-14 9-14 9-14 8-14',('5222 SE 52nd Ave','5037741020'))
+new('The Daily Feast','7-15 7-14 7-14 7-14 7-14 7-14 7-15',('837 SW 11th Ave','5032067838'))
+new('The Dragonfly Coffee House','7-17',('2387 NW Thurman St','5032247888'))
+new('Tin Shed Garden Cafe','8-15 8-14 8-14 8-14 8-14 8-14 8-15',('1438 NE Alberta St','5032886966'))
+new('Sweedeedee','9-15 10-15 10-15 10-15 10-15 9-15 9-15',('5202 N Albina Ave','5032017038'))
+new('Gabbiano’s','16-21.5',('5411 NE 30th Ave',''))
+new('Mucca Osteria','16-21.5 17-22 17-22 17-22 17-22 17-22 16-22',('1022 SW Morrison St','5032275521'))
+new('Serratto','16-21 16-21 16-21 16-21 16-21 16-22 16-22',('2112 NW Kearney St','5032211195'))
+new('Noble Rot','x x 17-21 17-21 17-21 17-22 17-22',('1111 E Burnside St','5032331999'))
+new('Clyde’s Prime Rib','11.5-22 11.5-22 11.5-22 11.5-22 11.5-22 11.5-24 11.5-24',('5474 NE Sandy Blvd','5032819200'))
+new('Papa Haydn','10-22 11.5-21 11.5-21 11.5-21 11.5-21 11.5-22 11.5-22',('5829 SE Milwaukie Ave','5032329440',{'vibes':{**brands['Papa Haydn']['vibes'],'patio':('“Indoor & patio dining”','site')}}),
+ # Its contact page also says Sunday to Thursday to 9 PM. The branch page and homepage say 10 PM on Sunday.
+ ('701 NW 23rd Ave','5032287317',{'source':'https://www.papahaydn.com/pages/nw-portland','tip':'Happy hour daily from 3 to 6 PM. Its pages disagree on Sunday closing, 9 or 10 PM, so call first.','vibes':{**brands['Papa Haydn']['vibes'],'patio':('“Indoor & outdoor dining”','site')}}))
+new('Luce','16-22',('2140 E Burnside St','5032367195'))
+new('Alma','16.5-21 x x x 16.5-21 16.5-21 16.5-21',('5237 NE Martin Luther King Jr Blvd','9713139730'))
+
 def clock(t):
     h=float(t);return f'{int(h)%12 or 12}:{round(h%1*60):02d} {"AM" if h%24<12 else "PM"}'
 def words(v):
@@ -139,6 +217,6 @@ def write():
         w.writerow('ID,Name,Cuisine,Street,City,State,Latitude,Longitude,Phone,Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Listed mains,Notes,Source,Checked,Reservation,Pickup'.split(','))
         for r in rows:
             mains='; '.join(f"{m['meal']+': ' if m['meal'] else ''}"+', '.join(i['name']+(f" ${i['price']:g}" if i['price'] else '') for i in m['items']) for m in r['menus'])
-            w.writerow([r['id'],r['name'],r['cuisine'],r['address'],'Portland','OR',r['lat'],r['lon'],r['phone'],*[words(x) for x in (r['hours'].split()*7)[:7]],mains,r['tip'],r['source'],SNAPSHOT[:10],r['reserve'],r['pickup']])
+            w.writerow([r['id'],r['name'],r['cuisine'],r['address'],'Portland','OR',r['lat'],r['lon'],r['phone'],*[words(x) for x in (r['hours'].split()*7)[:7]],mains,r['tip'],r['source'],r['checked'][:10],r['reserve'],r['pickup']])
     print(len(rows),'branches,',len({r['name'] for r in rows}),'restaurants,',sum(1 for r in rows for m in r['menus'] for i in m['items'] if i['price']),'priced mains')
 if __name__=='__main__':write()

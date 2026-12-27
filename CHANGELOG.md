@@ -1,5 +1,26 @@
 # Changes
 
+## Version 2.2, December 27, 2026 (Pacific)
+
+**19 new checked branches (18 restaurants), chosen for feel**
+- Cute, cozy or both: Behind the Museum Café, Either/Or, Gravy, The Stacks Coffeehouse, Wild Rose Coffee, Toast, The Daily Feast, The Dragonfly Coffee House, Tin Shed Garden Cafe, Sweedeedee.
+- Date night: Gabbiano's, Mucca Osteria, Serratto, Noble Rot, Clyde's Prime Rib, Papa Haydn (two), Luce, Alma.
+- Hours come from each restaurant's own site. Quotes were matched word for word. Quotes from customers, and our own interpretation, are labeled.
+- Four of them post prices the app can read: Toast, Serratto, Noble Rot and Clyde's.
+
+**Search and hours**
+- One-off closing dates work, such as Luce on January 1 and 5.
+- A vibe quoted from the restaurant's site ranks above our reading of one.
+- When nothing cheap fits, the offer no longer implies that a place without prices costs more.
+
+**Private link edition**
+- `build.py` also writes `link/index.html` for a private claude.ai page. It leaves out Near me, Share and live checks, which can't run there, and shows phone numbers as text.
+
+**Known limits**
+- Serratto and Clyde's sometimes ask automated readers to verify themselves. The app then keeps the last good hours and says so.
+- Papa Haydn's pages disagree about Sunday closing on NW 23rd. The card says to call.
+- Left out: places whose sites gave contradictory hours, looked abandoned, or had been taken over by unrelated content.
+
 ## Version 2.1, December 27, 2026 (Pacific)
 
 **Search**

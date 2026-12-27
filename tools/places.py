@@ -119,7 +119,7 @@ def main(city_file,metro_file,nsi_file,hood_file):
         if any(k in t for k in('disused','abandoned','disused:amenity')) or t.get('opening_hours','').lower() in('off','closed'):skipped['closed']+=1;continue
         if t.get('access') in('private','no'):skipped['private']+=1;continue
         n=norm(t['name']);number=t.get('addr:housenumber','')
-        if any((n[:7]==norm(r['name'])[:7]) and (number==r['address'].split()[0] or dist((lat,lon),(r['lat'],r['lon']))<.12) for r in ours):skipped['already verified']+=1;continue
+        if any(n and norm(r['name']).startswith(n[:7]) and (number==r['address'].split()[0] or dist((lat,lon),(r['lat'],r['lon']))<.12) for r in ours):skipped['already verified']+=1;continue
         tags=[pretty(c) for c in t.get('cuisine','').split(';') if c.strip()]
         if not tags:tags=[{'cafe':'Coffee','ice_cream':'Dessert','bar':'Bar food','pub':'Pub food','food_court':'Food court'}.get(t['amenity'],'')]
         attrs=''.join(code for code,on in dict(

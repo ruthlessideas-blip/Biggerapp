@@ -21,7 +21,7 @@ run({
   }},
  'card shows reason, price, wait and action together':async open=>{
   const p=await start(open,phone);await type(p,'cute, semi-cheap, good menu, non-chain')
-  assert.equal(await cards(p).count(),1);const t=await cards(p).innerText()
+  assert.equal(await cards(p).count(),2);const t=await cards(p).first().innerText()
   for(const x of ['Tiny’s Coffee','‘tiny’ things','$10–$12','Wait unknown','Call for the wait','Open until 5 PM'])assert.ok(t.includes(x),x+' missing: '+t)
   assert.match(await p.locator('#read').innerText(),/ownership not verified/)
   await p.screenshot({path:out+'/match.png'})},
@@ -70,8 +70,8 @@ run({
    assert.equal(await p.locator('#dialogTitle').innerText(),title);if(title==='It’s a tie'){await p.locator('.winner').first().click();assert.match(await p.locator('dialog').innerText(),/Hours/)}
    await p.click('#close')}},
  'filters combine and clear':async open=>{
-  const p=await start(open);assert.equal(await cards(p).count(),36);assert.ok(!await p.locator('#all').isVisible());await p.click('[data-flag=open]');const n=await cards(p).count();assert.ok(n>0&&n<36)
-  await p.click('#more');await p.click('[data-flag=late]');assert.equal(await cards(p).count(),3);await p.selectOption('#budget','12');assert.equal(await cards(p).count(),0);await p.click('#all');assert.equal(await cards(p).count(),36)},
+  const p=await start(open);assert.equal(await cards(p).count(),55);assert.ok(!await p.locator('#all').isVisible());await p.click('[data-flag=open]');const n=await cards(p).count();assert.ok(n>0&&n<55)
+  await p.click('#more');await p.click('[data-flag=late]');assert.equal(await cards(p).count(),3);await p.selectOption('#budget','12');assert.equal(await cards(p).count(),0);await p.click('#all');assert.equal(await cards(p).count(),55)},
  'thai: map results are on the first screen':async open=>{
   const p=await start(open,phone);await type(p,'thai');const top=await p.locator('#widerGrid article').first().evaluate(e=>e.getBoundingClientRect().top)
   assert.ok(top<844-120,'first Thai place starts at '+top);assert.match(await p.locator('#grid').innerText(),/\d+ possible matches on the map/);await p.screenshot({path:out+'/thai.png'})},

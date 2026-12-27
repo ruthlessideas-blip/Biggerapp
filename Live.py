@@ -93,7 +93,32 @@ recipes={
 'Pine State Biscuits':('mon-sun: @ directions','0'),
 'Pine State Food Truck':('fri/sat/sun: @ directions','0 x x x x 0 0'),
 'Laughing Planet':('every day open @ open for dine-in','0'),
-'Harlow':('winter hours: @ seven days a week','0')}
+'Harlow':('winter hours: @ seven days a week','0'),
+'Behind the Museum Café':('visit us hours monday: tuesday - sunday: @ @ location','1 0 1 1 1 1 1'),
+'Either/Or':('open daily: @ cocktail bar & dinner : @ (thu-sat)','0 0 0 0 0,1 0,1 0,1'),
+'Gravy':('hours mon - sun @','0'),
+'The Stacks Coffeehouse':('hours mon-sat @ sun @','1 0 0 0 0 0 0'),
+'Wild Rose Coffee':('hours monday - sunday @','0'),
+'Toast':('hours: monday @ tuesday @ wednesday @ thursday @ friday @ saturday @ sunday @','6 0 1 2 3 4 5'),
+'The Daily Feast':('mon, tue, wed, thur, fri @ | sun, sat @','1 0 0 0 0 0 1'),
+'The Dragonfly Coffee House':('hours everyday @','0'),
+'Tin Shed Garden Cafe':('hours mon @ tue @ wed @ thu @ fri @ sat @ sun @','6 0 1 2 3 4 5'),
+'Sweedeedee':('open : mon-thurs @, fri-sun @','1 0 0 0 0 1 1'),
+'Gabbiano’s':('5411 ne 30th ave portland, or 97211 monday - sunday @','0'),
+'Mucca Osteria':('monday-friday: @ (last seating 9:30) saturday: @ (last seating 9:30) sunday: @','2 0 0 0 0 0 1'),
+'Serratto':('hours sun-thu @ fri-sat @','0 0 0 0 0 1 1'),
+'Noble Rot':('hours fri, sat @ tue, wed, thur @ find us','x x 1 1 1 0 0'),
+'Clyde’s Prime Rib':('hours sunday @ monday @ tuesday @ wednesday @ thursday @ friday @ saturday @','0 1 2 3 4 5 6'),
+'Papa Haydn':('open daily @ monday to thursday @ friday & saturday @ sundays','2 0 0 0 0 1 1'),
+'Luce':('open everyday @','0'),
+'Alma':('hours thursday - sunday @','0 x x x 0 0 0')}
+# Some sites leave out am or pm. Each fix covers one restaurant whose meal makes the meaning plain.
+rewrite={
+'Kann':(r'(day )([1-9]) - (\d+:\d+ pm)',r'\1\2pm - \3'),
+'Sweedeedee':(r'\b(9|10)-([1-6])\b',r'\1am-\2pm'),
+'Gabbiano’s':(r'sunday (\d) to (\d+:\d+) pm',r'sunday \1pm to \2 pm'),
+'Mucca Osteria':(r'day: (\d)-(\d+(?::\d+)?pm)',r'day: \1pm-\2'),
+'Luce':(r'everyday (\d) - (\d+) pm',r'everyday \1pm - \2pm')}
 MARKED=('Little Big Burger','Grassa','Voodoo Doughnut','Screen Door','Pine State Biscuits','Pine State Food Truck','Laughing Planet','Harlow')
 class Closure(ValueError):pass
 def hour(s):
@@ -116,9 +141,11 @@ def schedule(r,s):
         if len(parts)<2:raise ValueError('address missing')
         s=parts[1][:170]
     if re.search(r'(temporarily closed|permanently closed|closed until further notice)',s):raise Closure()
-    if n=='Kann':s=re.sub(r'(day )([1-9]) - (\d+:\d+ pm)',r'\1\2pm - \3',s)
+    s=re.sub(r'\b([ap])\.m\.',r'\1m',s)
+    if n in rewrite:s=re.sub(*rewrite[n],s)
+    if a.startswith('701 '):spec='open daily @ monday-thursday @ friday-saturday @ sundays'
     token=r'(midnight|\d{1,2}(?::\d{2})?\s*[ap]m?\b)'
-    span=token+r'\s*(?:-|until)\s*'+token
+    span=token+r'\s*(?:-|~|until|to)\s*'+token
     m=re.search(span.join(re.escape(x).replace(r'\ ',r'\s*').replace(';',r'\s*;') for x in spec.split('@')),s)
     if not m:raise ValueError('layout')
     v=list(map(hour,m.groups()));slots=[]
@@ -133,7 +160,7 @@ def prices(menu,s):
     out={};amount=r'(\d{1,2}(?:\.\d{1,2})?)(?![\d,])'
     for item in menu['items']:
         label=r'(?<![\w’])'+re.escape(item['find'])
-        pattern={'after':label+r'\*?(?: \([^)]{1,60}\))* \$? ?'+amount,'before':r'\$ ?'+amount+' '+re.escape(item['find'])+r'\b','far':label+r'\b [^0-9]{8,240}'+amount}[menu['style']]
+        pattern={'after':label+r'\*?(?: \([^)]{1,60}\))* \$? ?'+amount,'before':r'\$ ?'+amount+' '+re.escape(item['find'])+r'\b','far':label+r'(?!\w)[^0-9]{2,240}'+amount}[menu['style']]
         m=re.search(pattern,s)
         if m and 1<float(m[1])<100:out[item['name']]=float(m[1])
     if len(out)*2<len(menu['items']):raise ValueError('layout')

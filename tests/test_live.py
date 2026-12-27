@@ -19,6 +19,17 @@ class Reader(unittest.TestCase):
         self.assertEqual(Live.schedule(rec('Grassa','1506'),'1205 sw washington st. temporarily closed '+'x'*200+' 1506 nw 23rd ave. open daily, 11am-10pm'),'11-22')
         self.assertEqual(Live.schedule(rec('Denny’s','425'),'denny’s - 425 ne hassalo st open 24 hours 425 ne'),'0-24')
         with self.assertRaises(ValueError):Live.schedule(rec('Denny’s','425'),'denny’s - 425 ne hassalo st 6am - 11pm')
+    def test_hours_of_the_added_places(self):
+        for name,text in {
+            'Behind the Museum Café':'visit us hours monday: tuesday - sunday: 11 a.m. ~ 3 p.m. 11 a.m. ~ 5 p.m. location',
+            'Either/Or':'open daily: 8am - 2pm cocktail bar & dinner : 4pm - 10pm (thu-sat) 4003',
+            'Sweedeedee':'open : mon-thurs 10-3, fri-sun 9-3 first come','Gabbiano’s':'5411 ne 30th ave portland, or 97211 monday - sunday 4 to 9:30 pm follow',
+            'Mucca Osteria':'monday-friday: 5-10pm (last seating 9:30) saturday: 4-10pm (last seating 9:30) sunday: 4-9:30pm (last',
+            'Luce':'open everyday 4 - 10 pm outdoor','Alma':'hours thursday - sunday 4:30pm - 9pm contact',
+            'Noble Rot':'hours fri, sat 5:00 pm - 10:00 pm tue, wed, thur 5:00 pm - 9:00 pm find us'}.items():
+            r=rec(name);self.assertEqual(Live.schedule(r,text),r['hours'],name)
+        with self.assertRaises(ValueError):Live.schedule(rec('Sweedeedee'),'open : mon-thurs, fri-sun first come')
+        for r in Live.records:self.assertTrue(r['name'] in Live.recipes or r['name']=='Denny’s',r['name'])
     def test_prices(self):
         got=Live.prices(TINY['menus'][0],FOOD);self.assertEqual((got['Lox bagel'],got['Turkey club']),(12,13));self.assertNotIn('Avocado toast',got)
         with self.assertRaises(ValueError):Live.prices(TINY['menus'][0],'our new menu is coming soon')

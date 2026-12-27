@@ -2396,5 +2396,1213 @@
    }
   ],
   "hood": "Northwest District"
+ },
+ {
+  "id": "behind-the-museum-caf-1229-sw-10th-ave",
+  "name": "Behind the Museum Café",
+  "address": "1229 SW 10th Ave",
+  "area": "SW",
+  "lat": 45.51652,
+  "lon": -122.68408,
+  "phone": "5034776625",
+  "hours": "11-17 11-15 11-17 11-17 11-17 11-17 11-17",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Coffee",
+  "image": 12,
+  "why": "Japanese tea, matcha sweets and sandwiches among antiques and art.",
+  "tip": "Homemade daifuku and seasonal small plates change often.",
+  "source": "https://www.behindthemuseumcafe.com/contact",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "japanese tea matcha hojicha dessert sweets parfait bakery sake",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "“a warm, welcoming space, with an inviting atmosphere”",
+    "site"
+   ],
+   "artsy": [
+    "“Japanese antiques and art and crafts”",
+    "site"
+   ],
+   "cute": [
+    "“our own homemade sweets” beside “Japanese antiques and art and crafts”",
+    "read"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.behindthemuseumcafe.com/menu-pkikj",
+    "style": null,
+    "items": [
+     {
+      "name": "Matcha set",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Matcha parfait",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Ham & egg sandwich",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Tofu & egg sandwich",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Mini baguette",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Zenzai",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Downtown"
+ },
+ {
+  "id": "either-or-4003-n-williams-ave",
+  "name": "Either/Or",
+  "address": "4003 N Williams Ave",
+  "area": "N",
+  "lat": 45.55214,
+  "lon": -122.66682,
+  "phone": "",
+  "hours": "8-14 8-14 8-14 8-14 8-14,16-22 8-14,16-22 8-14,16-22",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Coffee",
+  "image": 12,
+  "why": "Coffee and brunch by day, cocktails Thursday to Saturday nights.",
+  "tip": "The dinner menu and bar run Thursday to Saturday from 4 PM.",
+  "source": "https://www.eitherorpdx.com/",
+  "reserve": "",
+  "pickup": "https://eitheror-cafe.square.site/",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "brunch breakfast burrito cocktails bar dinner karaoke",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "“a cozy, welcoming space”",
+    "site"
+   ],
+   "lively": [
+    "“live DJs on the weekends or our monthly karaoke night”",
+    "site"
+   ]
+  },
+  "menus": [],
+  "hood": "Boise"
+ },
+ {
+  "id": "gravy-3957-n-mississippi-ave",
+  "name": "Gravy",
+  "address": "3957 N Mississippi Ave",
+  "area": "N",
+  "lat": 45.55156,
+  "lon": -122.67562,
+  "phone": "5032878800",
+  "hours": "7.5-14",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 10,
+  "why": "Scratch-made breakfast with fresh biscuits and gravy.",
+  "tip": "No reservations, so its site suggests coming early.",
+  "source": "https://gravyrestaurant.com/contact/",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "brunch comfort food american diner",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "“a warm and welcoming atmosphere where you can enjoy a satisfying breakfast”",
+    "site"
+   ],
+   "casual": [
+    "“made-from-scratch comfort food, huge portions”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://gravyrestaurant.com/about-us/",
+    "style": null,
+    "items": [
+     {
+      "name": "Biscuits & gravy",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Corned beef hash",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Oatmeal brûlée",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Challah French toast",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Boise"
+ },
+ {
+  "id": "the-stacks-coffeehouse-1831-n-killingsworth-st",
+  "name": "The Stacks Coffeehouse",
+  "address": "1831 N Killingsworth St",
+  "area": "N",
+  "lat": 45.56274,
+  "lon": -122.68587,
+  "phone": "5033842834",
+  "hours": "8-15 7-15 7-15 7-15 7-15 7-15 7-15",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Coffee",
+  "image": 12,
+  "why": "A neighborhood coffeehouse with a community library and tacos.",
+  "tip": "Tacos until 1 PM. Most Tuesdays it stays open to 8 PM for a writing cafe.",
+  "source": "https://www.thestackscoffeehouse.com/about",
+  "reserve": "",
+  "pickup": "https://thestackscoffeehouse.square.site",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "books library breakfast tacos reading writing",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "Neighbors “gather together over cups of delicious coffee, great snacks, and beautiful books”",
+    "read"
+   ],
+   "cute": [
+    "A “community library” on the shelves, “donated by friends and neighbors”",
+    "read"
+   ],
+   "work": [
+    "A “writing cafe” almost every Tuesday",
+    "read"
+   ]
+  },
+  "menus": [],
+  "hood": "Overlook"
+ },
+ {
+  "id": "wild-rose-coffee-1909-sw-6th-ave",
+  "name": "Wild Rose Coffee",
+  "address": "1909 SW 6th Ave",
+  "area": "SW",
+  "lat": 45.51026,
+  "lon": -122.68348,
+  "phone": "",
+  "hours": "7-16",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Coffee",
+  "image": 12,
+  "why": "Hand-crafted drinks near Portland State.",
+  "tip": "",
+  "source": "https://www.wildrosecoffee.com/",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "cafe espresso study",
+  "count": 2,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "A customer quoted on its site: “The warm 70s aesthetic can’t be beat”",
+    "read"
+   ]
+  },
+  "menus": [],
+  "hood": "Downtown"
+ },
+ {
+  "id": "toast-5222-se-52nd-ave",
+  "name": "Toast",
+  "address": "5222 SE 52nd Ave",
+  "area": "SE",
+  "lat": 45.48515,
+  "lon": -122.60866,
+  "phone": "5037741020",
+  "hours": "8-14 9-14 9-14 9-14 9-14 9-14 8-14",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 10,
+  "why": "Home-style brunch with rosti, braised greens and house-baked bread.",
+  "tip": "",
+  "source": "https://www.toastpdx.com/",
+  "reserve": "",
+  "pickup": "https://order.toasttab.com/online/toast-5222-se-52nd-ave",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "g",
+  "extra": "brunch eggs benedict american vegetarian comfort food",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cute": [
+    "A customer quoted on its site: “Small, cute little place to go have breakfast!”",
+    "read"
+   ],
+   "cozy": [
+    "A customer quoted on its site: “Cozy storefront restaurant with good light”",
+    "read"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://toastpdx.com/portland-woodstock-toast-food-menu",
+    "style": "after",
+    "items": [
+     {
+      "name": "Bybee belly",
+      "price": 21,
+      "find": "bybee belly"
+     },
+     {
+      "name": "52nd sando",
+      "price": 16.5,
+      "find": "52nd sando"
+     },
+     {
+      "name": "Bad ass sando",
+      "price": 16.5,
+      "find": "bad ass sando"
+     },
+     {
+      "name": "The Duke",
+      "price": 16,
+      "find": "the duke"
+     },
+     {
+      "name": "Breakfast patty melt",
+      "price": 17.5,
+      "find": "breakfast patty melt"
+     },
+     {
+      "name": "Chilaquiles",
+      "price": 17.5,
+      "find": "chilaquiles"
+     },
+     {
+      "name": "Flavel French toast",
+      "price": 16.25,
+      "find": "flavel french"
+     },
+     {
+      "name": "BLT",
+      "price": 17.5,
+      "find": "blt"
+     }
+    ]
+   }
+  ],
+  "hood": "Woodstock"
+ },
+ {
+  "id": "the-daily-feast-837-sw-11th-ave",
+  "name": "The Daily Feast",
+  "address": "837 SW 11th Ave",
+  "area": "SW",
+  "lat": 45.51938,
+  "lon": -122.6837,
+  "phone": "5032067838",
+  "hours": "7-15 7-14 7-14 7-14 7-14 7-14 7-15",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 11,
+  "why": "Scratch-made diner breakfasts and fresh-squeezed juice downtown.",
+  "tip": "",
+  "source": "https://www.thedailyfeastpdx.com/",
+  "reserve": "",
+  "pickup": "https://order.toasttab.com/online/the-daily-feast-837-sw-11th-ave",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "brunch diner american pancakes burger comfort food vegetarian",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cute": [
+    "A customer quoted on its site: “It feels like a cute little New York City brunch spot”",
+    "read"
+   ],
+   "casual": [
+    "“feel like a regular, straight from your first visit”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.thedailyfeastpdx.com/portland-downtown-the-daily-feast-pdx-food-menu",
+    "style": null,
+    "items": [
+     {
+      "name": "Biscuits and gravy",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Buttermilk pancakes",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "The Daily Benny",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Chilaquiles",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Veggie scramble",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Classic cheeseburger",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Downtown"
+ },
+ {
+  "id": "the-dragonfly-coffee-house-2387-nw-thurman-st",
+  "name": "The Dragonfly Coffee House",
+  "address": "2387 NW Thurman St",
+  "area": "NW",
+  "lat": 45.53552,
+  "lon": -122.70061,
+  "phone": "5032247888",
+  "hours": "7-17",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Coffee",
+  "image": 12,
+  "why": "Neighborhood coffee, tea and pastries near Forest Park.",
+  "tip": "",
+  "source": "https://www.thedragonflycoffeehouse.com/contact",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "vg",
+  "extra": "bakery pastries tea chai matcha muffins scones",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "“the cozy community coffee house you thought was long gone”",
+    "site"
+   ],
+   "cute": [
+    "“good medicine with a hearty side of not taking ourselves too seriously”",
+    "read"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.thedragonflycoffeehouse.com/menu",
+    "style": null,
+    "items": [
+     {
+      "name": "Scones",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Hearty muffins",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Coffee cake",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Chai latte",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Northwest District"
+ },
+ {
+  "id": "tin-shed-garden-cafe-1438-ne-alberta-st",
+  "name": "Tin Shed Garden Cafe",
+  "address": "1438 NE Alberta St",
+  "area": "NE",
+  "lat": 45.55904,
+  "lon": -122.65077,
+  "phone": "5032886966",
+  "hours": "8-15 8-14 8-14 8-14 8-14 8-14 8-15",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Breakfast",
+  "image": 10,
+  "why": "An Alberta Street brunch favorite with a featured artist each month.",
+  "tip": "Its site has a page for visitors bringing a dog.",
+  "source": "https://www.tinshedgardencafe.com/",
+  "reserve": "https://tables.toasttab.com/restaurants/9a932ce3-d9ff-4d2e-8a20-62cf0ce8c51d/findTime",
+  "pickup": "https://order.toasttab.com/online/tin-shed",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "brunch american comfort food dog cocktails",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "artsy": [
+    "“Our featured artist for the month”",
+    "site"
+   ],
+   "cozy": [
+    "“making every guest who walks through our doors feel at home”",
+    "read"
+   ],
+   "cute": [
+    "Art of “hybrid creatures” on show and a “doggie bandana program” for animal rescue",
+    "read"
+   ]
+  },
+  "menus": [],
+  "hood": "King"
+ },
+ {
+  "id": "sweedeedee-5202-n-albina-ave",
+  "name": "Sweedeedee",
+  "address": "5202 N Albina Ave",
+  "area": "N",
+  "lat": 45.56051,
+  "lon": -122.67491,
+  "phone": "5032017038",
+  "hours": "9-15 10-15 10-15 10-15 10-15 9-15 9-15",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "American",
+  "image": 10,
+  "why": "Seasonal comfort food next door to Mississippi Records.",
+  "tip": "First come, first served.",
+  "source": "https://www.sweedeedee.com/about",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "brunch breakfast lunch wine natural bakery comfort food",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "“a neighborhood restaurant serving an ever-changing selection of fresh and seasonal, wholesome comfort food”",
+    "read"
+   ],
+   "cute": [
+    "A corner spot that works with its community on “flowers, art, music”",
+    "read"
+   ]
+  },
+  "menus": [],
+  "hood": "Humboldt"
+ },
+ {
+  "id": "gabbianos-5411-ne-30th-ave",
+  "name": "Gabbiano’s",
+  "address": "5411 NE 30th Ave",
+  "area": "NE",
+  "lat": 45.56249,
+  "lon": -122.63496,
+  "phone": "",
+  "hours": "16-21.5",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Italian",
+  "image": 0,
+  "why": "Neighborhood Italian-American cooking and playful cocktails.",
+  "tip": "Walk-in only, with final seating at 9:30 PM. A 3% service charge is added.",
+  "source": "https://www.gabbianospdx.com/",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "pasta chicken parm meatballs espresso martini cocktails comfort food",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "“Our small, cozy space”",
+    "site"
+   ],
+   "date": [
+    "“comfort food, fancy cocktails, and a whole lotta love” behind a pink door",
+    "read"
+   ],
+   "cute": [
+    "“Our pink door opens at 4 PM every day of the week”",
+    "read"
+   ],
+   "patio": [
+    "“It’s covered and heated when needed”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "Dinner",
+    "start": 15,
+    "end": 30,
+    "url": "https://www.gabbianospdx.com/about",
+    "style": null,
+    "items": [
+     {
+      "name": "Chicken parmesan",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Pasta with Sunday gravy",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Caesar salad",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Concordia"
+ },
+ {
+  "id": "mucca-osteria-1022-sw-morrison-st",
+  "name": "Mucca Osteria",
+  "address": "1022 SW Morrison St",
+  "area": "SW",
+  "lat": 45.52003,
+  "lon": -122.6824,
+  "phone": "5032275521",
+  "hours": "16-21.5 17-22 17-22 17-22 17-22 17-22 16-22",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Italian",
+  "image": 0,
+  "why": "Modern Italian pasta and four-course dinners downtown.",
+  "tip": "Last seating is 30 minutes before closing. It lists a special New Year’s Eve menu.",
+  "source": "https://muccaosteria.com/",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "https://muccaosteria.com/menu",
+  "lighter": "",
+  "diet": "",
+  "extra": "pasta wine prix fixe fine dining pizzeria",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "cozy": [
+    "“our cozy setting for a memorable dining experience”",
+    "site"
+   ],
+   "date": [
+    "“an exquisite dining experience” in a “cozy setting”",
+    "read"
+   ]
+  },
+  "menus": [],
+  "hood": "Downtown"
+ },
+ {
+  "id": "serratto-2112-nw-kearney-st",
+  "name": "Serratto",
+  "address": "2112 NW Kearney St",
+  "area": "NW",
+  "lat": 45.52909,
+  "lon": -122.69483,
+  "phone": "5032211195",
+  "hours": "16-21 16-21 16-21 16-21 16-21 16-22 16-22",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Italian",
+  "image": 0,
+  "why": "House pasta, stone-oven pizza and a long copper-topped bar.",
+  "tip": "Happy hour daily from 4 to 5 PM in the lounge and bar.",
+  "source": "https://www.serratto.com/",
+  "reserve": "https://www.opentable.com/serratto",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "g",
+  "extra": "mediterranean french wine cocktails happy hour seafood steak risotto",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "date": [
+    "“the place you return to for anniversaries”",
+    "site"
+   ],
+   "cozy": [
+    "“its warm and cozy lounge”",
+    "site"
+   ],
+   "lively": [
+    "“a lively and elegant neighborhood restaurant”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "Dinner",
+    "start": 15,
+    "end": 30,
+    "url": "https://www.serratto.com/menu",
+    "style": "far",
+    "items": [
+     {
+      "name": "Pizza margherita",
+      "price": 17,
+      "find": "pizza margherita"
+     },
+     {
+      "name": "Rigatoni with sausage",
+      "price": 29,
+      "find": "rigatoni"
+     },
+     {
+      "name": "Radiatore bolognese",
+      "price": 29,
+      "find": "radiatore"
+     },
+     {
+      "name": "Butternut squash ravioli",
+      "price": 29,
+      "find": "ravioli"
+     },
+     {
+      "name": "Beef cheek stroganoff",
+      "price": 32,
+      "find": "pappardelle"
+     },
+     {
+      "name": "Squid ink spaghetti",
+      "price": 32,
+      "find": "squid ink spaghetti"
+     },
+     {
+      "name": "Alaskan halibut",
+      "price": 40,
+      "find": "alaskan halibut"
+     },
+     {
+      "name": "Leg of lamb",
+      "price": 35,
+      "find": "grilled oregon leg of lamb"
+     },
+     {
+      "name": "Double-cut pork chop",
+      "price": 35,
+      "find": "double-cut pork chop"
+     },
+     {
+      "name": "Roasted chicken",
+      "price": 30,
+      "find": "roasted mary’s chicken"
+     },
+     {
+      "name": "Burger & fries",
+      "price": 22,
+      "find": "painted hills burger"
+     }
+    ]
+   }
+  ],
+  "hood": "Northwest District"
+ },
+ {
+  "id": "noble-rot-1111-e-burnside-st",
+  "name": "Noble Rot",
+  "address": "1111 E Burnside St",
+  "area": "SE",
+  "lat": 45.52297,
+  "lon": -122.65445,
+  "phone": "5032331999",
+  "hours": "x x 17-21 17-21 17-21 17-22 17-22",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "American",
+  "image": 1,
+  "why": "Wine flights and seasonal plates with a fourth-floor city view.",
+  "tip": "Its online menu is a sample. Reservations are recommended.",
+  "source": "https://www.noblerotpdx.com/",
+  "reserve": "https://www.noblerotpdx.com/",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "wine bar tasting cocktails seafood steak burger mac and cheese",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "date": [
+    "“spectacular 4th-floor urban views”",
+    "read"
+   ],
+   "patio": [
+    "“outdoor seating when weather permits”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "Dinner",
+    "start": 15,
+    "end": 30,
+    "url": "https://www.noblerotpdx.com/portland-noble-rot-food-menu",
+    "style": "after",
+    "items": [
+     {
+      "name": "Macaroni & cheese",
+      "price": 18,
+      "find": "macaroni & cheese"
+     },
+     {
+      "name": "Hamburger",
+      "price": 22,
+      "find": "hamburger"
+     },
+     {
+      "name": "Pasta of the day",
+      "price": 30,
+      "find": "pasta of the day"
+     },
+     {
+      "name": "Masa corn fritters",
+      "price": 28,
+      "find": "masa corn fritters,"
+     },
+     {
+      "name": "Halibut",
+      "price": 42,
+      "find": "halibut,"
+     },
+     {
+      "name": "Lamb loin",
+      "price": 42,
+      "find": "lamb loin"
+     },
+     {
+      "name": "Pork secreto",
+      "price": 43,
+      "find": "pork secreto"
+     },
+     {
+      "name": "Beef short ribs",
+      "price": 40,
+      "find": "beef short ribs,"
+     }
+    ]
+   }
+  ],
+  "hood": "Kerns"
+ },
+ {
+  "id": "clydes-prime-rib-5474-ne-sandy-blvd",
+  "name": "Clyde’s Prime Rib",
+  "address": "5474 NE Sandy Blvd",
+  "area": "NE",
+  "lat": 45.54128,
+  "lon": -122.60682,
+  "phone": "5032819200",
+  "hours": "11.5-22 11.5-22 11.5-22 11.5-22 11.5-22 11.5-24 11.5-24",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Steakhouse",
+  "image": 13,
+  "why": "Slow-roasted prime rib, velvet booths and live jazz.",
+  "tip": "A 20% gratuity is added for six or more. Live music most weekends.",
+  "source": "https://www.clydesprimerib.com/",
+  "reserve": "https://tables.toasttab.com/restaurants/08a8649b-287c-4052-acaa-83041389b113/findTime",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "american seafood cocktails bar music jazz happy hour lobster burger",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "date": [
+    "“Dim chandelier light, plush red velvet booths”",
+    "read"
+   ],
+   "cozy": [
+    "“Whether you’re by the fireplace or in the Rat Pack Lounge, every seat has a story”",
+    "read"
+   ],
+   "historic": [
+    "“Portland’s legendary steakhouse since 1954”",
+    "site"
+   ],
+   "lively": [
+    "“old-school style, classic steakhouse food, and live music”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.clydesprimerib.com/menu",
+    "style": "far",
+    "items": [
+     {
+      "name": "Prime rib, 10 oz",
+      "price": 35,
+      "find": "served au jus. 10 oz"
+     },
+     {
+      "name": "Hanger steak",
+      "price": 28,
+      "find": "chargrilled painted hills hanger steak"
+     },
+     {
+      "name": "Baby back ribs",
+      "price": 28,
+      "find": "baby back ribs"
+     },
+     {
+      "name": "Chinook salmon",
+      "price": 27,
+      "find": "oregon chinook salmon"
+     },
+     {
+      "name": "Pork tenderloin",
+      "price": 27,
+      "find": "pork tenderloin"
+     },
+     {
+      "name": "Country fried chicken dinner",
+      "price": 25,
+      "find": "country fried chicken dinner"
+     },
+     {
+      "name": "Four cheese ravioli",
+      "price": 24,
+      "find": "four cheese ravioli"
+     },
+     {
+      "name": "Pasta primavera",
+      "price": 23,
+      "find": "pasta primavera"
+     },
+     {
+      "name": "Fish & chips",
+      "price": 23,
+      "find": "fish-n-chips"
+     },
+     {
+      "name": "Prime rib French dip",
+      "price": 15,
+      "find": "mama lil’s peppers, and onions +$2"
+     },
+     {
+      "name": "Lounge burger",
+      "price": 15,
+      "find": "add bacon +$2"
+     },
+     {
+      "name": "Fried chicken sandwich",
+      "price": 15,
+      "find": "buttermilk fried chicken sandwich"
+     }
+    ]
+   }
+  ],
+  "hood": "Rose City Park"
+ },
+ {
+  "id": "papa-haydn-5829-se-milwaukie-ave",
+  "name": "Papa Haydn",
+  "address": "5829 SE Milwaukie Ave",
+  "area": "SE",
+  "lat": 45.48058,
+  "lon": -122.64962,
+  "phone": "5032329440",
+  "hours": "10-22 11.5-21 11.5-21 11.5-21 11.5-21 11.5-22 11.5-22",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Dessert",
+  "image": 1,
+  "why": "A dessert case of tortes and cakes, with a full lunch and dinner menu.",
+  "tip": "Happy hour daily from 3 to 6 PM.",
+  "source": "https://www.papahaydn.com/pages/se-portland",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "bakery cake pastry brunch american lunch dinner wine",
+  "count": 2,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "date": [
+    "A dessert case filled with “Viennese pastries” and tortes",
+    "read"
+   ],
+   "historic": [
+    "“Part of the fabric of Portland since 1978”",
+    "site"
+   ],
+   "patio": [
+    "“Indoor & patio dining”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.papahaydn.com/pages/our-story",
+    "style": null,
+    "items": [
+     {
+      "name": "Sacher torte",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Dobos torte",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Apple strudel",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Linzertorte",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Sellwood-Moreland"
+ },
+ {
+  "id": "papa-haydn-701-nw-23rd-ave",
+  "name": "Papa Haydn",
+  "address": "701 NW 23rd Ave",
+  "area": "NW",
+  "lat": 45.52771,
+  "lon": -122.69861,
+  "phone": "5032287317",
+  "hours": "10-22 11.5-21 11.5-21 11.5-21 11.5-21 11.5-22 11.5-22",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Dessert",
+  "image": 1,
+  "why": "A dessert case of tortes and cakes, with a full lunch and dinner menu.",
+  "tip": "Happy hour daily from 3 to 6 PM. Its pages disagree on Sunday closing, 9 or 10 PM, so call first.",
+  "source": "https://www.papahaydn.com/pages/nw-portland",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "bakery cake pastry brunch american lunch dinner wine",
+  "count": 2,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "date": [
+    "A dessert case filled with “Viennese pastries” and tortes",
+    "read"
+   ],
+   "historic": [
+    "“Part of the fabric of Portland since 1978”",
+    "site"
+   ],
+   "patio": [
+    "“Indoor & outdoor dining”",
+    "site"
+   ]
+  },
+  "menus": [
+   {
+    "meal": "",
+    "start": 0,
+    "end": 30,
+    "url": "https://www.papahaydn.com/pages/our-story",
+    "style": null,
+    "items": [
+     {
+      "name": "Sacher torte",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Dobos torte",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Apple strudel",
+      "price": null,
+      "find": ""
+     },
+     {
+      "name": "Linzertorte",
+      "price": null,
+      "find": ""
+     }
+    ]
+   }
+  ],
+  "hood": "Northwest District"
+ },
+ {
+  "id": "luce-2140-e-burnside-st",
+  "name": "Luce",
+  "address": "2140 E Burnside St",
+  "area": "SE",
+  "lat": 45.52282,
+  "lon": -122.6449,
+  "phone": "5032367195",
+  "hours": "16-22",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Italian",
+  "image": 0,
+  "why": "A small Italian restaurant that is also a little store.",
+  "tip": "First come, first served. New Year’s Eve is a $95 four-course dinner by phone reservation. Closed January 1 and 5.",
+  "source": "https://www.luceportland.com/",
+  "reserve": "",
+  "pickup": "",
+  "menuURL": "https://www.luceportland.com/pages/menu",
+  "lighter": "",
+  "diet": "",
+  "extra": "pasta wine shop",
+  "count": 1,
+  "season": [],
+  "closed": [
+   "2026-12-24",
+   "2026-12-25",
+   "2027-01-01",
+   "2027-01-05"
+  ],
+  "vibes": {
+   "cozy": [
+    "“a small restaurant that makes Italian food”",
+    "read"
+   ],
+   "date": [
+    "“a small restaurant that makes Italian food. It also has a little store.”",
+    "read"
+   ],
+   "patio": [
+    "“Outdoor and indoor seating available”",
+    "site"
+   ]
+  },
+  "menus": [],
+  "hood": "Buckman"
+ },
+ {
+  "id": "alma-5237-ne-martin-luther-king-jr-blvd",
+  "name": "Alma",
+  "address": "5237 NE Martin Luther King Jr Blvd",
+  "area": "NE",
+  "lat": 45.56084,
+  "lon": -122.66155,
+  "phone": "9713139730",
+  "hours": "16.5-21 x x x 16.5-21 16.5-21 16.5-21",
+  "checked": "2026-12-27T10:05:00-08:00",
+  "cuisine": "Balkan",
+  "image": 3,
+  "why": "All-you-can-enjoy Balkan plates made for sharing.",
+  "tip": "Tables have a two-hour limit. A 22% service gratuity is added. Walk-ins and reservations.",
+  "source": "https://www.almapdx.com/",
+  "reserve": "https://www.almapdx.com/",
+  "pickup": "",
+  "menuURL": "",
+  "lighter": "",
+  "diet": "",
+  "extra": "mediterranean serbian croatian cocktails sharing plates",
+  "count": 1,
+  "season": [],
+  "closed": [],
+  "vibes": {
+   "date": [
+    "Dishes “designed for sharing and lingering”",
+    "read"
+   ],
+   "lively": [
+    "“Start the party. Press play.”",
+    "read"
+   ]
+  },
+  "menus": [],
+  "hood": "King"
  }
 ]
