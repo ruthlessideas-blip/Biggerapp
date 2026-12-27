@@ -1,0 +1,255 @@
+12/26/26, 7:52 PM
+
+Vibe Restaurant Finder — Living Spec
+
+Vibe Restaurant Finder — Living Spec
+Closed architecture for a mobile PWA that filters out chains, scores real restaurant aesthetics and menus
+with vision AI, and nails exact-vibe local picks in seconds. Updated December 26, 2026.
+
+1. Make-or-Break Gaps (Closed)
+Gap 1: Google Maps & Yelp APIs have no "cute" tag and no reliable "non-chain" flag
+
+Make or break
+
+Standard place APIs only give generic categories and blurry $$ brackets. Close this with a 3-stage
+pipeline: (1) fetch open nearby spots via Google Places API (New) ( searchNearby / searchText
+with photos, reviews, and priceRange ); (2) strip chains deterministically BEFORE calling any LLM using
+the open-source Name-Suggestion-Index (~10k+ known US chains) plus a metro duplicate-name
+check; (3) score the top 12–15 finalists with a fast vision LLM ( Gemini 2.5 Flash or GPT-4o-mini )
+reading 2–3 low-res interior photos + reviews to judge "cute", "cozy", and "worth it".
+Estimated cost: $0 within Google's $200/mo credit + ~$0.003–$0.006 per search in LLM calls
+
+Gap 2: Real menu prices & "good menu" (Google Places does not return menus)
+
+Make or break
+
+$$ lumps a $13 taco spot with a $36 pasta bar. Pull Google's newer priceRange field ( $10–$20 , $20–
+$30 ) immediately, then parse the restaurant's own websiteUri menu page on demand using Jina
+Reader ( r.jina.ai ) or Firecrawl to extract real median entrée price, 3 standout dishes, and dietary
+
+options. Cache those website-derived menu facts in Supabase so repeat searches are instant.
+Estimated cost: $0 free tier (Jina Reader / Firecrawl + Supabase)
+
+Gap 3: Google Places ToS traps on caching photos and reviews
+
+Platform limit
+
+Google photo URLs expire quickly and Google's Terms forbid storing raw Google reviews or photos
+permanently in your own database. Stay clean by storing only place_id plus your own derived vibe
+scores and restaurant-website menu facts in Supabase , and proxy live Google Place photos through a
+tiny Next.js API route so your API key never leaks to the browser.
+Estimated cost: $0 (Next.js Edge/API route on Vercel)
+
+Gap 4: 10–15 second loading spinners kill the app when hungry in a parking lot
+
+UX critical
+
+Running vision scoring + menu parsing across 15 restaurants sequentially feels painfully slow. Stream
+results progressively via Server-Sent Events ( Vercel AI SDK ): show the chain-filtered candidates with
+photos, distance, and priceRange in <1.2 seconds , then stream in the AI vibe score, 1-line "why it fits"
+verdict, and standout menu items card-by-card over the next 2–3 seconds.
+Estimated cost: $0 (built into Next.js App Router)
+
+Gap 5: Instant mobile feel without App Store friction
+
+Make or break
+
+Ship as an HTTPS-hosted PWA on Vercel with a home-screen icon, navigator.geolocation (with a
+quick neighborhood fallback), tappable vibe chips ( Non-chain , Cute , Semi-cheap , Open now , Good
+
+file:///workspace/vibe-restaurant-finder-living-spec.html
+
+1/3
+
+12/26/26, 7:52 PM
+
+Vibe Restaurant Finder — Living Spec
+
+menu ), and 1-tap Apple Maps / Google Maps / View Menu buttons.
+Estimated cost: $0 (Vercel Hobby tier)
+
+2. System Architecture
+[Mobile Web / PWA (Next.js + GPS)] --(Query + GPS)--> [Google Places API (New)]
+--(Top ~25 open spots)--> [Chain Blocker (OSM Name-Suggestion-Index)]
+--(Non-chain finalists)--> [Vibe & Menu Engine (Vision LLM + Menu Parser)]
+--(Cache derived vibes)--> [Supabase (place_id + scores)] & --(Stream cards <3s)-->
+[PWA]
+
+3. Build Paths & Stack
+Option A: Leaner v1 (1 Weekend · Estimated $0–$10/mo)
+Layer
+
+Tool / API
+
+Role
+
+Est. Cost
+
+App & PWA
+
+Next.js (App Router) + Tailwind on
+
+Instant mobile web app + home-screen
+
+$0 (Vercel
+
+Vercel
+
+PWA
+
+Hobby)
+
+Google Places API (New)
+
+Live open spots, ratings, photos,
+
+$0 ($200/mo
+
+priceRange
+
+credit)
+
+Deterministic zero-cost chain filter
+
+$0
+
+Scores "cute" from photos + reviews,
+
+$2–$8/mo usage
+
+Place Data
+
+Chain Blocker
+
+OSM Name-Suggestion-Index
+(local JSON)
+
+Vibe & Photo
+
+Gemini 2.5 Flash or GPT-4o-mini
+
+AI
+Streaming UX
+
+writes verdict
+Vercel AI SDK / SSE streaming
+
+Instant candidates + streamed vibe
+
+$0
+
+verdicts
+
+1. Vibe Input + Filter Chip Bar: Natural language box ("semi-cheap, cute, good menu, non-chain") plus instant
+toggle chips (Non-chain on by default, Open now, price ceiling, distance).
+2. Places Fetch + Chain Blocker: Query Google Places (New) around phone GPS, strip all chains via NameSuggestion-Index and duplicate-name heuristic, and rank top ~15 local finalists.
+3. Vision Vibe Scoring & Streaming Cards: Feed 2–3 interior/food photos + top reviews per finalist to Gemini
+2.5 Flash / GPT-4o-mini in parallel and stream ranked cards with photos, priceRange, 1-line verdict, and 1tap Maps/Menu links.
+
+Option B: Full Vision (2–3 Weeks · Estimated $15–$45/mo)
+Layer
+
+Tool / API
+
+Role
+
+Est. Cost
+
+App & PWA
+
+Next.js + Tailwind + Vercel
+
+Mobile PWA + shareable group pick links
+
+$0–
+$20/mo
+
+file:///workspace/vibe-restaurant-finder-living-spec.html
+
+2/3
+
+12/26/26, 7:52 PM
+
+Place Data
+
+Vibe Restaurant Finder — Living Spec
+
+Google Places API (New) + photo
+
+Live open spots, hours, photos, priceRange
+
+proxy
+Menu Extraction
+
+Jina Reader / Firecrawl + LLM
+
+$0–
+$15/mo
+
+Exact median entrée price & 3 standout dishes
+
+parser
+
+$0–
+$15/mo
+
+Vibe AI &
+
+Gemini 2.5 Flash + Supabase
+
+Learns your personal definition of "cute" &
+
+$0–
+
+Memory
+
+(pgvector)
+
+"good menu"
+
+$10/mo
+
+Group Pick
+
+Supabase Realtime
+
+Send a link; 2+ people swipe 5 finalists &
+
+$0 free tier
+
+Mode
+
+match fast
+
+4. Hidden Assumptions & Ignore Until v2
+Hidden assumptions & simpler routes:
+You do not need to scrape Yelp or pre-build a nationwide restaurant database—fetch live nearby spots on
+demand from Google Places New, block chains with a static open-source JSON list, and score only the
+~15 finalists.
+Google's $$ symbol is too coarse to measure "semi-cheap"—pair Google's newer priceRange ( $10–$20 )
+with real entrée prices parsed from the restaurant's own website.
+Analyzing photos with vision AI is fast and cheap: 2 low-res ( 300px ) interior photos per restaurant on
+Gemini 2.5 Flash or GPT-4o-mini costs ~$0.003 per search and accurately separates cute bistros
+
+from fluorescent strip-mall diners.
+Ignore until v2: Native iOS/Android App Store builds (PWA feels native with zero review lag); user accounts,
+social feeds, or building your own review platform; direct OpenTable/Resy booking APIs (just deep-link in v1);
+pre-indexing every US restaurant.
+Why this beats Google Maps: Deterministic chain-blocking plus vision scoring on 2–3 interior photos
+solves the exact thing Google Maps cannot do—separating a genuinely cute $18 local spot from a chain
+or strip-mall diner.
+
+5. Living Spec Status (4 of 6 Decisions Locked)
+[Locked] Core problem: find exact-vibe local spots (semi-cheap, cute, good menu, non-chain) fast
+[Locked] Search UX: hybrid natural language vibe box + tappable quick fine-tune chips
+[Locked] Platform: mobile web app / PWA (instant link, no App Store)
+[Recommended] Result card default: vibe photos, real price range, 1-line "why it fits" verdict, 1-tap
+Maps/Menu
+[Open] First milestone: Leaner v1 weekend build vs. Full Vision (menu parser + group swipe mode)
+[Open] Group swipe-to-pick mode: include in v1 or save for v1.5
+
+file:///workspace/vibe-restaurant-finder-living-spec.html
+
+3/3
+
+

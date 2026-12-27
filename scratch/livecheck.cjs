@@ -1,0 +1,27 @@
+const {chromium}=require('playwright'),assert=require('assert'),{spawn}=require('child_process')
+;(async()=>{
+const server=spawn('python',['-c',"import Live; Live.ThreadingHTTPServer(('127.0.0.1',8765),Live.Handler).serve_forever()"],{stdio:'inherit'})
+const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+try{
+const p=await b.newPage({viewport:{width:390,height:850}})
+p.on('pageerror',console.error)
+await p.goto('http://127.0.0.1:8765/')
+await p.waitForFunction(()=>document.querySelector('#coverage').textContent.includes('schedules read'),{},{timeout:52000})
+console.log(await p.locator('#fresh').innerText())
+await p.fill('input','tiny')
+await p.click('#more')
+await p.selectOption('#when','19')
+assert.equal(await p.locator('article').count(),0)
+const fixture=JSON.parse(require('fs').readFileSync('scratch/current.json'))
+fixture.rows['1412 SE 12th Ave']={hours:'7-20.25',prices:[14,15,16]}
+await p.route('**/hours',r=>r.fulfill({json:fixture}))
+await p.click('#refresh')
+await p.getByText('Open until 8:15 PM').waitFor({timeout:2500})
+assert((await p.locator('article').innerText()).includes('$14–$16'))
+await p.unroute('**/hours');await p.route('**/hours',r=>r.abort())
+await p.click('#refresh')
+await p.getByText('Refresh unavailable').waitFor({timeout:2500})
+assert.equal(await p.locator('article').count(),0)
+console.log('Changed schedule, price and offline fallback passed')
+}finally{server.kill();await b.close()}
+})()

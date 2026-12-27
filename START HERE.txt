@@ -1,0 +1,24 @@
+NoWait Eats | Portland
+Keep this folder together.
+
+LIVE MODE ON A COMPUTER
+Requires Python 3.9 or later, an internet connection and a browser. No packages or API keys required.
+Windows — run Start Windows.cmd or use py -3 Live.py in this folder.
+Mac — run Start Mac.command or use python3 Live.py in Terminal from this folder.
+Linux — run python3 Live.py from this folder.
+
+Keep the terminal open. If the browser does not launch, visit http://127.0.0.1:8765/ on the same computer. Press Ctrl+C in the terminal to stop it. If you already have a running copy, use its browser tab. This local service is not a public site.
+
+QUICK START WITHOUT PYTHON
+Open NoWait-Eats.html in a browser that runs JavaScript. This edition works offline using the bundled Dec 26, 2026 Portland snapshot. Local file preview apps may disable JavaScript, location or saving. Maps, phone, pickup and reservations use external services.
+
+HOW TO READ THE RESULTS
+The initial Non-chain filter is a curated shortlist. Tap All for all 36 locations. Open now uses Pacific time. The location option compares your position with approximate block centers. Use Maps to check the route. Images are illustrative.
+
+Live.py requests 19 restaurant websites plus three additional menu pages, on startup in the browser and at 15-minute intervals while active. Check again reads the local service's most recent result, cached up to 15 minutes. Your search and GPS position are not sent to the restaurants by this refresh. Restaurants and their web hosts may cache pages or publish changes late.
+
+Live mode reads regular weekly hours and up to three sample dish prices each from Tiny’s Coffee, Mother’s Bistro, AFURI Izakaya and Huber’s Cafe. Read counts and check times appear above the results. A successful read is not confirmation that a kitchen is serving. If a schedule format changes, look for Check hours. If a site is unavailable, saved hours or prices are labeled. Confirm seasonal and holiday changes directly. Use the Official site link in Details for the source.
+
+There is no live seating or queue feed. Tap Call to check the wait. My waits only uses your own private notes for 30 minutes. Save and vote on up to five spots using Group pick on one device. Favorites and wait notes are browser-specific and may differ between the local service and HTML file.
+
+The project root includes the snapshot CSV and editable files. The prior website check is in scratch/current.json. Live.py serves the self-contained NoWait-Eats.html. Keep them together.
